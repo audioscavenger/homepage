@@ -1,10 +1,10 @@
 import Block from "components/services/widget/block";
 import Container from "components/services/widget/container";
 
+import { ALIAS_TO_PROVIDER_ID } from "./provider-aliases";
+
 import useWidgetAPI from "utils/proxy/use-widget-api";
 import withWidgetFields from "utils/widget-fields";
-
-import { ALIAS_TO_PROVIDER_ID } from "./provider-aliases";
 
 export default function Component({ service: configuredService }) {
   const service = withWidgetFields(configuredService, ["providers", "models", "combos", "activeRequests"]);
