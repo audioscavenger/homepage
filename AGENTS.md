@@ -58,6 +58,10 @@ When handing work back, summarize the changes, the checks you actually ran and t
 
 Issues live in GitHub Issues (audioscavenger/homepage) via the `gh` CLI. See `docs/agents/issue-tracker.md`.
 
+### Triage labels
+
+State roles: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`; category roles: `bug`, `enhancement`. See `docs/agents/triage-labels.md`.
+
 ### Domain docs
 
 Single-context: `GLOSSARY.md` + `docs/adr/` at repo root. See `docs/agents/domain.md`.
