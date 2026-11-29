@@ -5,6 +5,7 @@ Historical record of decisions and preferences for this fork. Claims are dated; 
 ## Decisions
 
 - [Fork deployment decisions](./fork-deployment.md): decisions taken 2026-11-29 on ownership, release flow, and build location.
+- [Tooling and triage setup](./tooling-and-triage.md): label vocabulary and triage skill setup taken 2026-11-29.
 
 ## Preferences
 
