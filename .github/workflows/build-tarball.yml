@@ -1,0 +1,41 @@
+name: Build Release Tarball
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: pnpm
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: NEXT_TELEMETRY_DISABLED=1 pnpm run build
+
+      - run: |
+          cp -r public .next/standalone/
+          cp -r .next/static .next/standalone/.next/
+          tar -czf homepage-linux-x64.tar.gz -C .next/standalone .
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: homepage-linux-x64.tar.gz
+          tag_name: ${{ github.ref_name }}
+          name: ${{ github.ref_name }}
+          draft: false
+          prerelease: false
