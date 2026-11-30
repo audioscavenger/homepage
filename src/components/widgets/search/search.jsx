@@ -59,7 +59,7 @@ export const searchProviders = {
 
 function getAvailableProviderIds(provider) {
   if (provider && Array.isArray(provider)) {
-    return provider.filter((value) => searchProviders.hasOwnProperty(value));
+    return provider.filter((value) => Object.hasOwn(searchProviders, value));
   }
   if (provider && searchProviders[provider]) {
     return [provider];

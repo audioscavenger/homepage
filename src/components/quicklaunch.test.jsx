@@ -350,7 +350,7 @@ describe("components/quicklaunch", () => {
       json: async () => ["test", ["test 1", "test 2", "test 3", "test 4", "test 5"]],
     }));
 
-    fetch = fetchSpy;
+    globalThis.fetch = fetchSpy;
 
     renderWithProviders(<Wrapper />, {
       settings: {
@@ -387,7 +387,7 @@ describe("components/quicklaunch", () => {
 
     expect(input).toHaveValue("test 1");
 
-    fetch = originalFetch;
+    globalThis.fetch = originalFetch;
   });
 
   it("uses the stored provider when the search widget provides a provider list", async () => {

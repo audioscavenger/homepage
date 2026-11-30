@@ -8,8 +8,6 @@ const { state, DockerCtor, getDockerArguments, containersFromConfig, hasHomepage
       docker: null,
       containers: [],
       health: {},
-      containers: [],
-      health: {},
       dockerArgs: { conn: { socketPath: "/var/run/docker.sock" }, swarm: false },
     };
 

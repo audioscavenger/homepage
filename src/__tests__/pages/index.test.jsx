@@ -350,7 +350,7 @@ describe("pages/index Index routing + SWR branches", () => {
 
     const fetchSpy = vi.fn(async () => ({ ok: true }));
 
-    fetch = fetchSpy;
+    globalThis.fetch = fetchSpy;
 
     let reloadSpy;
     try {

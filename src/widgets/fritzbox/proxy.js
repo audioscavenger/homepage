@@ -39,7 +39,7 @@ async function requestEndpoint(apiBaseUrl, service, action) {
     });
   } catch (e) {
     logger.debug(`Failed parsing ${service}->${action} response:`, data);
-    throw new Error(`Failed parsing '${action}' response`);
+    throw new Error(`Failed parsing '${action}' response`, { cause: e });
   }
 
   return response;

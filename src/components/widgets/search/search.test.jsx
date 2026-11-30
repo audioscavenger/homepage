@@ -235,7 +235,7 @@ describe("components/widgets/search", () => {
       json: async () => ["hel", ["hello", "help", "helm", "helium", "held"]],
     }));
 
-    fetch = fetchSpy;
+    globalThis.fetch = fetchSpy;
 
     renderWithProviders(<Search options={{ provider: ["google"], showSearchSuggestions: true, target: "_self" }} />, {
       settings: {},
@@ -261,6 +261,6 @@ describe("components/widgets/search", () => {
 
     openSpy.mockRestore();
 
-    fetch = originalFetch;
+    globalThis.fetch = originalFetch;
   });
 });
