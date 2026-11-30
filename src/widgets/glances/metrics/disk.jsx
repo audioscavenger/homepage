@@ -77,7 +77,7 @@ export default function Component({ service }) {
   }
 
   const diskRates = calculateRates(dataPoints);
-  const currentRate = diskRates[diskRates.length - 1];
+  const currentRate = diskRates.at(-1);
 
   return (
     <Container chart={chart}>

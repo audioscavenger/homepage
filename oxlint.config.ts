@@ -48,7 +48,7 @@ const config: OxlintConfig = {
     "unicorn/prefer-native-coercion-functions": 'error',
     "unicorn/prefer-string-slice": 'error',
     "unicorn/prefer-string-raw": 'error',
-    "unicorn/prefer-at": "off",
+    "unicorn/prefer-at": 'error',
     "unicorn/no-typeof-undefined": "off",
     "unicorn/no-array-fill-with-reference-type": "off",
     "unicorn/prefer-single-call": "off",
