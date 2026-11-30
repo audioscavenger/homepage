@@ -6,7 +6,7 @@ export function getValue(field, data) {
   let key;
 
   // Support APIs that return arrays or scalars directly.
-  if (typeof field === "undefined") {
+  if (field === undefined) {
     return value;
   }
 
@@ -26,7 +26,7 @@ export function getValue(field, data) {
     lastField = lastField[key];
   }
 
-  if (typeof value === "undefined") {
+  if (value === undefined) {
     return null;
   }
 

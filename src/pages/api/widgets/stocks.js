@@ -45,7 +45,7 @@ async function handler(req, res) {
     if (key === provider) {apiKey = val;}
   });
 
-  if (typeof apiKey === "undefined") {
+  if (apiKey === undefined) {
     return res.status(400).json({ error: "Missing or invalid API Key for provider" });
   }
 
