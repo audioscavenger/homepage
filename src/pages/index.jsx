@@ -250,7 +250,7 @@ function Home({ initialSettings }) {
 
   useEffect(() => {
     if (!activeTab) {
-      const initialTab = asPath.substring(asPath.indexOf("#") + 1);
+      const initialTab = asPath.slice(asPath.indexOf("#") + 1);
       setActiveTab(initialTab === "/" ? slugifyAndEncode(tabs["0"]) : initialTab);
     }
   });

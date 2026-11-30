@@ -271,7 +271,7 @@ export default function Search({ options }) {
                         >
                           <span className="whitespace-pre">{suggestion.indexOf(query) === 0 ? query : ""}</span>
                           <span className="mr-4 whitespace-pre opacity-50">
-                            {suggestion.indexOf(query) === 0 ? suggestion.substring(query.length) : suggestion}
+                            {suggestion.indexOf(query) === 0 ? suggestion.slice(query.length) : suggestion}
                           </span>
                         </div>
                       )}

@@ -40,7 +40,7 @@ export default function Version({ disableUpdateCheck = false }) {
       <span className="text-xs text-theme-500 dark:text-theme-400">
         {version === "main" || version === "dev" || version === "nightly" ? (
           <>
-            {version} ({revision.substring(0, 7)}, {formatDate(buildTime)})
+            {version} ({revision.slice(0, 7)}, {formatDate(buildTime)})
           </>
         ) : (
           <a
@@ -49,7 +49,7 @@ export default function Version({ disableUpdateCheck = false }) {
             rel="noopener noreferrer"
             className="ml-2 text-xs text-theme-500 dark:text-theme-400 flex flex-row items-center"
           >
-            {version} ({revision.substring(0, 7)}, {formatDate(buildTime)})
+            {version} ({revision.slice(0, 7)}, {formatDate(buildTime)})
           </a>
         )}
       </span>

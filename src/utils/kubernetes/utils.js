@@ -1,7 +1,7 @@
 export function parseCpu(cpuStr) {
   const unitLength = 1;
   const base = Number.parseInt(cpuStr, 10);
-  const units = cpuStr.substring(cpuStr.length - unitLength);
+  const units = cpuStr.slice(cpuStr.length - unitLength);
   if (Number.isNaN(Number(units))) {
     switch (units) {
       case "n":
@@ -19,9 +19,9 @@ export function parseCpu(cpuStr) {
 }
 
 export function parseMemory(memStr) {
-  const unitLength = memStr.substring(memStr.length - 1) === "i" ? 2 : 1;
+  const unitLength = memStr.slice(memStr.length - 1) === "i" ? 2 : 1;
   const base = Number.parseInt(memStr, 10);
-  const units = memStr.substring(memStr.length - unitLength);
+  const units = memStr.slice(memStr.length - unitLength);
   if (Number.isNaN(Number(units))) {
     switch (units) {
       case "Ki":

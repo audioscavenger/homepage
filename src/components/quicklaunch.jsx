@@ -338,7 +338,7 @@ export default function QuickLaunch({ servicesAndBookmarks, searchString, setSea
                                   {r.name.indexOf(searchString) === 0 ? searchString : ""}
                                 </span>
                                 <span className="whitespace-pre opacity-50">
-                                  {r.name.indexOf(searchString) === 0 ? r.name.substring(searchString.length) : r.name}
+                                  {r.name.indexOf(searchString) === 0 ? r.name.slice(searchString.length) : r.name}
                                 </span>
                               </div>
                             )}
