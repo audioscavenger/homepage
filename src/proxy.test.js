@@ -23,7 +23,9 @@ function createReq(host = "localhost:3000", url = "http://localhost:3000/", head
     url,
     headers: {
       get: (key) => {
-        if (key === "host") {return host;}
+        if (key === "host") {
+          return host;
+        }
         return headers[key] ?? null;
       },
     },

@@ -5,8 +5,12 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("next-i18next/pages", () => ({
   useTranslation: () => ({
     t: (key, options) => {
-      if (key === "plex") {return options?.returnObjects ? { streams: "Active Streams" } : "translation error";}
-      if (key === "test.translated") {return "Translated label";}
+      if (key === "plex") {
+        return options?.returnObjects ? { streams: "Active Streams" } : "translation error";
+      }
+      if (key === "test.translated") {
+        return "Translated label";
+      }
       return key;
     },
   }),

@@ -158,7 +158,9 @@ export default async function synologyProxyHandler(req, res) {
   let [status, contentType, data] = await httpProxy(url);
   if (status !== 200) {
     logger.debug("Error %d calling url %s", status, url);
-    if (contentType) {res.setHeader("Content-Type", contentType);}
+    if (contentType) {
+      res.setHeader("Content-Type", contentType);
+    }
     return res.status(status).send(data);
   }
 
@@ -173,6 +175,8 @@ export default async function synologyProxyHandler(req, res) {
     data = toError(url, json);
     status = 500;
   }
-  if (contentType) {res.setHeader("Content-Type", contentType);}
+  if (contentType) {
+    res.setHeader("Content-Type", contentType);
+  }
   return res.status(status).send(data);
 }

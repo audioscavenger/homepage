@@ -33,8 +33,12 @@ describe("widgets/wallos/component", () => {
 
   it("renders subscription and monthly cost values when loaded", () => {
     useWidgetAPI.mockImplementation((_widget, endpoint) => {
-      if (endpoint === "get_subscriptions") {return { data: { subscriptions: [{ name: "Sub" }] }, error: undefined };}
-      if (endpoint === "get_monthly_cost") {return { data: { localized_monthly_cost: "$10" }, error: undefined };}
+      if (endpoint === "get_subscriptions") {
+        return { data: { subscriptions: [{ name: "Sub" }] }, error: undefined };
+      }
+      if (endpoint === "get_monthly_cost") {
+        return { data: { localized_monthly_cost: "$10" }, error: undefined };
+      }
       return { data: undefined, error: undefined };
     });
 

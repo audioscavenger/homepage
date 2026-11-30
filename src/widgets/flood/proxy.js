@@ -63,6 +63,8 @@ export default async function floodProxyHandler(req, res) {
     logger.error("HTTP %d getting data from flood.  Data: %s", status, data);
   }
 
-  if (contentType) {res.setHeader("Content-Type", contentType);}
+  if (contentType) {
+    res.setHeader("Content-Type", contentType);
+  }
   return res.status(status).send(data);
 }

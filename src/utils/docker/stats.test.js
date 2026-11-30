@@ -53,8 +53,12 @@ describe("utils/docker/stats", () => {
       getContainer: vi.fn((id) => ({
         stats: vi.fn(async () => {
           const entry = state.statsById[id];
-          if (entry instanceof Error) {throw entry;}
-          if (!entry) {throw new Error(`no stats for ${id}`);}
+          if (entry instanceof Error) {
+            throw entry;
+          }
+          if (!entry) {
+            throw new Error(`no stats for ${id}`);
+          }
           return entry;
         }),
       })),

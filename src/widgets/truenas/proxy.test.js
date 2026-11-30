@@ -47,7 +47,9 @@ vi.mock("ws", () => {
     }
     off(event, cb) {
       const set = this._handlers.get(event);
-      if (set) {set.delete(cb);}
+      if (set) {
+        set.delete(cb);
+      }
     }
     send(payload) {
       const msg = JSON.parse(payload);
@@ -57,7 +59,9 @@ vi.mock("ws", () => {
       }
       queueMicrotask(() => {
         const set = this._handlers.get("message");
-        if (!set) {return;}
+        if (!set) {
+          return;
+        }
         set.forEach((cb) => cb(JSON.stringify({ id: msg.id, result })));
       });
     }

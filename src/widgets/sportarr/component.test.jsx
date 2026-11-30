@@ -31,9 +31,15 @@ describe("widgets/sportarr/component", () => {
 
   it("renders counts when all endpoints resolve", () => {
     useWidgetAPI.mockImplementation((_widget, endpoint) => {
-      if (endpoint === "wanted/missing") {return { data: { totalRecords: 4 }, error: undefined };}
-      if (endpoint === "queue") {return { data: { total: 2 }, error: undefined };}
-      if (endpoint === "leagues") {return { data: { total: 7 }, error: undefined };}
+      if (endpoint === "wanted/missing") {
+        return { data: { totalRecords: 4 }, error: undefined };
+      }
+      if (endpoint === "queue") {
+        return { data: { total: 2 }, error: undefined };
+      }
+      if (endpoint === "leagues") {
+        return { data: { total: 7 }, error: undefined };
+      }
       return { data: undefined, error: undefined };
     });
 
@@ -48,7 +54,9 @@ describe("widgets/sportarr/component", () => {
 
   it("renders the error state when an endpoint fails", () => {
     useWidgetAPI.mockImplementation((_widget, endpoint) => {
-      if (endpoint === "queue") {return { data: undefined, error: { message: "unreachable" } };}
+      if (endpoint === "queue") {
+        return { data: undefined, error: { message: "unreachable" } };
+      }
       return { data: undefined, error: undefined };
     });
 

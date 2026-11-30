@@ -14,7 +14,9 @@ async function handler(req, res) {
 
     return res.status(200).json(result);
   } catch (error) {
-    if (error) {logger.error(error);}
+    if (error) {
+      logger.error(error);
+    }
     return res.status(500).send({
       error: { message: error?.message ?? "Unknown error" },
     });

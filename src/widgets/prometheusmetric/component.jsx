@@ -5,8 +5,12 @@ import { useTranslation } from "next-i18next/pages";
 import useWidgetAPI from "utils/proxy/use-widget-api";
 
 function formatValue(t, metric, rawValue) {
-  if (!metric?.format) {return rawValue;}
-  if (!rawValue) {return "-";}
+  if (!metric?.format) {
+    return rawValue;
+  }
+  if (!rawValue) {
+    return "-";
+  }
 
   let value = rawValue;
 

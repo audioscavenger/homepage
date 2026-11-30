@@ -170,6 +170,8 @@ export default async function suwayomiProxyHandler(req, res) {
 
   const returnData = extractCounts(JSON.parse(data), widget.fields);
 
-  if (contentType) {res.setHeader("Content-Type", contentType);}
+  if (contentType) {
+    res.setHeader("Content-Type", contentType);
+  }
   return res.status(status).send(returnData);
 }

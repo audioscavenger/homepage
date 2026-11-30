@@ -82,7 +82,9 @@ export default async function backrestProxyHandler(req, res) {
       return res.status(500).send({ error: { message: "Error getting data from Backrest", url, data } });
     }
 
-    if (contentType) {res.setHeader("Content-Type", "application/json");}
+    if (contentType) {
+      res.setHeader("Content-Type", "application/json");
+    }
     const plans = asJson(data).planSummaries;
     if (!Array.isArray(plans)) {
       logger.error("Invalid plans data: %s", JSON.stringify(plans));

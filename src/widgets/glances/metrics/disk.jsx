@@ -32,7 +32,9 @@ export default function Component({ service }) {
     (newData) => {
       if (!newData?.error) {
         const diskData = newData.find((item) => item.disk_name === diskName);
-        if (diskData) {addDataPoint(diskData);}
+        if (diskData) {
+          addDataPoint(diskData);
+        }
       }
     },
     [addDataPoint, diskName],

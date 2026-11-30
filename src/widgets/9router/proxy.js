@@ -13,7 +13,9 @@ const logger = createLogger(proxyName);
 function getSetCookie(headers) {
   const raw = headers?.["set-cookie"];
   const value = Array.isArray(raw) ? raw.join(", ") : raw;
-  if (!value) {return null;}
+  if (!value) {
+    return null;
+  }
   const match = value.match(/auth_token=[^;]+/);
   return match ? match[0] : null;
 }

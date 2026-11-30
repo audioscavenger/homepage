@@ -31,7 +31,10 @@ export default function Component({ service }) {
   const totalPodcasts = podcastLibraries.reduce((total, pL) => Number.parseInt(pL.stats?.totalItems, 10) + total, 0);
   const totalBooks = bookLibraries.reduce((total, bL) => Number.parseInt(bL.stats?.totalItems, 10) + total, 0);
 
-  const totalPodcastsDuration = podcastLibraries.reduce((total, pL) => Number.parseFloat(pL.stats?.totalDuration) + total, 0);
+  const totalPodcastsDuration = podcastLibraries.reduce(
+    (total, pL) => Number.parseFloat(pL.stats?.totalDuration) + total,
+    0,
+  );
   const totalBooksDuration = bookLibraries.reduce((total, bL) => Number.parseFloat(bL.stats?.totalDuration) + total, 0);
 
   return (

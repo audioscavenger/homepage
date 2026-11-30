@@ -9,7 +9,9 @@ import widgets from "widgets/widgets";
 const logger = createLogger("servicesProxy");
 
 function getSafeSegments(rawSegments, allowedSegments) {
-  if (typeof rawSegments !== "string" || !Array.isArray(allowedSegments)) {return null;}
+  if (typeof rawSegments !== "string" || !Array.isArray(allowedSegments)) {
+    return null;
+  }
 
   let segments;
   try {
@@ -18,10 +20,14 @@ function getSafeSegments(rawSegments, allowedSegments) {
     return null;
   }
 
-  if (!segments || typeof segments !== "object" || Array.isArray(segments)) {return null;}
+  if (!segments || typeof segments !== "object" || Array.isArray(segments)) {
+    return null;
+  }
 
   const keys = Object.keys(segments);
-  if (keys.length !== allowedSegments.length || !keys.every((key) => allowedSegments.includes(key))) {return null;}
+  if (keys.length !== allowedSegments.length || !keys.every((key) => allowedSegments.includes(key))) {
+    return null;
+  }
 
   const safeSegments = {};
   for (const key of allowedSegments) {
@@ -49,8 +55,11 @@ async function handler(req, res) {
     let type = serviceWidget?.type;
 
     // exceptions
-    if (type === "calendar") {type = "ical";}
-    else if (service === "unifi_console" && group === "unifi_console") {type = "unifi_console";}
+    if (type === "calendar") {
+      type = "ical";
+    } else if (service === "unifi_console" && group === "unifi_console") {
+      type = "unifi_console";
+    }
 
     const widget = widgets[type];
 
@@ -105,11 +114,17 @@ async function handler(req, res) {
           const queryParams = JSON.parse(req.query.query);
 
           let filteredOptionalParams = [];
-          if (optionalParams) {filteredOptionalParams = optionalParams.filter((p) => queryParams[p] !== undefined);}
+          if (optionalParams) {
+            filteredOptionalParams = optionalParams.filter((p) => queryParams[p] !== undefined);
+          }
 
           let params = [];
-          if (mappingParams) {params = params.concat(mappingParams);}
-          if (filteredOptionalParams) {params = params.concat(filteredOptionalParams);}
+          if (mappingParams) {
+            params = params.concat(mappingParams);
+          }
+          if (filteredOptionalParams) {
+            params = params.concat(filteredOptionalParams);
+          }
 
           const query = new URLSearchParams(params.map((p) => [p, queryParams[p]]));
           req.query.endpoint = `${req.query.endpoint}?${query}`;
@@ -141,7 +156,9 @@ async function handler(req, res) {
     logger.debug("Unknown proxy service type: %s", type);
     return res.status(403).json({ error: "Unknown proxy service type" });
   } catch (error) {
-    if (error) {logger.error(error);}
+    if (error) {
+      logger.error(error);
+    }
     return res.status(500).send({ error: "Unexpected error" });
   }
 }

@@ -81,7 +81,9 @@ export function getStoredProvider() {
 
 function subscribeToStoredProvider(onStoreChange) {
   const handleStorage = (event) => {
-    if (event.key === localStorageKey) {onStoreChange();}
+    if (event.key === localStorageKey) {
+      onStoreChange();
+    }
   };
 
   window.addEventListener("storage", handleStorage);
@@ -139,7 +141,9 @@ export default function Search({ options }) {
   }, [selectedProvider, options, query, searchSuggestions]);
 
   function doSearch(value) {
-    if (!value) {return;}
+    if (!value) {
+      return;
+    }
 
     const q = encodeURIComponent(value);
     const { url } = selectedProvider;

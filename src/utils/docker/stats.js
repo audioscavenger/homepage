@@ -47,12 +47,16 @@ export async function getDockerStats(server) {
 
   containers.forEach((container) => {
     localIds.add(container.Id);
-    if (container.State !== "running") {return;}
+    if (container.State !== "running") {
+      return;
+    }
 
     const labelled = hasHomepageLabels(container.Labels, instanceName);
     container.Names.forEach((name) => {
       const containerName = name.replace(/^\//, "");
-      if (labelled || configured.has(containerName)) {targets[containerName] = container.Id;}
+      if (labelled || configured.has(containerName)) {
+        targets[containerName] = container.Id;
+      }
     });
   });
 
@@ -69,14 +73,20 @@ export async function getDockerStats(server) {
 
     services.forEach((service) => {
       const name = service.Spec?.Name;
-      if (!name || targets[name]) {return;}
-      if (!configured.has(name) && !hasHomepageLabels(service.Spec?.Labels, instanceName)) {return;}
+      if (!name || targets[name]) {
+        return;
+      }
+      if (!configured.has(name) && !hasHomepageLabels(service.Spec?.Labels, instanceName)) {
+        return;
+      }
 
       // stats are only available for containers running on this node
       const serviceTasks = tasksByService[service.ID] ?? [];
       const task = serviceTasks.find((candidate) => localIds.has(candidate.Status?.ContainerStatus?.ContainerID));
       const containerId = task?.Status?.ContainerStatus?.ContainerID;
-      if (containerId) {targets[name] = containerId;}
+      if (containerId) {
+        targets[name] = containerId;
+      }
     });
   }
 

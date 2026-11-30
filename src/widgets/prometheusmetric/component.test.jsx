@@ -97,7 +97,9 @@ describe("widgets/prometheusmetric/component", () => {
 
   it("renders error UI when any query errors", () => {
     useWidgetAPI.mockImplementation((_widget, _endpoint, params) => {
-      if (params?.query === "bad") {return { data: undefined, error: { message: "nope" } };}
+      if (params?.query === "bad") {
+        return { data: undefined, error: { message: "nope" } };
+      }
       return { data: { data: { resultType: "scalar", result: [0, "1"] } }, error: undefined };
     });
 

@@ -26,11 +26,15 @@ async function requestTokens(widget, service, endpoint, body) {
 
   try {
     const { accessToken, refreshToken } = JSON.parse(data.toString());
-    if (!accessToken) {return null;}
+    if (!accessToken) {
+      return null;
+    }
 
     // expired tokens are replaced when a request gets a 401
     cache.put(`${accessTokenCacheKey}.${service}`, accessToken);
-    if (refreshToken) {cache.put(`${refreshTokenCacheKey}.${service}`, refreshToken);}
+    if (refreshToken) {
+      cache.put(`${refreshTokenCacheKey}.${service}`, refreshToken);
+    }
     return accessToken;
   } catch (error) {
     logger.error("Unable to parse BookOrbit %s response: %s", endpoint, error);
@@ -42,13 +46,17 @@ async function requestTokens(widget, service, endpoint, body) {
 async function loginOrRefresh(widget, service, forceNew = false) {
   if (!forceNew) {
     const cached = cache.get(`${accessTokenCacheKey}.${service}`);
-    if (cached) {return cached;}
+    if (cached) {
+      return cached;
+    }
   }
 
   const refreshToken = cache.get(`${refreshTokenCacheKey}.${service}`);
   if (refreshToken) {
     const accessToken = await requestTokens(widget, service, "auth/refresh", { refreshToken });
-    if (accessToken) {return accessToken;}
+    if (accessToken) {
+      return accessToken;
+    }
     cache.del(`${refreshTokenCacheKey}.${service}`);
   }
 
@@ -74,7 +82,9 @@ async function apiCall(widget, endpoint, service) {
   let accessToken;
   if (!widget.key) {
     accessToken = await loginOrRefresh(widget, service);
-    if (!accessToken) {return { status: 401, data: null };}
+    if (!accessToken) {
+      return { status: 401, data: null };
+    }
   }
 
   let [status, , data] = await request(accessToken);
@@ -83,7 +93,9 @@ async function apiCall(widget, endpoint, service) {
     logger.debug("BookOrbit API rejected the request, attempting to obtain a new access token");
     cache.del(`${accessTokenCacheKey}.${service}`);
     accessToken = await loginOrRefresh(widget, service, true);
-    if (!accessToken) {return { status, data: null };}
+    if (!accessToken) {
+      return { status, data: null };
+    }
     [status, , data] = await request(accessToken);
   }
 

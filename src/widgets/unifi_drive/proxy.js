@@ -6,7 +6,9 @@ const drivePrefix = "/proxy/drive";
 
 async function getWidget(req, logger) {
   const { group, service, index } = req.query;
-  if (!group || !service) {return null;}
+  if (!group || !service) {
+    return null;
+  }
 
   const widget = await getServiceWidget(group, service, index);
   if (!widget) {

@@ -31,9 +31,15 @@ describe("widgets/readarr/component", () => {
 
   it("renders counts when loaded", () => {
     useWidgetAPI.mockImplementation((_widget, endpoint) => {
-      if (endpoint === "book") {return { data: { have: 10 }, error: undefined };}
-      if (endpoint === "wanted/missing") {return { data: { totalRecords: 2 }, error: undefined };}
-      if (endpoint === "queue/status") {return { data: { totalCount: 3 }, error: undefined };}
+      if (endpoint === "book") {
+        return { data: { have: 10 }, error: undefined };
+      }
+      if (endpoint === "wanted/missing") {
+        return { data: { totalRecords: 2 }, error: undefined };
+      }
+      if (endpoint === "queue/status") {
+        return { data: { totalCount: 3 }, error: undefined };
+      }
       return { data: undefined, error: undefined };
     });
 

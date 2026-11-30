@@ -28,7 +28,9 @@ export default function Component({ service }) {
     (newData) => {
       if (!newData?.error) {
         const gpuData = newData.find((item) => item[item.key] === gpuName);
-        if (gpuData) {addDataPoint({ a: gpuData.mem, b: gpuData.proc });}
+        if (gpuData) {
+          addDataPoint({ a: gpuData.mem, b: gpuData.proc });
+        }
       }
     },
     [addDataPoint, gpuName],

@@ -44,7 +44,9 @@ export default function Component({ service }) {
   const cpuLoad = Number.parseFloat(cpu.user_load) + Number.parseFloat(cpu.system_load);
   const memoryUsage = memory.real_usage
     ? Number.parseFloat(memory.real_usage)
-    : 100 - (100 * (Number.parseFloat(memory.avail_real) + Number.parseFloat(memory.cached))) / Number.parseFloat(memory.total_real);
+    : 100 -
+      (100 * (Number.parseFloat(memory.avail_real) + Number.parseFloat(memory.cached))) /
+        Number.parseFloat(memory.total_real);
 
   return (
     <Container service={service}>

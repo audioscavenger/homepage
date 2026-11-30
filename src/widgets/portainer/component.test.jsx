@@ -59,9 +59,15 @@ describe("widgets/portainer/component", () => {
 
   it("renders kubernetes counts when loaded", () => {
     useWidgetAPI.mockImplementation((_widget, endpoint) => {
-      if (endpoint === "kubernetes/applications") {return { data: 1, error: undefined };}
-      if (endpoint === "kubernetes/services") {return { data: 2, error: undefined };}
-      if (endpoint === "kubernetes/namespaces") {return { data: 3, error: undefined };}
+      if (endpoint === "kubernetes/applications") {
+        return { data: 1, error: undefined };
+      }
+      if (endpoint === "kubernetes/services") {
+        return { data: 2, error: undefined };
+      }
+      if (endpoint === "kubernetes/namespaces") {
+        return { data: 3, error: undefined };
+      }
       // container count isn't used in kubernetes mode (endpoint = "" => url null)
       return { data: undefined, error: undefined };
     });

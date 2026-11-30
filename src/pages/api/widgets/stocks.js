@@ -42,7 +42,9 @@ async function handler(req, res) {
 
   let apiKey;
   Object.entries(providersInConfig).forEach(([key, val]) => {
-    if (key === provider) {apiKey = val;}
+    if (key === provider) {
+      apiKey = val;
+    }
   });
 
   if (apiKey === undefined) {

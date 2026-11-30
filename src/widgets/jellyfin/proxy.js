@@ -61,9 +61,13 @@ export default async function jellyfinProxyHandler(req, res, map) {
     if (!validateWidgetData(widget, endpoint, resultData)) {
       return res.status(500).json({ error: { message: "Invalid data", url: sanitizeErrorURL(url), data: resultData } });
     }
-    if (map) {resultData = map(resultData);}
+    if (map) {
+      resultData = map(resultData);
+    }
   }
 
-  if (contentType) {res.setHeader("Content-Type", contentType);}
+  if (contentType) {
+    res.setHeader("Content-Type", contentType);
+  }
   return res.status(status).send(resultData);
 }

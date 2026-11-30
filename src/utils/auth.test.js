@@ -63,7 +63,9 @@ describe("handler authentication", () => {
             secret: kind === "wrong secret" ? "different-secret" : secret,
             maxAge: kind === "expired" ? -60 : 3600,
           });
-    if (kind === "missing secret") {vi.stubEnv("HOMEPAGE_AUTH_SECRET", "");}
+    if (kind === "missing secret") {
+      vi.stubEnv("HOMEPAGE_AUTH_SECRET", "");
+    }
     const handler = vi.fn();
     const res = createMockRes();
     await withAuth(handler)(request({ "next-auth.session-token": token }), res);

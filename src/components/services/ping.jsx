@@ -38,7 +38,7 @@ export default function Ping({ groupName, serviceName, style }) {
 
   if (style === "dot") {
     backgroundClass = "p-4";
-    colorClass = colorClass.replaceAll('text-', "bg-").replaceAll(/\/\d\d/g, "");
+    colorClass = colorClass.replaceAll("text-", "bg-").replaceAll(/\/\d\d/g, "");
   }
 
   return (

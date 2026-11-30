@@ -37,7 +37,10 @@ export default function Component({ service: configuredService }) {
 
   return (
     <Container service={service}>
-      <Block label="pihole.queries" value={t("common.number", { value: Number.parseInt(piholeData.dns_queries_today, 10) })} />
+      <Block
+        label="pihole.queries"
+        value={t("common.number", { value: Number.parseInt(piholeData.dns_queries_today, 10) })}
+      />
       <Block label="pihole.blocked" value={blockedValue} />
       <Block
         label="pihole.blocked_percent"

@@ -31,7 +31,9 @@ describe("widgets/mylar/component", () => {
 
   it("renders error UI when any endpoint errors", () => {
     useWidgetAPI.mockImplementation((_widget, endpoint) => {
-      if (endpoint === "issues") {return { data: undefined, error: { message: "nope" } };}
+      if (endpoint === "issues") {
+        return { data: undefined, error: { message: "nope" } };
+      }
       return { data: undefined, error: undefined };
     });
 
@@ -43,11 +45,15 @@ describe("widgets/mylar/component", () => {
 
   it("renders series count, total issues, and wanted issues", () => {
     useWidgetAPI.mockImplementation((_widget, endpoint) => {
-      if (endpoint === "series") {return { data: { data: [{ id: 1 }, { id: 2 }] }, error: undefined };}
+      if (endpoint === "series") {
+        return { data: { data: [{ id: 1 }, { id: 2 }] }, error: undefined };
+      }
       if (endpoint === "issues") {
         return { data: { data: [{ totalIssues: 3 }, { totalIssues: 4 }] }, error: undefined };
       }
-      if (endpoint === "wanted") {return { data: { issues: [{ id: 1 }] }, error: undefined };}
+      if (endpoint === "wanted") {
+        return { data: { issues: [{ id: 1 }] }, error: undefined };
+      }
       return { data: undefined, error: undefined };
     });
 

@@ -90,7 +90,10 @@ export default function Component({ service }) {
     <Container service={service}>
       <Block label="urbackup.ok" value={t("common.number", { value: Number.parseInt(statusData.ok, 10) })} />
       <Block label="urbackup.errored" value={t("common.number", { value: Number.parseInt(statusData.errored, 10) })} />
-      <Block label="urbackup.noRecent" value={t("common.number", { value: Number.parseInt(statusData.noRecent, 10) })} />
+      <Block
+        label="urbackup.noRecent"
+        value={t("common.number", { value: Number.parseInt(statusData.noRecent, 10) })}
+      />
       {showDiskUsage && (
         <Block
           label="urbackup.totalUsed"

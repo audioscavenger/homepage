@@ -26,9 +26,15 @@ const users = [
 
 function mockApi({ peersData = peers, usersData = users, errors = {} } = {}) {
   useWidgetAPI.mockImplementation((widget, endpoint) => {
-    if (errors[endpoint]) {return { data: undefined, error: errors[endpoint] };}
-    if (endpoint === "peers") {return { data: peersData, error: undefined };}
-    if (endpoint === "users") {return { data: usersData, error: undefined };}
+    if (errors[endpoint]) {
+      return { data: undefined, error: errors[endpoint] };
+    }
+    if (endpoint === "peers") {
+      return { data: peersData, error: undefined };
+    }
+    if (endpoint === "users") {
+      return { data: usersData, error: undefined };
+    }
     return { data: undefined, error: undefined };
   });
 }

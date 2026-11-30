@@ -21,7 +21,9 @@ export default async function minecraftProxyHandler(req, res) {
       players: pingResponse.status.players,
     });
   } catch (error) {
-    if (error) {logger.error(error);}
+    if (error) {
+      logger.error(error);
+    }
     res.status(200).send({
       version: undefined,
       online: false,

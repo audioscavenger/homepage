@@ -55,7 +55,11 @@ export async function sendJsonRpcRequest(url, method, params, widget) {
   } catch (error) {
     if (error instanceof JSONRPCErrorException) {
       logger.debug("Error calling JSONPRC endpoint: %s.  %s", url, error.message);
-      return [200, "application/json", JSON.stringify({ result: null, error: { code: error.code, message: error.message } })];
+      return [
+        200,
+        "application/json",
+        JSON.stringify({ result: null, error: { code: error.code, message: error.message } }),
+      ];
     }
 
     logger.warn("Error calling JSONPRC endpoint: %s.  %s", url, error);

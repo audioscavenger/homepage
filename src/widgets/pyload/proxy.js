@@ -156,7 +156,9 @@ export default async function pyloadProxyHandler(req, res, map = {}) {
       }
     }
   } catch (error) {
-    if (error) {logger.error(error);}
+    if (error) {
+      logger.error(error);
+    }
     return res.status(500).send({ error: { message: `Error communicating with Pyload API: ${error.toString()}` } });
   }
 

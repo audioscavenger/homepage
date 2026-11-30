@@ -13,7 +13,9 @@ export default function validateWidgetData(widget, endpoint, data) {
     mapping = Object.values(mappings).find((m) => m.endpoint === endpoint);
   }
 
-  if (mapping?.allowEmpty && Buffer.isBuffer(data) && data.length === 0) {return true;}
+  if (mapping?.allowEmpty && Buffer.isBuffer(data) && data.length === 0) {
+    return true;
+  }
 
   if (Buffer.isBuffer(data)) {
     try {

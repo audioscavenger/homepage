@@ -65,8 +65,10 @@ function processUnraidResponse(data) {
         ? data.array.capacity.kilobytes.used * 1000
         : null;
     response["arrayUsedPercent"] =
-      data?.array?.capacity?.kilobytes?.used !== null && data?.array?.capacity?.kilobytes?.used !== undefined &&
-      data?.array?.capacity?.kilobytes?.total !== null && data?.array?.capacity?.kilobytes?.total !== undefined
+      data?.array?.capacity?.kilobytes?.used !== null &&
+      data?.array?.capacity?.kilobytes?.used !== undefined &&
+      data?.array?.capacity?.kilobytes?.total !== null &&
+      data?.array?.capacity?.kilobytes?.total !== undefined
         ? (data.array.capacity.kilobytes.used / data.array.capacity.kilobytes.total) * 100
         : null;
 

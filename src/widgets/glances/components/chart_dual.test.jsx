@@ -23,9 +23,7 @@ import ChartDual from "./chart_dual";
 
 describe("widgets/glances/components/chart_dual", () => {
   it("renders a dual-series chart scaffold", () => {
-    render(
-      <ChartDual dataPoints={[{ a: 1, b: 2 }]} formatter={String} label={["A", "B"]} stackOffset="expand" />,
-    );
+    render(<ChartDual dataPoints={[{ a: 1, b: 2 }]} formatter={String} label={["A", "B"]} stackOffset="expand" />);
 
     expect(screen.getByTestId("ResponsiveContainer")).toBeInTheDocument();
     const chart = screen.getByTestId("AreaChart");

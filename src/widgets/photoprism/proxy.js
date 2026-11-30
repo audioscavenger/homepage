@@ -48,6 +48,8 @@ export default async function photoprismProxyHandler(req, res) {
 
   const json = JSON.parse(data.toString());
 
-  if (contentType) {res.setHeader("Content-Type", contentType);}
+  if (contentType) {
+    res.setHeader("Content-Type", contentType);
+  }
   return res.status(200).send(json?.config?.count);
 }

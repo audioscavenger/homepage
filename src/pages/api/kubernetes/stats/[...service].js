@@ -104,7 +104,9 @@ async function handler(req, res) {
       stats,
     });
   } catch (error) {
-    if (error) {logger.error(error);}
+    if (error) {
+      logger.error(error);
+    }
     res.status(500).send({
       error: "unknown error",
     });
