@@ -4,9 +4,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import createMockRes from "test-utils/create-mock-res";
 import { isAllowedHost, secureCookie, withAllowedHost, withAuth, withPageAuth } from "utils/auth";
 
-describe("handler authentication", () => {
-  const secret = "test-session-secret-at-least-32-characters";
+const secret = "test-session-secret-at-least-32-characters";
 
+const request = (cookies = {}) => ({ headers: { "x-prerender-revalidate": "public-image-key" }, cookies });
+
+describe("handler authentication", () => {
   beforeEach(() => {
     vi.stubEnv("HOMEPAGE_AUTH_ENABLED", "true");
     vi.stubEnv("HOMEPAGE_AUTH_SECRET", secret);
@@ -15,8 +17,6 @@ describe("handler authentication", () => {
     vi.stubEnv("NEXTAUTH_URL", "");
   });
   afterEach(() => vi.unstubAllEnvs());
-
-  const request = (cookies = {}) => ({ headers: { "x-prerender-revalidate": "public-image-key" }, cookies });
 
   it("rejects anonymous requests before the API handler runs, independently of middleware", async () => {
     const handler = vi.fn();
@@ -63,7 +63,9 @@ describe("handler authentication", () => {
             secret: kind === "wrong secret" ? "different-secret" : secret,
             maxAge: kind === "expired" ? -60 : 3600,
           });
-    if (kind === "missing secret") vi.stubEnv("HOMEPAGE_AUTH_SECRET", "");
+    if (kind === "missing secret") {
+      vi.stubEnv("HOMEPAGE_AUTH_SECRET", "");
+    }
     const handler = vi.fn();
     const res = createMockRes();
     await withAuth(handler)(request({ "next-auth.session-token": token }), res);

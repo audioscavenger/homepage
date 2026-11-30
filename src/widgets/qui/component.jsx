@@ -13,7 +13,7 @@ export default function Component({ service: configuredService }) {
   const { widget } = service;
 
   // A specific instance id selects per-instance stats; otherwise aggregate all instances.
-  const perInstance = widget.instance != null && widget.instance !== "";
+  const perInstance = widget.instance !== null && widget.instance !== undefined && widget.instance !== "";
   const mapping = perInstance ? "torrents" : "torrentsAll";
   const { data: torrentData, error: torrentError } = useWidgetAPI(widget, mapping);
 
@@ -64,7 +64,7 @@ export default function Component({ service: configuredService }) {
       <Block label="qui.total" value={t("common.number", { value: status ? status.all : stats.total })} />
       <Block label="qui.errored" value={t("common.number", { value: status ? status.errored : stats.error })} />
       {serverState && (
-        <Block label="qui.ratio" value={t("common.number", { value: parseFloat(serverState.global_ratio) })} />
+        <Block label="qui.ratio" value={t("common.number", { value: Number.parseFloat(serverState.global_ratio) })} />
       )}
       {serverState && (
         <Block

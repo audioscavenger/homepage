@@ -55,7 +55,7 @@ async function fetchFromPlexAPI(endpoint, widget) {
   try {
     const dataDecoded = xml2json(data.toString(), { compact: true });
     return [status, JSON.parse(dataDecoded), contentType];
-  } catch (e) {
+  } catch {
     logger.error("Error decoding Plex API data. Data: %s", data.toString());
     return [status, null];
   }
@@ -111,7 +111,7 @@ export default async function plexProxyHandler(req, res) {
         [status, apiData] = await fetchFromPlexAPI(libraryURL, widget);
         if (apiData && apiData.MediaContainer) {
           const sizeProp = apiData.MediaContainer._attributes["totalSize"] ? "totalSize" : "size";
-          const size = parseInt(apiData.MediaContainer._attributes[sizeProp], 10);
+          const size = Number.parseInt(apiData.MediaContainer._attributes[sizeProp], 10);
           if (library._attributes.type === "movie") {
             movies += size;
           } else if (library._attributes.type === "show") {

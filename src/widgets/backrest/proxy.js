@@ -19,8 +19,8 @@ export function buildResponse(plans) {
   const numFailure30Days = sumField(plans, "backupsFailed30days");
   const bytesAdded30Days = sumField(plans, "bytesAddedLast30days");
 
-  var numSuccessLatest = 0;
-  var numFailureLatest = 0;
+  let numSuccessLatest = 0;
+  let numFailureLatest = 0;
 
   plans.forEach((plan) => {
     const statuses = plan?.recentBackups?.status;
@@ -82,7 +82,9 @@ export default async function backrestProxyHandler(req, res) {
       return res.status(500).send({ error: { message: "Error getting data from Backrest", url, data } });
     }
 
-    if (contentType) res.setHeader("Content-Type", "application/json");
+    if (contentType) {
+      res.setHeader("Content-Type", "application/json");
+    }
     const plans = asJson(data).planSummaries;
     if (!Array.isArray(plans)) {
       logger.error("Invalid plans data: %s", JSON.stringify(plans));

@@ -52,8 +52,8 @@ export default function Component({ service }) {
       }
     } else {
       statusData.volume.volumeUseList.volumeUse.forEach((volume) => {
-        volumeTotalSize += parseInt(volume.total_size._cdata, 10);
-        volumeFreeSize += parseInt(volume.free_size._cdata, 10);
+        volumeTotalSize += Number.parseInt(volume.total_size._cdata, 10);
+        volumeFreeSize += Number.parseInt(volume.free_size._cdata, 10);
       });
     }
   } else {

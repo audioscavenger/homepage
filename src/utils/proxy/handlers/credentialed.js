@@ -32,9 +32,9 @@ export default async function credentialedProxyHandler(req, res, map) {
 
       const headers = {
         "Content-Type": "application/json",
-        ...(widgets[widget.type].headers ?? {}),
-        ...(widget.headers ?? {}),
-        ...(req.extraHeaders ?? {}),
+        ...widgets[widget.type].headers,
+        ...widget.headers,
+        ...req.extraHeaders,
       };
 
       if (widget.type === "stocks") {
@@ -179,10 +179,14 @@ export default async function credentialedProxyHandler(req, res, map) {
             .status(500)
             .json({ error: { message: "Invalid data", url: sanitizeErrorURL(url), data: resultData } });
         }
-        if (map) resultData = map(resultData, responseHeaders);
+        if (map) {
+          resultData = map(resultData, responseHeaders);
+        }
       }
 
-      if (contentType) res.setHeader("Content-Type", contentType);
+      if (contentType) {
+        res.setHeader("Content-Type", contentType);
+      }
       return res.status(status).send(resultData);
     }
   }

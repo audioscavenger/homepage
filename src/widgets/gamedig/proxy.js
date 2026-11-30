@@ -35,8 +35,10 @@ export default async function gamedigProxyHandler(req, res) {
       bots: serverData.bots.length,
       ping: serverData.ping,
     });
-  } catch (e) {
-    if (e) logger.error(e);
+  } catch (error) {
+    if (error) {
+      logger.error(error);
+    }
 
     res.status(200).send({
       online: false,

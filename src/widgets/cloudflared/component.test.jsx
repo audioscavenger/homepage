@@ -16,8 +16,12 @@ describe("widgets/cloudflared/component", () => {
 
   function mockResponses(stats, connections) {
     useWidgetAPI.mockImplementation((_widget, endpoint) => {
-      if (endpoint === "cfd_tunnel") return stats;
-      if (endpoint === "connections") return connections;
+      if (endpoint === "cfd_tunnel") {
+        return stats;
+      }
+      if (endpoint === "connections") {
+        return connections;
+      }
       throw new Error(`Unexpected endpoint: ${endpoint}`);
     });
   }

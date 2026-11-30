@@ -29,8 +29,12 @@ describe("widgets/octoprint/component", () => {
 
   it("renders state from job_stats when printer_stats errors but job_stats is available", () => {
     useWidgetAPI.mockImplementation((_widget, endpoint) => {
-      if (endpoint === "printer_stats") return { data: undefined, error: { message: "printer nope" } };
-      if (endpoint === "job_stats") return { data: { state: "Paused" }, error: undefined };
+      if (endpoint === "printer_stats") {
+        return { data: undefined, error: { message: "printer nope" } };
+      }
+      if (endpoint === "job_stats") {
+        return { data: { state: "Paused" }, error: undefined };
+      }
       return { data: undefined, error: undefined };
     });
 
@@ -53,7 +57,9 @@ describe("widgets/octoprint/component", () => {
           error: undefined,
         };
       }
-      if (endpoint === "job_stats") return { data: { progress: { completion: 12.3456 } }, error: undefined };
+      if (endpoint === "job_stats") {
+        return { data: { progress: { completion: 12.3456 } }, error: undefined };
+      }
       return { data: undefined, error: undefined };
     });
 

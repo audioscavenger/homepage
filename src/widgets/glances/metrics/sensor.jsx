@@ -28,7 +28,9 @@ export default function Component({ service }) {
     (newData) => {
       if (!newData?.error) {
         const sensorData = newData.find((item) => item.label === sensorName);
-        if (sensorData) addDataPoint({ value: sensorData.value });
+        if (sensorData) {
+          addDataPoint({ value: sensorData.value });
+        }
       }
     },
     [addDataPoint, sensorName],

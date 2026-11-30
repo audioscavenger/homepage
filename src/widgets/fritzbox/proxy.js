@@ -37,9 +37,9 @@ async function requestEndpoint(apiBaseUrl, service, action) {
     responseElements.forEach((element) => {
       response[element.name] = element.elements?.[0].text || "";
     });
-  } catch (e) {
+  } catch (error) {
     logger.debug(`Failed parsing ${service}->${action} response:`, data);
-    throw new Error(`Failed parsing '${action}' response`);
+    throw new Error(`Failed parsing '${action}' response`, { cause: error });
   }
 
   return response;
@@ -60,7 +60,7 @@ export default async function fritzboxProxyHandler(req, res) {
   }
 
   const serviceWidgetUrl = new URL(serviceWidget.url);
-  const port = serviceWidgetUrl.protocol === "https:" ? 49443 : 49000;
+  const port = serviceWidgetUrl.protocol === "https:" ? 49_443 : 49_000;
   const apiBaseUrl = `${serviceWidgetUrl.protocol}//${serviceWidgetUrl.hostname}:${port}`;
 
   if (!serviceWidget.fields?.length > 0) {
@@ -99,7 +99,8 @@ export default async function fritzboxProxyHandler(req, res) {
         sent: addonInfos?.NewX_AVM_DE_TotalBytesSent64 || 0,
         externalIPAddress: externalIPAddress?.NewExternalIPAddress || null,
         externalIPv6Address: externalIPv6Address?.NewExternalIPv6Address || null,
-        externalIPv6Prefix: ipv6Prefix && ipv6Len != null ? `${ipv6Prefix}/${ipv6Len}` : (ipv6Prefix ?? null),
+        externalIPv6Prefix:
+          ipv6Prefix && ipv6Len !== null && ipv6Len !== undefined ? `${ipv6Prefix}/${ipv6Len}` : (ipv6Prefix ?? null),
       });
     })
     .catch((error) => {

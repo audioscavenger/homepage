@@ -19,11 +19,15 @@ export default function ServicesGroup({
   const panel = useRef();
 
   useEffect(() => {
-    if (layout?.initiallyCollapsed ?? groupsInitiallyCollapsed) panel.current.style.height = `0`;
+    if (layout?.initiallyCollapsed ?? groupsInitiallyCollapsed) {
+      panel.current.style.height = `0`;
+    }
   }, [layout, groupsInitiallyCollapsed]);
 
   let groupPadding = layout?.header === false ? "px-1" : "p-1 pb-0";
-  if (isSubgroup) groupPadding = "";
+  if (isSubgroup) {
+    groupPadding = "";
+  }
 
   return (
     <div

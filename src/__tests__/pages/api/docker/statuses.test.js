@@ -8,8 +8,6 @@ const { state, DockerCtor, getDockerArguments, containersFromConfig, hasHomepage
       docker: null,
       containers: [],
       health: {},
-      containers: [],
-      health: {},
       dockerArgs: { conn: { socketPath: "/var/run/docker.sock" }, swarm: false },
     };
 
@@ -114,7 +112,9 @@ describe("pages/api/docker/statuses", () => {
     containersFromConfig.mockResolvedValue(new Set(["app"]));
     state.containers = [{ Names: ["/app"], Id: "cid1", State: "running", Status: "Up 2 hours (healthy)" }];
     state.docker.listContainers.mockImplementation(async (options) => {
-      if (options?.filters?.health) throw new Error("filter unsupported");
+      if (options?.filters?.health) {
+        throw new Error("filter unsupported");
+      }
       return state.containers;
     });
 

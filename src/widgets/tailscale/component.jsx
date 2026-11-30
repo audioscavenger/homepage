@@ -50,17 +50,29 @@ export default function Component({ service: configuredService }) {
   const compareDifferenceInTwoDates = (priorDate, futureDate) => {
     const diff = futureDate.getTime() - priorDate.getTime();
     const diffInYears = Math.ceil(diff / (1000 * 60 * 60 * 24 * 365));
-    if (diffInYears > 1) return t("tailscale.years", { number: diffInYears });
+    if (diffInYears > 1) {
+      return t("tailscale.years", { number: diffInYears });
+    }
     const diffInWeeks = Math.ceil(diff / (1000 * 60 * 60 * 24 * 7));
-    if (diffInWeeks > 1) return t("tailscale.weeks", { number: diffInWeeks });
+    if (diffInWeeks > 1) {
+      return t("tailscale.weeks", { number: diffInWeeks });
+    }
     const diffInDays = Math.ceil(diff / (1000 * 60 * 60 * 24));
-    if (diffInDays > 1) return t("tailscale.days", { number: diffInDays });
+    if (diffInDays > 1) {
+      return t("tailscale.days", { number: diffInDays });
+    }
     const diffInHours = Math.ceil(diff / (1000 * 60 * 60));
-    if (diffInHours > 1) return t("tailscale.hours", { number: diffInHours });
+    if (diffInHours > 1) {
+      return t("tailscale.hours", { number: diffInHours });
+    }
     const diffInMinutes = Math.ceil(diff / (1000 * 60));
-    if (diffInMinutes > 1) return t("tailscale.minutes", { number: diffInMinutes });
+    if (diffInMinutes > 1) {
+      return t("tailscale.minutes", { number: diffInMinutes });
+    }
     const diffInSeconds = Math.ceil(diff / 1000);
-    if (diffInSeconds > 10) return t("tailscale.seconds", { number: diffInSeconds });
+    if (diffInSeconds > 10) {
+      return t("tailscale.seconds", { number: diffInSeconds });
+    }
     return "Now";
   };
 
@@ -71,7 +83,9 @@ export default function Component({ service: configuredService }) {
   };
 
   const getExpiry = () => {
-    if (keyExpiryDisabled) return t("tailscale.never");
+    if (keyExpiryDisabled) {
+      return t("tailscale.never");
+    }
     const date = new Date(expires);
     return compareDifferenceInTwoDates(now, date);
   };

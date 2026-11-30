@@ -14,8 +14,10 @@ const { httpProxy, getServiceWidget, cache, xml2json, logger } = vi.hoisted(() =
       _reset: () => store.clear(),
     },
     xml2json: vi.fn((xml) => {
-      if (xml === "sessions") return JSON.stringify({ MediaContainer: { _attributes: { size: "2" } } });
-      if (xml === "libraries")
+      if (xml === "sessions") {
+        return JSON.stringify({ MediaContainer: { _attributes: { size: "2" } } });
+      }
+      if (xml === "libraries") {
         return JSON.stringify({
           MediaContainer: {
             Directory: [
@@ -25,9 +27,16 @@ const { httpProxy, getServiceWidget, cache, xml2json, logger } = vi.hoisted(() =
             ],
           },
         });
-      if (xml === "movies") return JSON.stringify({ MediaContainer: { _attributes: { size: "10" } } });
-      if (xml === "tv") return JSON.stringify({ MediaContainer: { _attributes: { totalSize: "20" } } });
-      if (xml === "albums") return JSON.stringify({ MediaContainer: { _attributes: { size: "30" } } });
+      }
+      if (xml === "movies") {
+        return JSON.stringify({ MediaContainer: { _attributes: { size: "10" } } });
+      }
+      if (xml === "tv") {
+        return JSON.stringify({ MediaContainer: { _attributes: { totalSize: "20" } } });
+      }
+      if (xml === "albums") {
+        return JSON.stringify({ MediaContainer: { _attributes: { size: "30" } } });
+      }
       return JSON.stringify({ MediaContainer: { _attributes: { size: "0" } } });
     }),
     logger: { debug: vi.fn(), error: vi.fn() },

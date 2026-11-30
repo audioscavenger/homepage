@@ -65,7 +65,7 @@ describe("widgets/crowdsec/component", () => {
 
   it("marks the alert count as truncated at the API limit", () => {
     useWidgetAPI
-      .mockReturnValueOnce({ data: new Array(500).fill({}), error: undefined })
+      .mockReturnValueOnce({ data: Array.from({ length: 500 }, () => ({})), error: undefined })
       .mockReturnValueOnce({ data: [], error: undefined });
 
     renderWithProviders(<Component service={{ widget: { type: "crowdsec" } }} />, {
@@ -77,7 +77,7 @@ describe("widgets/crowdsec/component", () => {
 
   it("does not mark the alert count below the API limit", () => {
     useWidgetAPI
-      .mockReturnValueOnce({ data: new Array(499).fill({}), error: undefined })
+      .mockReturnValueOnce({ data: Array.from({ length: 499 }, () => ({})), error: undefined })
       .mockReturnValueOnce({ data: [], error: undefined });
 
     const { container } = renderWithProviders(<Component service={{ widget: { type: "crowdsec" } }} />, {

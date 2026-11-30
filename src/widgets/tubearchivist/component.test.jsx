@@ -32,10 +32,18 @@ describe("widgets/tubearchivist/component", () => {
 
   it("renders counts when loaded", () => {
     useWidgetAPI.mockImplementation((_widget, endpoint) => {
-      if (endpoint === "downloads") return { data: { pending: 1 }, error: undefined };
-      if (endpoint === "videos") return { data: { doc_count: 2 }, error: undefined };
-      if (endpoint === "channels") return { data: { doc_count: 3 }, error: undefined };
-      if (endpoint === "playlists") return { data: { doc_count: 4 }, error: undefined };
+      if (endpoint === "downloads") {
+        return { data: { pending: 1 }, error: undefined };
+      }
+      if (endpoint === "videos") {
+        return { data: { doc_count: 2 }, error: undefined };
+      }
+      if (endpoint === "channels") {
+        return { data: { doc_count: 3 }, error: undefined };
+      }
+      if (endpoint === "playlists") {
+        return { data: { doc_count: 4 }, error: undefined };
+      }
       return { data: undefined, error: undefined };
     });
 

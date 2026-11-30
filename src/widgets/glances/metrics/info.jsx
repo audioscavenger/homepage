@@ -71,7 +71,7 @@ function Mem({ quicklookData, className = "" }) {
 }
 
 const defaultInterval = 1000;
-const defaultSystemInterval = 30000; // This data (OS, hostname, distribution) is usually super stable.
+const defaultSystemInterval = 30_000; // This data (OS, hostname, distribution) is usually super stable.
 
 export default function Component({ service }) {
   const { widget } = service;

@@ -8,7 +8,9 @@ vi.mock("@headlessui/react", async () => {
   const { Fragment } = React;
 
   function Transition({ as: As = Fragment, children }) {
-    if (As === Fragment) return <>{children}</>;
+    if (As === Fragment) {
+      return <>{children}</>;
+    }
     return <As>{children}</As>;
   }
 
@@ -21,11 +23,12 @@ vi.mock("@headlessui/react", async () => {
     return <button type="button" {...props} />;
   }
 
-  const DisclosurePanel = React.forwardRef(function DisclosurePanel(props, ref) {
+  const DisclosurePanel = React.forwardRef((props, ref) => {
     // HeadlessUI uses a boolean `static` prop; avoid forwarding it to the DOM.
     const { static: _static, ...rest } = props;
     return <div ref={ref} data-testid="disclosure-panel" {...rest} />;
   });
+  DisclosurePanel.displayName = "DisclosurePanel";
 
   Disclosure.Button = DisclosureButton;
   Disclosure.Panel = DisclosurePanel;

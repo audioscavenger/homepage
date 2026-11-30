@@ -7,7 +7,9 @@ import widgets from "widgets/widgets";
 const logger = createLogger("dockhandProxyHandler");
 
 async function login(widget) {
-  if (!widget.username || !widget.password) return false;
+  if (!widget.username || !widget.password) {
+    return false;
+  }
 
   const baseUrl = widget.url?.replace(/\/+$/, "");
   const [status] = await httpProxy(`${baseUrl}/api/auth/login`, {
@@ -58,7 +60,7 @@ export default async function dockhandProxyHandler(req, res) {
     }
   }
 
-  let resultData = data;
+  const resultData = data;
 
   if (status >= 400) {
     logger.error("HTTP Error %d calling %s", status, url.toString());
@@ -71,6 +73,8 @@ export default async function dockhandProxyHandler(req, res) {
     });
   }
 
-  if (contentType) res.setHeader("Content-Type", contentType);
+  if (contentType) {
+    res.setHeader("Content-Type", contentType);
+  }
   return res.status(status).send(resultData);
 }

@@ -47,12 +47,14 @@ export default async function transmissionProxyHandler(req, res) {
     },
   });
 
-  let [status, contentType, data, responseHeaders] = await httpProxy(url, {
+  const result = await httpProxy(url, {
     method,
     auth,
     body,
     headers,
   });
+  const [, , , responseHeaders] = result;
+  let [status, contentType, data] = result;
 
   if (status === 409) {
     logger.debug("Transmission is rejecting the request, but returning a CSRF token");
@@ -60,7 +62,7 @@ export default async function transmissionProxyHandler(req, res) {
     cache.put(`${headerCacheKey}.${service}`, headers);
 
     // retry the request, now with the CSRF token
-    [status, contentType, data, responseHeaders] = await httpProxy(url, {
+    [status, contentType, data] = await httpProxy(url, {
       method,
       auth,
       body,
@@ -73,6 +75,8 @@ export default async function transmissionProxyHandler(req, res) {
     return res.status(500).send({ error: { message: "Error getting data from Transmission", url, data } });
   }
 
-  if (contentType) res.setHeader("Content-Type", contentType);
+  if (contentType) {
+    res.setHeader("Content-Type", contentType);
+  }
   return res.status(status).send(data);
 }

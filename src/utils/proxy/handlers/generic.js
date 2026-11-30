@@ -19,16 +19,16 @@ export default async function genericProxyHandler(req, res, map) {
 
     if (widget) {
       // if there are more than one question marks, replace others to &
-      let urlString = formatApiCall(widgets[widget.type].api, { endpoint, ...widget }).replace(/(?<=\?.*)\?/g, "&");
+      let urlString = formatApiCall(widgets[widget.type].api, { endpoint, ...widget }).replaceAll(/(?<=\?.*)\?/g, "&");
       if (widget.type === "customapi" && widget.url?.endsWith("/")) {
         urlString += "/"; // Ensure we dont lose the trailing slash for custom API calls
       }
       const url = new URL(urlString);
 
       const headers = {
-        ...(widgets[widget.type].headers ?? {}),
-        ...(widget.headers ?? {}),
-        ...(req.extraHeaders ?? {}),
+        ...widgets[widget.type].headers,
+        ...widget.headers,
+        ...req.extraHeaders,
       };
 
       if (widget.username && widget.password) {
@@ -63,10 +63,14 @@ export default async function genericProxyHandler(req, res, map) {
             .status(status)
             .json({ error: { message: "Invalid data", url: sanitizeErrorURL(url), data: resultData } });
         }
-        if (map) resultData = map(resultData, responseHeaders);
+        if (map) {
+          resultData = map(resultData, responseHeaders);
+        }
       }
 
-      if (contentType) res.setHeader("Content-Type", contentType);
+      if (contentType) {
+        res.setHeader("Content-Type", contentType);
+      }
 
       if (status === 204 || status === 304) {
         return res.status(status).end();

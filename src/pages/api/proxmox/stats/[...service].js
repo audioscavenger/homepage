@@ -84,7 +84,7 @@ async function handler(req, res) {
       });
     }
 
-    let parsedData = JSON.parse(Buffer.from(data).toString());
+    const parsedData = JSON.parse(Buffer.from(data).toString());
 
     if (!parsedData || !parsedData.data) {
       return res.status(500).send({

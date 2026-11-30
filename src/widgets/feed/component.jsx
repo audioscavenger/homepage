@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-img-element */
 import classNames from "classnames";
 import Container from "components/services/widget/container";
 import { useTranslation } from "next-i18next/pages";
@@ -13,7 +12,9 @@ const hideBrokenImage = (e) => {
 };
 
 function FeedLink({ item, target, className, children }) {
-  if (!item.link) return <div className={className}>{children}</div>;
+  if (!item.link) {
+    return <div className={className}>{children}</div>;
+  }
   return (
     <a
       href={item.link}
@@ -28,7 +29,9 @@ function FeedLink({ item, target, className, children }) {
 
 function RelativeDate({ date }) {
   const { t } = useTranslation();
-  if (!date) return null;
+  if (!date) {
+    return null;
+  }
   return (
     <span className="shrink-0 text-theme-500 dark:text-theme-400">
       {t("common.relativeDate", { value: date, formatParams: { value: { style: "narrow", numeric: "auto" } } })}

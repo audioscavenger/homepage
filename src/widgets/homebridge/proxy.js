@@ -17,7 +17,7 @@ async function login(widget, service) {
   const loginBody = { username: widget.username.toString(), password: widget.password.toString() };
   const headers = { "Content-Type": "application/json" };
 
-  const [status, contentType, data, responseHeaders] = await httpProxy(loginUrl, {
+  const [, , data] = await httpProxy(loginUrl, {
     method: "POST",
     body: JSON.stringify(loginBody),
     headers,
@@ -28,8 +28,8 @@ async function login(widget, service) {
 
     cache.put(`${sessionTokenCacheKey}.${service}`, accessToken, expiresIn * 1000 - 5 * 60 * 1000); // expiresIn (s) - 5m
     return { accessToken };
-  } catch (e) {
-    logger.error("Unable to login to Homebridge API: %s", e);
+  } catch (error) {
+    logger.error("Unable to login to Homebridge API: %s", error);
   }
 
   return { accessToken: false };

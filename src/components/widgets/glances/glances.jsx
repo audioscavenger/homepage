@@ -75,7 +75,7 @@ export default function Widget({ options }) {
         mainTemp = convertToFahrenheit(mainTemp);
         maxTemp = convertToFahrenheit(maxTemp);
       }
-    } catch (e) {
+    } catch {
       // cpu sensor retrieval failed
     }
   }
@@ -85,8 +85,8 @@ export default function Widget({ options }) {
 
   if (options.disk) {
     disks = Array.isArray(options.disk)
-      ? options.disk.map((disk) => data.fs.find((d) => d.mnt_point === disk)).filter((d) => d)
-      : [data.fs.find((d) => d.mnt_point === options.disk)].filter((d) => d);
+      ? options.disk.map((disk) => data.fs.find((d) => d.mnt_point === disk)).filter(Boolean)
+      : [data.fs.find((d) => d.mnt_point === options.disk)].filter(Boolean);
   }
 
   const addedClasses = classNames("information-widget-glances", { expanded: options.expanded });
@@ -169,7 +169,7 @@ export default function Widget({ options }) {
       {options.uptime && data.uptime && (
         <Resource
           icon={FaRegClock}
-          value={data.uptime.replace(" days,", t("glances.days")).replace(/:\d\d:\d\d$/g, t("glances.hours"))}
+          value={data.uptime.replace(" days,", t("glances.days")).replaceAll(/:\d\d:\d\d$/g, t("glances.hours"))}
           label={t("glances.uptime")}
           percentage={Math.round((new Date().getSeconds() / 60) * 100).toString()}
         />

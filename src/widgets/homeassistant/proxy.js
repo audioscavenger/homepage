@@ -20,11 +20,11 @@ const defaultQueries = [
 ];
 
 function formatOutput(output, data) {
-  return output.replace(
+  return output.replaceAll(
     /\{.*?\}/g,
     (match) =>
       match
-        .replace(/\{|\}/g, "")
+        .replaceAll(/\{|\}/g, "")
         .split(".")
         .reduce((o, p) => (o ? o[p] : ""), data) ?? "",
   );

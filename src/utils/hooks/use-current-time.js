@@ -5,7 +5,9 @@ const stores = new Map();
 
 function getStore(refreshInterval) {
   const existing = stores.get(refreshInterval);
-  if (existing) return existing;
+  if (existing) {
+    return existing;
+  }
 
   const listeners = new Set();
   let now = null; // null until mounted, so SSR and hydration render the same thing

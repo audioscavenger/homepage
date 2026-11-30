@@ -10,7 +10,7 @@ export default function Component({ service }) {
   const { widget } = service;
 
   const { data: jdownloaderData, error: jdownloaderAPIError } = useWidgetAPI(widget, "unified", {
-    refreshInterval: 30000,
+    refreshInterval: 30_000,
   });
 
   if (jdownloaderAPIError) {

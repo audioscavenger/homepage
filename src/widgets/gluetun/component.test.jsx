@@ -44,7 +44,7 @@ describe("widgets/gluetun/component", () => {
   it("includes port_forwarded and uses the v2 endpoint when widget.version > 1", () => {
     useWidgetAPI
       .mockReturnValueOnce({ data: { public_ip: "1.2.3.4", region: "CA", country: "US" }, error: undefined })
-      .mockReturnValueOnce({ data: { port: 12345 }, error: undefined });
+      .mockReturnValueOnce({ data: { port: 12_345 }, error: undefined });
 
     const service = {
       widget: {
@@ -64,6 +64,6 @@ describe("widgets/gluetun/component", () => {
     expectBlockValue(container, "gluetun.public_ip", "1.2.3.4");
     expectBlockValue(container, "gluetun.region", "CA");
     expectBlockValue(container, "gluetun.country", "US");
-    expectBlockValue(container, "gluetun.port_forwarded", 12345);
+    expectBlockValue(container, "gluetun.port_forwarded", 12_345);
   });
 });

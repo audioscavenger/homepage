@@ -49,7 +49,7 @@ describe("components/services/ping", () => {
 
     render(<Ping groupName="g" serviceName="s" />);
 
-    expect(useSWR).toHaveBeenCalledWith("/api/ping?groupName=g&serviceName=s", { refreshInterval: 30000 });
+    expect(useSWR).toHaveBeenCalledWith("/api/ping?groupName=g&serviceName=s", { refreshInterval: 30_000 });
     expect(screen.getByText("123")).toBeInTheDocument();
     expect(screen.getByText("123").closest(".ping-status")).toHaveAttribute(
       "title",

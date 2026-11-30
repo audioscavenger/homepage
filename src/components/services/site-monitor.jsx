@@ -4,7 +4,7 @@ import useSWR from "swr";
 export default function SiteMonitor({ groupName, serviceName, style }) {
   const { t } = useTranslation();
   const { data, error } = useSWR(`/api/siteMonitor?${new URLSearchParams({ groupName, serviceName }).toString()}`, {
-    refreshInterval: 30000,
+    refreshInterval: 30_000,
   });
 
   let colorClass = "text-black/20 dark:text-white/40 opacity-20";
@@ -48,7 +48,7 @@ export default function SiteMonitor({ groupName, serviceName, style }) {
 
   if (style === "dot") {
     backgroundClass = "p-4";
-    colorClass = colorClass.replace(/text-/g, "bg-").replace(/\/\d\d/g, "");
+    colorClass = colorClass.replaceAll("text-", "bg-").replaceAll(/\/\d\d/g, "");
   }
 
   return (

@@ -40,7 +40,7 @@ describe("widgets/radarr/component", () => {
 
   it("renders counts and queue entries when enabled", () => {
     useWidgetAPI.mockImplementation((_widget, endpoint) => {
-      if (endpoint === "movie")
+      if (endpoint === "movie") {
         return {
           data: {
             wanted: 1,
@@ -53,8 +53,11 @@ describe("widgets/radarr/component", () => {
           },
           error: undefined,
         };
-      if (endpoint === "queue/status") return { data: { totalCount: 1 }, error: undefined };
-      if (endpoint === "queue/details")
+      }
+      if (endpoint === "queue/status") {
+        return { data: { totalCount: 1 }, error: undefined };
+      }
+      if (endpoint === "queue/details") {
         return {
           data: [
             {
@@ -74,6 +77,7 @@ describe("widgets/radarr/component", () => {
           ],
           error: undefined,
         };
+      }
       return { data: undefined, error: undefined };
     });
 

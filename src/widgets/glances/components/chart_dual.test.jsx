@@ -23,9 +23,7 @@ import ChartDual from "./chart_dual";
 
 describe("widgets/glances/components/chart_dual", () => {
   it("renders a dual-series chart scaffold", () => {
-    render(
-      <ChartDual dataPoints={[{ a: 1, b: 2 }]} formatter={(v) => String(v)} label={["A", "B"]} stackOffset="expand" />,
-    );
+    render(<ChartDual dataPoints={[{ a: 1, b: 2 }]} formatter={String} label={["A", "B"]} stackOffset="expand" />);
 
     expect(screen.getByTestId("ResponsiveContainer")).toBeInTheDocument();
     const chart = screen.getByTestId("AreaChart");
@@ -39,7 +37,7 @@ describe("widgets/glances/components/chart_dual", () => {
   });
 
   it("applies a fixed range on a hidden Y axis", () => {
-    render(<ChartDual dataPoints={[{ a: 1, b: 2 }]} formatter={(v) => String(v)} label={["A", "B"]} chartMin={0} />);
+    render(<ChartDual dataPoints={[{ a: 1, b: 2 }]} formatter={String} label={["A", "B"]} chartMin={0} />);
 
     const axis = screen.getByTestId("YAxis");
     expect(axis).toHaveAttribute("data-domain", "0,auto");

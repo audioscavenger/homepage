@@ -47,8 +47,8 @@ describe("widgets/urbackup/component", () => {
         clientStatuses: [
           // ok
           {
-            lastbackup: 1577836800,
-            lastbackup_image: 1577836800,
+            lastbackup: 1_577_836_800,
+            lastbackup_image: 1_577_836_800,
             file_ok: true,
             image_ok: true,
             image_not_supported: false,
@@ -56,8 +56,8 @@ describe("widgets/urbackup/component", () => {
           },
           // errored
           {
-            lastbackup: 1577836800,
-            lastbackup_image: 1577836800,
+            lastbackup: 1_577_836_800,
+            lastbackup_image: 1_577_836_800,
             file_ok: false,
             image_ok: true,
             image_not_supported: false,

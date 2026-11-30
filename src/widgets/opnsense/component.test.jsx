@@ -32,7 +32,9 @@ describe("widgets/opnsense/component", () => {
 
   it("renders error UI when either endpoint errors", () => {
     useWidgetAPI.mockImplementation((_widget, endpoint) => {
-      if (endpoint === "activity") return { data: undefined, error: { message: "nope" } };
+      if (endpoint === "activity") {
+        return { data: undefined, error: { message: "nope" } };
+      }
       return { data: undefined, error: undefined };
     });
 

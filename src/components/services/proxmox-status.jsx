@@ -44,7 +44,7 @@ export default function ProxmoxStatus({ service, style }) {
   }
 
   if (style === "dot") {
-    colorClass = colorClass.replace(/text-/g, "bg-").replace(/\/\d\d/g, "");
+    colorClass = colorClass.replaceAll("text-", "bg-").replaceAll(/\/\d\d/g, "");
     backgroundClass = "p-4 hover:bg-theme-500/10 dark:hover:bg-theme-900/20";
   }
 

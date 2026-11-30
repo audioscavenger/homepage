@@ -31,7 +31,7 @@ export default async function komodoProxyHandler(req, res) {
         headers,
       });
 
-      let resultData = data;
+      const resultData = data;
 
       if (status >= 400) {
         const errorURL = new URL(url);
@@ -46,7 +46,9 @@ export default async function komodoProxyHandler(req, res) {
         }
       }
 
-      if (contentType) res.setHeader("Content-Type", contentType);
+      if (contentType) {
+        res.setHeader("Content-Type", contentType);
+      }
       return res.status(status).send(resultData);
     }
   }

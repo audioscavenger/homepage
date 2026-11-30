@@ -35,9 +35,12 @@ describe("widgets/azuredevops/component", () => {
 
   it("renders pipeline result without PR blocks when includePR is false", () => {
     useWidgetAPI.mockImplementation((widget, endpoint) => {
-      if (endpoint === null) return { data: undefined, error: undefined };
-      if (endpoint === "pipeline")
+      if (endpoint === null) {
+        return { data: undefined, error: undefined };
+      }
+      if (endpoint === "pipeline") {
         return { data: { value: [{ result: "succeeded", status: "completed" }] }, error: undefined };
+      }
       return { data: undefined, error: undefined };
     });
 
@@ -51,8 +54,10 @@ describe("widgets/azuredevops/component", () => {
 
   it("renders pipeline status and PR aggregates when includePR is true", () => {
     useWidgetAPI.mockImplementation((widget, endpoint) => {
-      if (endpoint === "pipeline") return { data: { value: [{ status: "inProgress" }] }, error: undefined };
-      if (endpoint === "pr")
+      if (endpoint === "pipeline") {
+        return { data: { value: [{ status: "inProgress" }] }, error: undefined };
+      }
+      if (endpoint === "pr") {
         return {
           data: {
             count: 3,
@@ -64,6 +69,7 @@ describe("widgets/azuredevops/component", () => {
           },
           error: undefined,
         };
+      }
       return { data: undefined, error: undefined };
     });
 
@@ -82,8 +88,12 @@ describe("widgets/azuredevops/component", () => {
 
   it("renders PR error message when PR call returns an errorCode", () => {
     useWidgetAPI.mockImplementation((widget, endpoint) => {
-      if (endpoint === "pipeline") return { data: { value: [{ result: "succeeded" }] }, error: undefined };
-      if (endpoint === "pr") return { data: { errorCode: 1, message: "Bad PR" }, error: undefined };
+      if (endpoint === "pipeline") {
+        return { data: { value: [{ result: "succeeded" }] }, error: undefined };
+      }
+      if (endpoint === "pr") {
+        return { data: { errorCode: 1, message: "Bad PR" }, error: undefined };
+      }
       return { data: undefined, error: undefined };
     });
 

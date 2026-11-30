@@ -3,7 +3,7 @@ import { useContext } from "react";
 import { TabContext } from "utils/contexts/tab";
 
 function slugify(tabName) {
-  return tabName.toString().replace(/\s+/g, "-").toLowerCase();
+  return tabName.toString().replaceAll(/\s+/g, "-").toLowerCase();
 }
 
 export function slugifyAndEncode(tabName) {

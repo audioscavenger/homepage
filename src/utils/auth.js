@@ -3,12 +3,16 @@ import { getToken } from "next-auth/jwt";
 import { isAuthEnabled } from "utils/env";
 
 export function isAllowedHost(host) {
-  if (process.env.HOMEPAGE_ALLOWED_HOSTS === "*") return true;
+  if (process.env.HOMEPAGE_ALLOWED_HOSTS === "*") {
+    return true;
+  }
   const port = process.env.PORT || 3000;
   const allowedHosts = [`localhost:${port}`, `127.0.0.1:${port}`, `[::1]:${port}`].concat(
     process.env.HOMEPAGE_ALLOWED_HOSTS ? process.env.HOMEPAGE_ALLOWED_HOSTS.split(",") : [],
   );
-  if (host && allowedHosts.includes(host)) return true;
+  if (host && allowedHosts.includes(host)) {
+    return true;
+  }
   console.error(
     `Host validation failed for: ${host}. Hint: Set the HOMEPAGE_ALLOWED_HOSTS environment variable to allow requests from this host / port.`,
   );
@@ -34,7 +38,9 @@ export function secureCookie() {
 }
 
 async function authorized(req, res) {
-  if (!isAuthEnabled()) return true;
+  if (!isAuthEnabled()) {
+    return true;
+  }
 
   res.setHeader("Cache-Control", "private, no-store");
   return Boolean(
@@ -47,7 +53,7 @@ async function authorized(req, res) {
 }
 
 export function withAuth(handler, { public: isPublic } = {}) {
-  return withAllowedHost(async function authenticatedHandler(req, res) {
+  return withAllowedHost(async (req, res) => {
     if (!isPublic?.(req) && !(await authorized(req, res))) {
       return res.status(401).json({ error: "Unauthorized" });
     }

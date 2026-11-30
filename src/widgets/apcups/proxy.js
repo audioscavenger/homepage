@@ -21,11 +21,12 @@ function parseResponse(buffer) {
 
 function statusAsJSON(statusOutput) {
   return statusOutput?.reduce((output, line) => {
-    if (!line || line.startsWith("END APC")) return output;
+    if (!line || line.startsWith("END APC")) {
+      return output;
+    }
     const [key, value] = line.trim().split(":");
-    const newOutput = { ...output };
-    newOutput[key.trim()] = value?.trim();
-    return newOutput;
+    output[key.trim()] = value?.trim();
+    return output;
   }, {});
 }
 
@@ -54,8 +55,8 @@ async function getStatus(host = "127.0.0.1", port = 3551) {
           const buffer = Buffer.concat(response);
           const output = parseResponse(buffer);
           resolve(output);
-        } catch (e) {
-          reject(e);
+        } catch (error) {
+          reject(error);
         }
         socket.end();
       }
@@ -103,9 +104,9 @@ export default async function apcupsProxyHandler(req, res) {
     data.load = jsonData.LOADPCT;
     data.bcharge = jsonData.BCHARGE;
     data.timeleft = jsonData.TIMELEFT;
-  } catch (e) {
-    logger.error(e);
-    return res.status(500).json({ error: e.message });
+  } catch (error) {
+    logger.error(error);
+    return res.status(500).json({ error: error.message });
   }
 
   return res.status(200).send(data);

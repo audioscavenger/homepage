@@ -38,7 +38,9 @@ describe("widgets/vikunja/component", () => {
 
   it("computes project/task stats when loaded", () => {
     useWidgetAPI.mockImplementation((_widget, endpoint) => {
-      if (endpoint === "projects") return { data: [{ id: 1 }, { id: -1 }], error: undefined };
+      if (endpoint === "projects") {
+        return { data: [{ id: 1 }, { id: -1 }], error: undefined };
+      }
       if (endpoint === "tasks") {
         return {
           data: [

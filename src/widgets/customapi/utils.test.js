@@ -27,8 +27,8 @@ describe("widgets/customapi/utils", () => {
     [["a", "b", "c"], 3],
     ["abcd", 4],
     [{ a: 1, b: 2 }, 2],
-    [null, NaN],
-    [5, NaN],
+    [null, Number.NaN],
+    [5, Number.NaN],
   ])("getSize(%j) is %s", (input, expected) => {
     expect(getSize(input)).toEqual(expected);
   });

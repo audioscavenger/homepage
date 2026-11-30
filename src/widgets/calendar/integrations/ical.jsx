@@ -58,7 +58,7 @@ function buildEvent(event, type) {
 export default function Integration({ config, params, setEvents, hideErrors, timezone }) {
   const { t } = useTranslation();
   const { data: icalData, error: icalError } = useWidgetAPI(config, config.name, {
-    refreshInterval: 300000, // 5 minutes
+    refreshInterval: 300_000, // 5 minutes
   });
 
   const { events, dataError } = useMemo(() => {

@@ -7,7 +7,9 @@ import QueueEntry from "../../components/widgets/queue/queueEntry";
 import useWidgetAPI from "utils/proxy/use-widget-api";
 
 function getProgress(sizeLeft, size) {
-  if (!Number.isFinite(size) || size <= 0) return 0;
+  if (!Number.isFinite(size) || size <= 0) {
+    return 0;
+  }
   return Math.min(100, Math.max(0, (1 - sizeLeft / size) * 100));
 }
 

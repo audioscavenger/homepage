@@ -41,8 +41,11 @@ export default function Component({ service }) {
 
   const status = pools.some((p) => p.status === "degraded") ? "degraded" : pools[0]?.status;
   let statusValue = status;
-  if (status === "fullyOperational" || status === "noDataProtectionYet") statusValue = t("unifi_drive.healthy");
-  else if (status === "degraded") statusValue = t("unifi_drive.degraded");
+  if (status === "fullyOperational" || status === "noDataProtectionYet") {
+    statusValue = t("unifi_drive.healthy");
+  } else if (status === "degraded") {
+    statusValue = t("unifi_drive.degraded");
+  }
 
   return (
     <Container service={service}>

@@ -8,7 +8,7 @@ const udmpPrefix = "/proxy/network";
 async function getWidget(req, logger) {
   const { group, service, index } = req.query;
 
-  let widget = null;
+  let widget;
   if (group === "unifi_console" && service === "unifi_console") {
     // info widget
     const infowidgetIndex = req.query?.query ? JSON.parse(req.query.query).index : undefined;

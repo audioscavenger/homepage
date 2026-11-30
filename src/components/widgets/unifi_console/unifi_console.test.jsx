@@ -64,7 +64,7 @@ describe("components/widgets/unifi_console", () => {
               subsystem: "wan",
               status: "ok",
               gw_name: "Router",
-              "gw_system-stats": { uptime: 172800 },
+              "gw_system-stats": { uptime: 172_800 },
             },
             { subsystem: "lan", status: "unknown" },
             { subsystem: "wlan", status: "unknown" },
@@ -104,7 +104,7 @@ describe("components/widgets/unifi_console", () => {
             name: "site-2",
             desc: "My Site",
             health: [
-              { subsystem: "wan", status: "ok", gw_name: "My GW", "gw_system-stats": { uptime: 86400 } },
+              { subsystem: "wan", status: "ok", gw_name: "My GW", "gw_system-stats": { uptime: 86_400 } },
               { subsystem: "lan", status: "unknown" },
               { subsystem: "wlan", status: "unknown" },
             ],

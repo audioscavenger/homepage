@@ -39,8 +39,10 @@ describe("widgets/authentik/component", () => {
 
   it("computes v2 login/failed counts from action data", () => {
     useWidgetAPI.mockImplementation((widget, endpoint) => {
-      if (endpoint === "users") return { data: { pagination: { count: 10 } }, error: undefined };
-      if (endpoint === "datav2")
+      if (endpoint === "users") {
+        return { data: { pagination: { count: 10 } }, error: undefined };
+      }
+      if (endpoint === "datav2") {
         return {
           data: [
             { action: "login", count: 2 },
@@ -55,6 +57,7 @@ describe("widgets/authentik/component", () => {
           ],
           error: undefined,
         };
+      }
       return { data: undefined, error: undefined };
     });
 
@@ -79,8 +82,10 @@ describe("widgets/authentik/component", () => {
     const twentyFiveHoursAgo = now - 25 * 60 * 60 * 1000;
 
     useWidgetAPI.mockImplementation((widget, endpoint) => {
-      if (endpoint === "users") return { data: { pagination: { count: 5 } }, error: undefined };
-      if (endpoint === "login")
+      if (endpoint === "users") {
+        return { data: { pagination: { count: 5 } }, error: undefined };
+      }
+      if (endpoint === "login") {
         return {
           data: [
             { x_cord: oneHourAgo, y_cord: 2 },
@@ -88,7 +93,8 @@ describe("widgets/authentik/component", () => {
           ],
           error: undefined,
         };
-      if (endpoint === "login_failed")
+      }
+      if (endpoint === "login_failed") {
         return {
           data: [
             { x_cord: oneHourAgo, y_cord: 1 },
@@ -96,6 +102,7 @@ describe("widgets/authentik/component", () => {
           ],
           error: undefined,
         };
+      }
       return { data: undefined, error: undefined };
     });
 
@@ -116,9 +123,15 @@ describe("widgets/authentik/component", () => {
     const oneHourAgo = Date.now() - 60 * 60 * 1000;
 
     useWidgetAPI.mockImplementation((widget, endpoint) => {
-      if (endpoint === "users") return { data: { pagination: { count: 5 } }, error: undefined };
-      if (endpoint === "login") return { data: [{ x_cord: oneHourAgo, y_cord: 2 }], error: undefined };
-      if (endpoint === "login_failed") return { data: [{ x_cord: oneHourAgo, y_cord: 1 }], error: undefined };
+      if (endpoint === "users") {
+        return { data: { pagination: { count: 5 } }, error: undefined };
+      }
+      if (endpoint === "login") {
+        return { data: [{ x_cord: oneHourAgo, y_cord: 2 }], error: undefined };
+      }
+      if (endpoint === "login_failed") {
+        return { data: [{ x_cord: oneHourAgo, y_cord: 1 }], error: undefined };
+      }
       return { data: undefined, error: undefined };
     });
 

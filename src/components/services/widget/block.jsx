@@ -14,24 +14,34 @@ export default function Block({ value, highlightValue, label, field }) {
   const refined = settings?.blockStyle === "refined";
 
   const highlight = useMemo(() => {
-    if (!highlightConfig) return null;
+    if (!highlightConfig) {
+      return null;
+    }
     const labels = Array.isArray(label) ? label : [label];
     const candidates = [];
-    if (typeof field === "string") candidates.push(field);
+    if (typeof field === "string") {
+      candidates.push(field);
+    }
     for (const candidateLabel of labels) {
-      if (typeof candidateLabel === "string") candidates.push(candidateLabel);
+      if (typeof candidateLabel === "string") {
+        candidates.push(candidateLabel);
+      }
     }
 
     for (const candidate of candidates) {
       const result = evaluateHighlight(candidate, highlightValue ?? value, highlightConfig);
-      if (result) return result;
+      if (result) {
+        return result;
+      }
     }
 
     return null;
   }, [field, label, value, highlightValue, highlightConfig]);
 
   const highlightClass = useMemo(() => {
-    if (!highlight?.level) return undefined;
+    if (!highlight?.level) {
+      return undefined;
+    }
     return getHighlightClass(highlight.level, highlightConfig);
   }, [highlight, highlightConfig]);
 

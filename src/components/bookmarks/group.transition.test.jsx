@@ -13,7 +13,9 @@ vi.mock("@headlessui/react", async () => {
       setTimeout(() => beforeLeave?.(), 200);
     }, [beforeEnter, beforeLeave]);
 
-    if (As === Fragment) return <>{children}</>;
+    if (As === Fragment) {
+      return <>{children}</>;
+    }
     return <As>{children}</As>;
   }
 
@@ -26,20 +28,26 @@ vi.mock("@headlessui/react", async () => {
     return <button type="button" {...props} />;
   }
 
-  const DisclosurePanel = React.forwardRef(function DisclosurePanel(props, ref) {
+  const DisclosurePanel = React.forwardRef((props, ref) => {
     const { static: _static, ...rest } = props;
     return (
       <div
         ref={(node) => {
-          if (node) Object.defineProperty(node, "scrollHeight", { value: 50, configurable: true });
-          if (typeof ref === "function") ref(node);
-          else if (ref) ref.current = node;
+          if (node) {
+            Object.defineProperty(node, "scrollHeight", { value: 50, configurable: true });
+          }
+          if (typeof ref === "function") {
+            ref(node);
+          } else if (ref) {
+            ref.current = node;
+          }
         }}
         data-testid="disclosure-panel"
         {...rest}
       />
     );
   });
+  DisclosurePanel.displayName = "DisclosurePanel";
 
   Disclosure.Button = DisclosureButton;
   Disclosure.Panel = DisclosurePanel;

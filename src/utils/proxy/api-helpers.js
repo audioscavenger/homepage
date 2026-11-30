@@ -1,7 +1,7 @@
 export function formatApiCall(url, args) {
   const find = /\{.*?\}/g;
   const replace = (match) => {
-    const key = match.replace(/\{|\}/g, "");
+    const key = match.replaceAll(/\{|\}/g, "");
     let value = args[key];
     if (key === "url") {
       value = value.replace(/\/+$/, ""); // remove trailing slashes
@@ -9,7 +9,7 @@ export function formatApiCall(url, args) {
     return value?.toString() || "";
   };
 
-  return url.replace(find, replace).replace(find, replace);
+  return url.replaceAll(find, replace).replaceAll(find, replace);
 }
 
 export function parseVersionForUrl(version, defaultValue = null) {

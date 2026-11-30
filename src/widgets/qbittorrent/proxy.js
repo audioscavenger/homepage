@@ -16,7 +16,7 @@ async function login(widget) {
     body: loginBody,
   };
 
-  const [status, contentType, data] = await httpProxy(loginUrl, loginParams);
+  const [status, , data] = await httpProxy(loginUrl, loginParams);
   return [status, data];
 }
 
@@ -37,7 +37,9 @@ export default async function qbittorrentProxyHandler(req, res) {
 
   const url = new URL(formatApiCall("{url}/api/v2/{endpoint}", { endpoint, ...widget }));
   const params = { method: "GET", headers: {} };
-  if (widget.key) params.headers.Authorization = `Bearer ${widget.key}`;
+  if (widget.key) {
+    params.headers.Authorization = `Bearer ${widget.key}`;
+  }
 
   let [status, contentType, data] = await httpProxy(url, params);
   if (status === 403 && !widget.key) {
@@ -62,6 +64,8 @@ export default async function qbittorrentProxyHandler(req, res) {
     logger.error("HTTP %d getting data from qBittorrent.  Data: %s", status, data);
   }
 
-  if (contentType) res.setHeader("Content-Type", contentType);
+  if (contentType) {
+    res.setHeader("Content-Type", contentType);
+  }
   return res.status(status).send(data);
 }

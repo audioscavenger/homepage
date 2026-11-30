@@ -53,7 +53,7 @@ describe("widgets/unifi/component", () => {
             name: "default",
             desc: "Default",
             health: [
-              { subsystem: "wan", status: "ok", num_user: 0, num_adopted: 0, "gw_system-stats": { uptime: 86400 } },
+              { subsystem: "wan", status: "ok", num_user: 0, num_adopted: 0, "gw_system-stats": { uptime: 86_400 } },
               { subsystem: "lan", status: "ok", num_user: 2, num_adopted: 5 },
               { subsystem: "wlan", status: "ok", num_user: 3, num_adopted: 6 },
             ],

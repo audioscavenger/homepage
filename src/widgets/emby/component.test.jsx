@@ -23,9 +23,9 @@ function baseSession(overrides = {}) {
       SeriesName: "Show",
       ParentIndexNumber: 1,
       IndexNumber: 2,
-      RunTimeTicks: 100000000,
+      RunTimeTicks: 100_000_000,
     },
-    PlayState: { PositionTicks: 50000000, IsPaused: true, IsMuted: true },
+    PlayState: { PositionTicks: 50_000_000, IsPaused: true, IsMuted: true },
     TranscodingInfo: { IsVideoDirect: true, VideoDecoderIsHardware: true, VideoEncoderIsHardware: true },
     ...overrides,
   };

@@ -1,396 +1,427 @@
-import * as Icons from "react-icons/wi";
+import {
+  WiCloudy,
+  WiDayCloudy,
+  WiDayFog,
+  WiDayHaze,
+  WiDayRain,
+  WiDayRainMix,
+  WiDayShowers,
+  WiDaySleet,
+  WiDaySnow,
+  WiDaySprinkle,
+  WiDayStormShowers,
+  WiDaySunny,
+  WiDayThunderstorm,
+  WiDust,
+  WiNightAltCloudy,
+  WiNightAltRain,
+  WiNightAltRainMix,
+  WiNightAltShowers,
+  WiNightAltSleet,
+  WiNightAltSnow,
+  WiNightAltSprinkle,
+  WiNightAltStormShowers,
+  WiNightAltThunderstorm,
+  WiNightClear,
+  WiNightFog,
+  WiSandstorm,
+  WiSmoke,
+  WiStrongWind,
+  WiTornado,
+  WiWindy,
+} from "react-icons/wi";
 
 const conditions = [
   {
     code: 200,
     icon: {
-      day: Icons.WiDayStormShowers,
-      night: Icons.WiNightAltStormShowers,
+      day: WiDayStormShowers,
+      night: WiNightAltStormShowers,
     },
   },
   {
     code: 201,
     icon: {
-      day: Icons.WiDayThunderstorm,
-      night: Icons.WiNightAltThunderstorm,
+      day: WiDayThunderstorm,
+      night: WiNightAltThunderstorm,
     },
   },
   {
     code: 202,
     icon: {
-      day: Icons.WiDayThunderstorm,
-      night: Icons.WiNightAltThunderstorm,
+      day: WiDayThunderstorm,
+      night: WiNightAltThunderstorm,
     },
   },
   {
     code: 210,
     icon: {
-      day: Icons.WiDayStormShowers,
-      night: Icons.WiNightAltStormShowers,
+      day: WiDayStormShowers,
+      night: WiNightAltStormShowers,
     },
   },
   {
     code: 211,
     icon: {
-      day: Icons.WiDayThunderstorm,
-      night: Icons.WiNightAltThunderstorm,
+      day: WiDayThunderstorm,
+      night: WiNightAltThunderstorm,
     },
   },
   {
     code: 212,
     icon: {
-      day: Icons.WiDayThunderstorm,
-      night: Icons.WiNightAltThunderstorm,
+      day: WiDayThunderstorm,
+      night: WiNightAltThunderstorm,
     },
   },
   {
     code: 221,
     icon: {
-      day: Icons.WiDayThunderstorm,
-      night: Icons.WiNightAltThunderstorm,
+      day: WiDayThunderstorm,
+      night: WiNightAltThunderstorm,
     },
   },
   {
     code: 230,
     icon: {
-      day: Icons.WiDayStormShowers,
-      night: Icons.WiNightAltStormShowers,
+      day: WiDayStormShowers,
+      night: WiNightAltStormShowers,
     },
   },
   {
     code: 231,
     icon: {
-      day: Icons.WiDayStormShowers,
-      night: Icons.WiNightAltStormShowers,
+      day: WiDayStormShowers,
+      night: WiNightAltStormShowers,
     },
   },
   {
     code: 232,
     icon: {
-      day: Icons.WiDayThunderstorm,
-      night: Icons.WiNightAltThunderstorm,
+      day: WiDayThunderstorm,
+      night: WiNightAltThunderstorm,
     },
   },
 
   {
     code: 300,
     icon: {
-      day: Icons.WiDaySprinkle,
-      night: Icons.WiNightAltSprinkle,
+      day: WiDaySprinkle,
+      night: WiNightAltSprinkle,
     },
   },
   {
     code: 301,
     icon: {
-      day: Icons.WiDaySprinkle,
-      night: Icons.WiNightAltSprinkle,
+      day: WiDaySprinkle,
+      night: WiNightAltSprinkle,
     },
   },
   {
     code: 302,
     icon: {
-      day: Icons.WiDayRain,
-      night: Icons.WiNightAltRain,
+      day: WiDayRain,
+      night: WiNightAltRain,
     },
   },
   {
     code: 310,
     icon: {
-      day: Icons.WiDaySprinkle,
-      night: Icons.WiNightAltSprinkle,
+      day: WiDaySprinkle,
+      night: WiNightAltSprinkle,
     },
   },
   {
     code: 311,
     icon: {
-      day: Icons.WiDayRain,
-      night: Icons.WiNightAltRain,
+      day: WiDayRain,
+      night: WiNightAltRain,
     },
   },
   {
     code: 312,
     icon: {
-      day: Icons.WiDayRain,
-      night: Icons.WiNightAltRain,
+      day: WiDayRain,
+      night: WiNightAltRain,
     },
   },
   {
     code: 313,
     icon: {
-      day: Icons.WiDayShowers,
-      night: Icons.WiNightAltShowers,
+      day: WiDayShowers,
+      night: WiNightAltShowers,
     },
   },
   {
     code: 314,
     icon: {
-      day: Icons.WiDayShowers,
-      night: Icons.WiNightAltShowers,
+      day: WiDayShowers,
+      night: WiNightAltShowers,
     },
   },
   {
     code: 321,
     icon: {
-      day: Icons.WiDayShowers,
-      night: Icons.WiNightAltShowers,
+      day: WiDayShowers,
+      night: WiNightAltShowers,
     },
   },
 
   {
     code: 500,
     icon: {
-      day: Icons.WiDayRain,
-      night: Icons.WiNightAltRain,
+      day: WiDayRain,
+      night: WiNightAltRain,
     },
   },
   {
     code: 501,
     icon: {
-      day: Icons.WiDayRain,
-      night: Icons.WiNightAltRain,
+      day: WiDayRain,
+      night: WiNightAltRain,
     },
   },
   {
     code: 502,
     icon: {
-      day: Icons.WiDayRain,
-      night: Icons.WiNightAltRain,
+      day: WiDayRain,
+      night: WiNightAltRain,
     },
   },
   {
     code: 503,
     icon: {
-      day: Icons.WiDayRain,
-      night: Icons.WiNightAltRain,
+      day: WiDayRain,
+      night: WiNightAltRain,
     },
   },
   {
     code: 504,
     icon: {
-      day: Icons.WiDayRain,
-      night: Icons.WiNightAltRain,
+      day: WiDayRain,
+      night: WiNightAltRain,
     },
   },
   {
     code: 511,
     icon: {
-      day: Icons.WiDaySleet,
-      night: Icons.WiNightAltSleet,
+      day: WiDaySleet,
+      night: WiNightAltSleet,
     },
   },
   {
     code: 520,
     icon: {
-      day: Icons.WiDayShowers,
-      night: Icons.WiNightAltShowers,
+      day: WiDayShowers,
+      night: WiNightAltShowers,
     },
   },
   {
     code: 521,
     icon: {
-      day: Icons.WiDayShowers,
-      night: Icons.WiNightAltShowers,
+      day: WiDayShowers,
+      night: WiNightAltShowers,
     },
   },
   {
     code: 522,
     icon: {
-      day: Icons.WiDayShowers,
-      night: Icons.WiNightAltShowers,
+      day: WiDayShowers,
+      night: WiNightAltShowers,
     },
   },
   {
     code: 531,
     icon: {
-      day: Icons.WiDayShowers,
-      night: Icons.WiNightAltShowers,
+      day: WiDayShowers,
+      night: WiNightAltShowers,
     },
   },
 
   {
     code: 600,
     icon: {
-      day: Icons.WiDaySnow,
-      night: Icons.WiNightAltSnow,
+      day: WiDaySnow,
+      night: WiNightAltSnow,
     },
   },
   {
     code: 601,
     icon: {
-      day: Icons.WiDaySnow,
-      night: Icons.WiNightAltSnow,
+      day: WiDaySnow,
+      night: WiNightAltSnow,
     },
   },
   {
     code: 602,
     icon: {
-      day: Icons.WiDaySnow,
-      night: Icons.WiNightAltSnow,
+      day: WiDaySnow,
+      night: WiNightAltSnow,
     },
   },
   {
     code: 611,
     icon: {
-      day: Icons.WiDaySleet,
-      night: Icons.WiNightAltSleet,
+      day: WiDaySleet,
+      night: WiNightAltSleet,
     },
   },
   {
     code: 612,
     icon: {
-      day: Icons.WiDaySleet,
-      night: Icons.WiNightAltSleet,
+      day: WiDaySleet,
+      night: WiNightAltSleet,
     },
   },
   {
     code: 613,
     icon: {
-      day: Icons.WiDaySleet,
-      night: Icons.WiNightAltSleet,
+      day: WiDaySleet,
+      night: WiNightAltSleet,
     },
   },
   {
     code: 615,
     icon: {
-      day: Icons.WiDayRainMix,
-      night: Icons.WiNightAltRainMix,
+      day: WiDayRainMix,
+      night: WiNightAltRainMix,
     },
   },
   {
     code: 616,
     icon: {
-      day: Icons.WiDayRainMix,
-      night: Icons.WiNightAltRainMix,
+      day: WiDayRainMix,
+      night: WiNightAltRainMix,
     },
   },
   {
     code: 620,
     icon: {
-      day: Icons.WiDaySnow,
-      night: Icons.WiNightAltSnow,
+      day: WiDaySnow,
+      night: WiNightAltSnow,
     },
   },
   {
     code: 621,
     icon: {
-      day: Icons.WiDaySnow,
-      night: Icons.WiNightAltSnow,
+      day: WiDaySnow,
+      night: WiNightAltSnow,
     },
   },
   {
     code: 622,
     icon: {
-      day: Icons.WiDaySnow,
-      night: Icons.WiNightAltSnow,
+      day: WiDaySnow,
+      night: WiNightAltSnow,
     },
   },
 
   {
     code: 701,
     icon: {
-      day: Icons.WiDayFog,
-      night: Icons.WiNightFog,
+      day: WiDayFog,
+      night: WiNightFog,
     },
   },
   {
     code: 711,
     icon: {
-      day: Icons.WiSmoke,
-      night: Icons.WiSmoke,
+      day: WiSmoke,
+      night: WiSmoke,
     },
   },
   {
     code: 721,
     icon: {
-      day: Icons.WiDayHaze,
-      night: Icons.WiWindy,
+      day: WiDayHaze,
+      night: WiWindy,
     },
   },
   {
     code: 731,
     icon: {
-      day: Icons.WiDust,
-      night: Icons.WiDust,
+      day: WiDust,
+      night: WiDust,
     },
   },
   {
     code: 741,
     icon: {
-      day: Icons.WiDayFog,
-      night: Icons.WiNightFog,
+      day: WiDayFog,
+      night: WiNightFog,
     },
   },
   {
     code: 751,
     icon: {
-      day: Icons.WiDust,
-      night: Icons.WiDust,
+      day: WiDust,
+      night: WiDust,
     },
   },
   {
     code: 761,
     icon: {
-      day: Icons.WiSandstorm,
-      night: Icons.WiSandstorm,
+      day: WiSandstorm,
+      night: WiSandstorm,
     },
   },
   {
     code: 762,
     icon: {
-      day: Icons.WiDust,
-      night: Icons.WiDust,
+      day: WiDust,
+      night: WiDust,
     },
   },
   {
     code: 771,
     icon: {
-      day: Icons.WiStrongWind,
-      night: Icons.WiStrongWind,
+      day: WiStrongWind,
+      night: WiStrongWind,
     },
   },
 
   {
     code: 781,
     icon: {
-      day: Icons.WiTornado,
-      night: Icons.WiTornado,
+      day: WiTornado,
+      night: WiTornado,
     },
   },
 
   {
     code: 800,
     icon: {
-      day: Icons.WiDaySunny,
-      night: Icons.WiNightClear,
+      day: WiDaySunny,
+      night: WiNightClear,
     },
   },
 
   {
     code: 801,
     icon: {
-      day: Icons.WiDayCloudy,
-      night: Icons.WiNightAltCloudy,
+      day: WiDayCloudy,
+      night: WiNightAltCloudy,
     },
   },
   {
     code: 802,
     icon: {
-      day: Icons.WiDayCloudy,
-      night: Icons.WiNightAltCloudy,
+      day: WiDayCloudy,
+      night: WiNightAltCloudy,
     },
   },
   {
     code: 803,
     icon: {
-      day: Icons.WiDayCloudy,
-      night: Icons.WiNightAltCloudy,
+      day: WiDayCloudy,
+      night: WiNightAltCloudy,
     },
   },
   {
     code: 804,
     icon: {
-      day: Icons.WiCloudy,
-      night: Icons.WiCloudy,
+      day: WiCloudy,
+      night: WiCloudy,
     },
   },
 ];
@@ -408,5 +439,5 @@ export default function mapIcon(weatherStatusCode, timeOfDay) {
     }
   }
 
-  return Icons.WiDaySunny;
+  return WiDaySunny;
 }

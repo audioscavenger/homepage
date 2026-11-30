@@ -53,7 +53,7 @@ describe("widgets/coinmarketcap/component", () => {
           BTC: {
             id: 1,
             name: "Bitcoin",
-            quote: { USD: { price: 30000, percent_change_1h: 1.234, percent_change_24h: -2.5 } },
+            quote: { USD: { price: 30_000, percent_change_1h: 1.234, percent_change_24h: -2.5 } },
           },
           ETH: {
             id: 2,

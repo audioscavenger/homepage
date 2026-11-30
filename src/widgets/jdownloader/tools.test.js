@@ -1,4 +1,4 @@
-import crypto from "crypto";
+import crypto from "node:crypto";
 import { describe, expect, it, vi } from "vitest";
 
 import { createEncryptionToken, decrypt, encrypt, sha256, uniqueRid, validateRid } from "./tools";

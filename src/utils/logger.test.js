@@ -1,17 +1,17 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+function ConsoleTransport(opts) {
+  this.opts = opts;
+}
+function FileTransport(opts) {
+  this.opts = opts;
+}
+
 const { state, winston, checkAndCopyConfig, getSettings } = vi.hoisted(() => {
   const state = {
     created: [],
     lastCreateLoggerArgs: null,
   };
-
-  function ConsoleTransport(opts) {
-    this.opts = opts;
-  }
-  function FileTransport(opts) {
-    this.opts = opts;
-  }
 
   const createLogger = vi.fn((args) => {
     state.lastCreateLoggerArgs = args;

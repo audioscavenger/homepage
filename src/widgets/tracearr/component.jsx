@@ -19,14 +19,13 @@ function millisecondsToString(milliseconds) {
   if (hours > 0) {
     parts.push(hours);
   }
-  parts.push(minutes);
-  parts.push(seconds);
+  parts.push(minutes, seconds);
 
   return parts.map((part) => part.toString().padStart(2, "0")).join(":");
 }
 
 function generateStreamTitle(session, enableUser, showEpisodeNumber) {
-  let stream_title = "";
+  let stream_title;
   const { mediaType, mediaTitle, showTitle, seasonNumber, episodeNumber, username } = session;
 
   if (mediaType === "episode" && showEpisodeNumber) {

@@ -7,16 +7,16 @@ import useWidgetAPI from "utils/proxy/use-widget-api";
 function relativeDate(date) {
   const seconds = Math.abs(Math.floor((new Date() - date) / 1000));
 
-  let interval = Math.abs(seconds / 31536000);
+  let interval = Math.abs(seconds / 31_536_000);
 
   if (interval > 1) {
     return `${Math.floor(interval)} y`;
   }
-  interval = seconds / 2592000;
+  interval = seconds / 2_592_000;
   if (interval > 1) {
     return `${Math.floor(interval)} mo`;
   }
-  interval = seconds / 86400;
+  interval = seconds / 86_400;
   if (interval > 1) {
     return `${Math.floor(interval)} d`;
   }

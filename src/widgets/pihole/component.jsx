@@ -30,22 +30,25 @@ export default function Component({ service: configuredService }) {
     );
   }
 
-  let blockedValue = `${t("common.number", { value: parseInt(piholeData.ads_blocked_today, 10) })}`;
+  let blockedValue = `${t("common.number", { value: Number.parseInt(piholeData.ads_blocked_today, 10) })}`;
   if (!widget.fields.includes("blocked_percent")) {
-    blockedValue += ` (${t("common.percent", { value: parseFloat(piholeData.ads_percentage_today).toPrecision(3) })})`;
+    blockedValue += ` (${t("common.percent", { value: Number.parseFloat(piholeData.ads_percentage_today).toPrecision(3) })})`;
   }
 
   return (
     <Container service={service}>
-      <Block label="pihole.queries" value={t("common.number", { value: parseInt(piholeData.dns_queries_today, 10) })} />
+      <Block
+        label="pihole.queries"
+        value={t("common.number", { value: Number.parseInt(piholeData.dns_queries_today, 10) })}
+      />
       <Block label="pihole.blocked" value={blockedValue} />
       <Block
         label="pihole.blocked_percent"
-        value={t("common.percent", { value: parseFloat(piholeData.ads_percentage_today).toPrecision(3) })}
+        value={t("common.percent", { value: Number.parseFloat(piholeData.ads_percentage_today).toPrecision(3) })}
       />
       <Block
         label="pihole.gravity"
-        value={t("common.number", { value: parseInt(piholeData.domains_being_blocked, 10) })}
+        value={t("common.number", { value: Number.parseInt(piholeData.domains_being_blocked, 10) })}
       />
     </Container>
   );

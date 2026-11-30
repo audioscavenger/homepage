@@ -53,8 +53,12 @@ describe("widgets/slskd/component", () => {
           error: undefined,
         };
       }
-      if (endpoint === "downloads") return { data: [{ id: 1 }], error: undefined };
-      if (endpoint === "uploads") return { data: [{ id: 1 }, { id: 2 }], error: undefined };
+      if (endpoint === "downloads") {
+        return { data: [{ id: 1 }], error: undefined };
+      }
+      if (endpoint === "uploads") {
+        return { data: [{ id: 1 }, { id: 2 }], error: undefined };
+      }
       return { data: undefined, error: undefined };
     });
 

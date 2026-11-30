@@ -11,7 +11,9 @@ const { state, useSWR, getStoredProvider } = vi.hoisted(() => ({
     widgets: {},
   },
   useSWR: vi.fn((key) => {
-    if (key === "/api/widgets") return { data: state.widgets, error: undefined };
+    if (key === "/api/widgets") {
+      return { data: state.widgets, error: undefined };
+    }
     return { data: undefined, error: undefined };
   }),
   getStoredProvider: vi.fn(() => null),
@@ -22,9 +24,7 @@ vi.mock("swr", () => ({
 }));
 
 vi.mock("./resolvedicon", () => ({
-  default: function ResolvedIconMock() {
-    return <div data-testid="resolved-icon" />;
-  },
+  default: () => <div data-testid="resolved-icon" />,
 }));
 
 vi.mock("./widgets/search/search", () => ({
@@ -155,7 +155,9 @@ describe("components/quicklaunch", () => {
 
     await act(async () => {
       // Close/reset schedules timeouts (200ms + 300ms); flush them to avoid state updates after cleanup.
-      await new Promise((r) => setTimeout(r, 350));
+      await new Promise((r) => {
+        setTimeout(r, 350);
+      });
     });
 
     expect(openSpy).toHaveBeenCalledWith("https://example.com/", "_self", "noreferrer");
@@ -182,7 +184,9 @@ describe("components/quicklaunch", () => {
 
     fireEvent.keyDown(input, { key: "Escape" });
     await act(async () => {
-      await new Promise((r) => setTimeout(r, 350));
+      await new Promise((r) => {
+        setTimeout(r, 350);
+      });
     });
 
     // reopen by "typing" a character, the way pages/index does
@@ -211,7 +215,9 @@ describe("components/quicklaunch", () => {
     fireEvent.keyDown(input, { key: "Escape" });
 
     await act(async () => {
-      await new Promise((r) => setTimeout(r, 350));
+      await new Promise((r) => {
+        setTimeout(r, 350);
+      });
     });
 
     expect(input).toHaveValue("");
@@ -256,7 +262,9 @@ describe("components/quicklaunch", () => {
     fireEvent.click(button0);
 
     await act(async () => {
-      await new Promise((r) => setTimeout(r, 350));
+      await new Promise((r) => {
+        setTimeout(r, 350);
+      });
     });
 
     expect(openSpy).toHaveBeenCalledWith("https://alpha.example", "_self", "noreferrer");
@@ -287,7 +295,9 @@ describe("components/quicklaunch", () => {
     fireEvent.click(document.querySelector('button[data-index="2"]'));
 
     await act(async () => {
-      await new Promise((r) => setTimeout(r, 350));
+      await new Promise((r) => {
+        setTimeout(r, 350);
+      });
     });
 
     expect(openSpy).toHaveBeenCalledWith("https://almond.example", "_self", "noreferrer");
@@ -310,7 +320,9 @@ describe("components/quicklaunch", () => {
     fireEvent.keyDown(button0, { key: "Escape" });
 
     await act(async () => {
-      await new Promise((r) => setTimeout(r, 350));
+      await new Promise((r) => {
+        setTimeout(r, 350);
+      });
     });
 
     expect(input).toHaveValue("");
@@ -350,7 +362,7 @@ describe("components/quicklaunch", () => {
       json: async () => ["test", ["test 1", "test 2", "test 3", "test 4", "test 5"]],
     }));
 
-    fetch = fetchSpy;
+    globalThis.fetch = fetchSpy;
 
     renderWithProviders(<Wrapper />, {
       settings: {
@@ -387,7 +399,7 @@ describe("components/quicklaunch", () => {
 
     expect(input).toHaveValue("test 1");
 
-    fetch = originalFetch;
+    globalThis.fetch = originalFetch;
   });
 
   it("uses the stored provider when the search widget provides a provider list", async () => {
@@ -453,7 +465,9 @@ describe("components/quicklaunch", () => {
     fireEvent.click(backdrop);
 
     await act(async () => {
-      await new Promise((r) => setTimeout(r, 350));
+      await new Promise((r) => {
+        setTimeout(r, 350);
+      });
     });
 
     expect(input).toHaveValue("");

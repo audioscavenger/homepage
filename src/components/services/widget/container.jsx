@@ -33,7 +33,9 @@ export default function Container({ error = false, children, service }) {
 
   let visibleChildren = childrenArray;
   let fields = service?.widget?.fields;
-  if (typeof fields === "string") fields = JSON.parse(service.widget.fields);
+  if (typeof fields === "string") {
+    fields = JSON.parse(service.widget.fields);
+  }
   const type = service?.widget?.type;
   if (fields && type) {
     // if the field contains a "." then it most likely contains a common loc value

@@ -1,8 +1,8 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "fs";
 import { createHash, timingSafeEqual } from "node:crypto";
-import { join } from "path";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
-import * as yaml from "js-yaml";
+import { dump } from "js-yaml";
 
 import { CONF_DIR } from "utils/config/config";
 import { loadYaml } from "utils/config/yaml";
@@ -66,7 +66,9 @@ function requiredToken() {
 }
 
 function tokenMatches(provided, expectedDigest) {
-  if (typeof provided !== "string") return false;
+  if (typeof provided !== "string") {
+    return false;
+  }
   const providedDigest = createHash("sha256").update(provided, "utf8").digest();
   return timingSafeEqual(providedDigest, expectedDigest);
 }
@@ -125,8 +127,10 @@ const PLACEHOLDER_TOKEN_PATTERN = /__HOMEPAGE_MCP_PLACEHOLDER_(\d+)__/g;
 // mask {{HOMEPAGE_*}} placeholders so they survive a parse/dump round-trip
 function parseYamlConfig(file) {
   const placeholders = [];
-  const masked = readConfig(file).replace(PLACEHOLDER_PATTERN, (match, quote, key) => {
-    if (!HOMEPAGE_KEY_PATTERN.test(key)) return match;
+  const masked = readConfig(file).replaceAll(PLACEHOLDER_PATTERN, (match, quote, key) => {
+    if (!HOMEPAGE_KEY_PATTERN.test(key)) {
+      return match;
+    }
     placeholders.push(match);
     return `__HOMEPAGE_MCP_PLACEHOLDER_${placeholders.length - 1}__`;
   });
@@ -177,9 +181,10 @@ function ensureWriteEnabled() {
 }
 
 function dumpYamlConfig(file, content, placeholders) {
-  const dumped = yaml
-    .dump(content, { lineWidth: -1, noRefs: true })
-    .replace(PLACEHOLDER_TOKEN_PATTERN, (match, index) => placeholders[index] ?? match);
+  const dumped = dump(content, { lineWidth: -1, noRefs: true }).replaceAll(
+    PLACEHOLDER_TOKEN_PATTERN,
+    (match, index) => placeholders[index] ?? match,
+  );
   mkdirSync(CONF_DIR, { recursive: true });
   writeFileSync(configPath(file), dumped, "utf8");
   return dumped;
@@ -187,7 +192,9 @@ function dumpYamlConfig(file, content, placeholders) {
 
 function addService(args) {
   const disabled = ensureWriteEnabled();
-  if (disabled) return disabled;
+  if (disabled) {
+    return disabled;
+  }
 
   if (typeof args.group !== "string" || !args.group.trim()) {
     throw new Error("group must be a non-empty string");
@@ -240,7 +247,9 @@ function addService(args) {
 
 function addInfoWidget(args) {
   const disabled = ensureWriteEnabled();
-  if (disabled) return disabled;
+  if (disabled) {
+    return disabled;
+  }
 
   if (typeof args.type !== "string" || !args.type.trim()) {
     throw new Error("type must be a non-empty string");
@@ -410,12 +419,14 @@ function callTool(name, args = {}) {
     }
     case "validate_config_file": {
       assertKnownConfigFile(args.file);
-      const content = Object.prototype.hasOwnProperty.call(args, "content") ? args.content : readConfig(args.file);
+      const content = Object.hasOwn(args, "content") ? args.content : readConfig(args.file);
       return textContent(JSON.stringify(validateYaml(args.file, content), null, 2));
     }
     case "write_config_file": {
       const disabled = ensureWriteEnabled();
-      if (disabled) return disabled;
+      if (disabled) {
+        return disabled;
+      }
 
       assertKnownConfigFile(args.file);
       if (typeof args.content !== "string") {
@@ -458,7 +469,9 @@ export function mcpEnabled() {
 }
 
 export function mcpTokenConfigError() {
-  if (!enabled()) return null;
+  if (!enabled()) {
+    return null;
+  }
   const token = requiredToken();
   if (token && token.length < MIN_TOKEN_LENGTH) {
     return `HOMEPAGE_MCP_TOKEN must be at least ${MIN_TOKEN_LENGTH} characters. Generate one with: openssl rand -base64 32`;
@@ -468,7 +481,9 @@ export function mcpTokenConfigError() {
 
 export function mcpTokenAuthorized(req) {
   const token = requiredToken();
-  if (!token || token.length < MIN_TOKEN_LENGTH) return false;
+  if (!token || token.length < MIN_TOKEN_LENGTH) {
+    return false;
+  }
 
   const authHeader = req.headers.authorization;
   const bearerToken = typeof authHeader === "string" && authHeader.startsWith("Bearer ") ? authHeader.slice(7) : null;
@@ -478,7 +493,7 @@ export function mcpTokenAuthorized(req) {
 
 export function handleMcpRequest(message) {
   if (!message || message.jsonrpc !== "2.0" || typeof message.method !== "string") {
-    return jsonRpcError(message?.id, -32600, "Invalid JSON-RPC request");
+    return jsonRpcError(message?.id, -32_600, "Invalid JSON-RPC request");
   }
 
   if (message.method.startsWith("notifications/")) {
@@ -517,9 +532,9 @@ export function handleMcpRequest(message) {
         });
       }
       default:
-        return jsonRpcError(message.id, -32601, `Method not found: ${message.method}`);
+        return jsonRpcError(message.id, -32_601, `Method not found: ${message.method}`);
     }
   } catch (error) {
-    return jsonRpcError(message.id, -32602, error.message);
+    return jsonRpcError(message.id, -32_602, error.message);
   }
 }

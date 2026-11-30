@@ -19,12 +19,16 @@ function shouldRetryWithFreshSession(status, responseData, attempt, usedCachedSe
 
 function getCookieHeader(responseHeaders) {
   const setCookie = responseHeaders?.["set-cookie"];
-  if (!setCookie) return null;
+  if (!setCookie) {
+    return null;
+  }
 
   const cookies = new Map();
   (Array.isArray(setCookie) ? setCookie : [setCookie]).forEach((cookie) => {
     const cookiePair = cookie.split(";")[0];
-    if (!cookiePair) return;
+    if (!cookiePair) {
+      return;
+    }
 
     const separatorIndex = cookiePair.indexOf("=");
     const cookieName = separatorIndex === -1 ? cookiePair : cookiePair.slice(0, separatorIndex);
@@ -48,7 +52,7 @@ async function login(loginUrl, username, password, controllerVersionMajor, sessi
     };
   }
 
-  const [status, contentType, data, responseHeaders] = await httpProxy(loginUrl, {
+  const [status, , data, responseHeaders] = await httpProxy(loginUrl, {
     method: "POST",
     body: JSON.stringify(params),
     headers: {
@@ -83,7 +87,7 @@ export default async function omadaProxyHandler(req, res) {
 
       const controllerInfoURL = `${url}/api/info`;
 
-      let [status, contentType, data] = await httpProxy(controllerInfoURL, {
+      let [status, , data] = await httpProxy(controllerInfoURL, {
         headers: {
           "Content-Type": "application/json",
         },
@@ -100,11 +104,11 @@ export default async function omadaProxyHandler(req, res) {
       try {
         cId = JSON.parse(data).result.omadacId;
         controllerVersion = JSON.parse(data).result.controllerVer;
-      } catch (e) {
+      } catch {
         controllerVersion = "3.2.x";
       }
 
-      const controllerVersionMajor = parseInt(controllerVersion.split(".")[0], 10);
+      const controllerVersionMajor = Number.parseInt(controllerVersion.split(".")[0], 10);
 
       if (![3, 4, 5, 6].includes(controllerVersionMajor)) {
         return res.status(500).json({ error: { message: "Error determining controller version", data } });
@@ -189,7 +193,7 @@ export default async function omadaProxyHandler(req, res) {
               break;
           }
 
-          [status, contentType, data] = await httpProxy(sitesUrl, {
+          [status, , data] = await httpProxy(sitesUrl, {
             method,
             params,
             body: JSON.stringify(body),
@@ -246,7 +250,7 @@ export default async function omadaProxyHandler(req, res) {
             }
             params = { token };
 
-            [status, contentType, data] = await httpProxy(switchUrl, {
+            [status, , data] = await httpProxy(switchUrl, {
               method,
               params,
               body: JSON.stringify(body),
@@ -265,7 +269,7 @@ export default async function omadaProxyHandler(req, res) {
             }
 
             const statsUrl = `${url}/web/v1/controller?getGlobalStat=&token=${token}`;
-            [status, contentType, data] = await httpProxy(statsUrl, {
+            [status, , data] = await httpProxy(statsUrl, {
               method,
               params,
               body: JSON.stringify({
@@ -295,7 +299,7 @@ export default async function omadaProxyHandler(req, res) {
                 ? `${url}/api/v2/sites/${siteName}/dashboard/overviewDiagram?token=${token}&currentPage=1&currentPageSize=1000`
                 : `${url}/${cId}/api/v2/sites/${siteName}/dashboard/overviewDiagram?token=${token}&currentPage=1&currentPageSize=1000`;
 
-            [status, contentType, data] = await httpProxy(siteStatsUrl, {
+            [status, , data] = await httpProxy(siteStatsUrl, {
               headers: { ...headers },
             });
 
@@ -322,7 +326,7 @@ export default async function omadaProxyHandler(req, res) {
                 ? `${url}/api/v2/sites/${siteName}/alerts/num?token=${token}&currentPage=1&currentPageSize=1000`
                 : `${url}/${cId}/api/v2/sites/${siteName}/alerts/num?token=${token}&currentPage=1&currentPageSize=1000`;
 
-            [status, contentType, data] = await httpProxy(alertUrl, {
+            [status, , data] = await httpProxy(alertUrl, {
               headers: { ...headers },
             });
             const alertResponseData = JSON.parse(data);

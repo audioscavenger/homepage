@@ -36,8 +36,8 @@ async function handler(req, res) {
         namespace,
         labelSelector,
       })
-      .catch((err) => {
-        logger.error("Error getting pods: %d %s %s", err.statusCode, err.body, err.response);
+      .catch((error) => {
+        logger.error("Error getting pods: %d %s %s", error.statusCode, error.body, error.response);
         return null;
       });
     if (!podsResponse) {
@@ -73,10 +73,10 @@ async function handler(req, res) {
     const namespaceMetrics = await metricsApi
       .getPodMetrics(namespace)
       .then((response) => response.items)
-      .catch((err) => {
+      .catch((error) => {
         // 404 generally means that the metrics have not been populated yet
-        if (err.statusCode !== 404) {
-          logger.error("Error getting pod metrics: %d %s %s", err.statusCode, err.body, err.response);
+        if (error.statusCode !== 404) {
+          logger.error("Error getting pod metrics: %d %s %s", error.statusCode, error.body, error.response);
         }
         return null;
       });
@@ -103,8 +103,10 @@ async function handler(req, res) {
     res.status(200).json({
       stats,
     });
-  } catch (e) {
-    if (e) logger.error(e);
+  } catch (error) {
+    if (error) {
+      logger.error(error);
+    }
     res.status(500).send({
       error: "unknown error",
     });

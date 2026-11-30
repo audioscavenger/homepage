@@ -31,7 +31,9 @@ describe("widgets/medusa/component", () => {
 
   it("renders error UI when either endpoint errors", () => {
     useWidgetAPI.mockImplementation((_widget, endpoint) => {
-      if (endpoint === "future") return { data: undefined, error: { message: "nope" } };
+      if (endpoint === "future") {
+        return { data: undefined, error: { message: "nope" } };
+      }
       return { data: undefined, error: undefined };
     });
 

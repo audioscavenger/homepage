@@ -59,7 +59,7 @@ export const searchProviders = {
 
 function getAvailableProviderIds(provider) {
   if (provider && Array.isArray(provider)) {
-    return provider.filter((value) => searchProviders.hasOwnProperty(value));
+    return provider.filter((value) => Object.hasOwn(searchProviders, value));
   }
   if (provider && searchProviders[provider]) {
     return [provider];
@@ -81,7 +81,9 @@ export function getStoredProvider() {
 
 function subscribeToStoredProvider(onStoreChange) {
   const handleStorage = (event) => {
-    if (event.key === localStorageKey) onStoreChange();
+    if (event.key === localStorageKey) {
+      onStoreChange();
+    }
   };
 
   window.addEventListener("storage", handleStorage);
@@ -139,7 +141,9 @@ export default function Search({ options }) {
   }, [selectedProvider, options, query, searchSuggestions]);
 
   function doSearch(value) {
-    if (!value) return;
+    if (!value) {
+      return;
+    }
 
     const q = encodeURIComponent(value);
     const { url } = selectedProvider;
@@ -271,7 +275,7 @@ export default function Search({ options }) {
                         >
                           <span className="whitespace-pre">{suggestion.indexOf(query) === 0 ? query : ""}</span>
                           <span className="mr-4 whitespace-pre opacity-50">
-                            {suggestion.indexOf(query) === 0 ? suggestion.substring(query.length) : suggestion}
+                            {suggestion.indexOf(query) === 0 ? suggestion.slice(query.length) : suggestion}
                           </span>
                         </div>
                       )}

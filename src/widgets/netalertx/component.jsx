@@ -30,10 +30,16 @@ export default function Component({ service }) {
 
   return (
     <Container service={service}>
-      <Block label="netalertx.total" value={t("common.number", { value: parseInt(netalertxData[0], 10) })} />
-      <Block label="netalertx.connected" value={t("common.number", { value: parseInt(netalertxData[1], 10) })} />
-      <Block label="netalertx.new_devices" value={t("common.number", { value: parseInt(netalertxData[3], 10) })} />
-      <Block label="netalertx.down_alerts" value={t("common.number", { value: parseInt(netalertxData[4], 10) })} />
+      <Block label="netalertx.total" value={t("common.number", { value: Number.parseInt(netalertxData[0], 10) })} />
+      <Block label="netalertx.connected" value={t("common.number", { value: Number.parseInt(netalertxData[1], 10) })} />
+      <Block
+        label="netalertx.new_devices"
+        value={t("common.number", { value: Number.parseInt(netalertxData[3], 10) })}
+      />
+      <Block
+        label="netalertx.down_alerts"
+        value={t("common.number", { value: Number.parseInt(netalertxData[4], 10) })}
+      />
     </Container>
   );
 }

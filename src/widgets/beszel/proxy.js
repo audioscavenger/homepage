@@ -27,7 +27,7 @@ async function login(loginUrl, username, password, service) {
     if (status === 200) {
       cache.put(`${tokenCacheKey}.${service}`, data.token);
     }
-  } catch (e) {
+  } catch {
     logger.error(`Error ${status} logging into beszel`, JSON.stringify(authResponse[2]));
   }
   return [status, data.token ?? data];
@@ -46,7 +46,9 @@ export default async function beszelProxyHandler(req, res) {
     if (widget) {
       const url = new URL(formatApiCall(widgets[widget.type].api, { endpoint, ...widget }));
       let authEndpointVersion = "authv1";
-      if (widget.version === 2) authEndpointVersion = "authv2";
+      if (widget.version === 2) {
+        authEndpointVersion = "authv2";
+      }
       const loginUrl = formatApiCall(widgets[widget.type].api, {
         endpoint: widgets[widget.type].mappings[authEndpointVersion].endpoint,
         ...widget,
@@ -73,14 +75,14 @@ export default async function beszelProxyHandler(req, res) {
       });
 
       const badRequest = [400, 401, 403].includes(status);
-      const text = data.toString("utf-8");
+      const text = data.toString("utf8");
       let isEmpty = false;
 
       try {
         const json = JSON.parse(text);
         isEmpty = Array.isArray(json.items) && json.items.length === 0;
-      } catch (err) {
-        logger.debug("Failed to parse Beszel response JSON:", err);
+      } catch (error) {
+        logger.debug("Failed to parse Beszel response JSON:", error);
       }
 
       if (badRequest || isEmpty) {

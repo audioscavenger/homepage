@@ -24,7 +24,7 @@ export default async function xteveProxyHandler(req, res) {
   const payload = { cmd: "status" };
 
   if (widget.username && widget.password) {
-    const [status, contentType, data] = await httpProxy(url, {
+    const [status, , data] = await httpProxy(url, {
       method,
       body: JSON.stringify({
         cmd: "login",
@@ -57,6 +57,8 @@ export default async function xteveProxyHandler(req, res) {
     return res.status(status).json({ error: { message: `HTTP Error ${status}`, url, data } });
   }
 
-  if (contentType) res.setHeader("Content-Type", contentType);
+  if (contentType) {
+    res.setHeader("Content-Type", contentType);
+  }
   return res.status(status).send(data);
 }

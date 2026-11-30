@@ -34,7 +34,7 @@ export default function Component({ service: configuredService }) {
       <Block label="hdhomerun.hd" value={channelsData?.filter((channel) => channel.HD === 1)?.length} />
       <Block
         label="hdhomerun.tunerCount"
-        value={`${statusData?.filter((num) => num.VctNumber != null).length ?? 0} / ${statusData?.length ?? 0}`}
+        value={`${statusData?.filter((num) => num.VctNumber !== null && num.VctNumber !== undefined).length ?? 0} / ${statusData?.length ?? 0}`}
       />
       <Block label="hdhomerun.channelNumber" value={statusData[tuner]?.VctNumber ?? null} />
       <Block label="hdhomerun.channelNetwork" value={statusData[tuner]?.VctName ?? null} />

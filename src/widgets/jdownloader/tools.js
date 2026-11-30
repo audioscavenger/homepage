@@ -1,4 +1,4 @@
-import crypto from "crypto";
+import crypto from "node:crypto";
 
 export function sha256(data) {
   return crypto.createHash("sha256").update(data).digest();
@@ -17,7 +17,7 @@ export function validateRid(decryptedData, rid) {
 
 export function decrypt(data, ivKey) {
   const iv = ivKey.slice(0, ivKey.length / 2);
-  const key = ivKey.slice(ivKey.length / 2, ivKey.length);
+  const key = ivKey.slice(ivKey.length / 2);
   const cipher = crypto.createDecipheriv("aes-128-cbc", key, iv);
   return Buffer.concat([cipher.update(data, "base64"), cipher.final()]).toString();
 }
@@ -39,8 +39,8 @@ export function encrypt(data, ivKey) {
     throw new Error("ivKey tiene que tener tamaño 32");
   }
   const stringIVKey = ivKey.toString("hex");
-  const stringIV = stringIVKey.substring(0, stringIVKey.length / 2);
-  const stringKey = stringIVKey.substring(stringIVKey.length / 2, stringIVKey.length);
+  const stringIV = stringIVKey.slice(0, stringIVKey.length / 2);
+  const stringKey = stringIVKey.slice(stringIVKey.length / 2);
   const iv = Buffer.from(stringIV, "hex");
   const key = Buffer.from(stringKey, "hex");
   const cipher = crypto.createCipheriv("aes-128-cbc", key, iv);
