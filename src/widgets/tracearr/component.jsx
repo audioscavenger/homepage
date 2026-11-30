@@ -26,7 +26,7 @@ function millisecondsToString(milliseconds) {
 }
 
 function generateStreamTitle(session, enableUser, showEpisodeNumber) {
-  let stream_title = "";
+  let stream_title;
   const { mediaType, mediaTitle, showTitle, seasonNumber, episodeNumber, username } = session;
 
   if (mediaType === "episode" && showEpisodeNumber) {

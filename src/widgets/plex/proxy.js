@@ -55,7 +55,7 @@ async function fetchFromPlexAPI(endpoint, widget) {
   try {
     const dataDecoded = xml2json(data.toString(), { compact: true });
     return [status, JSON.parse(dataDecoded), contentType];
-  } catch (e) {
+  } catch {
     logger.error("Error decoding Plex API data. Data: %s", data.toString());
     return [status, null];
   }

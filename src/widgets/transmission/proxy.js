@@ -60,7 +60,7 @@ export default async function transmissionProxyHandler(req, res) {
     cache.put(`${headerCacheKey}.${service}`, headers);
 
     // retry the request, now with the CSRF token
-    [status, contentType, data, responseHeaders] = await httpProxy(url, {
+    [status, contentType, data] = await httpProxy(url, {
       method,
       auth,
       body,

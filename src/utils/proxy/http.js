@@ -252,7 +252,7 @@ function getAgent(protocol, disableIpv6) {
 export async function httpProxy(url, params = {}) {
   const constructedUrl = new URL(url);
   const disableIpv6 = process.env.HOMEPAGE_PROXY_DISABLE_IPV6 === "true";
-  let request = null;
+  let request;
   if (constructedUrl.protocol === "https:") {
     request = httpsRequest(constructedUrl, {
       agent: getAgent(constructedUrl.protocol, disableIpv6),

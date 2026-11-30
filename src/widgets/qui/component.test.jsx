@@ -109,7 +109,7 @@ describe("widgets/qui/component", () => {
   });
 
   it("falls back to stats when counts are missing", () => {
-    const { counts, ...statsOnly } = aggregatedData;
+    const { counts: _counts, ...statsOnly } = aggregatedData;
     useWidgetAPI.mockReturnValue({ data: statsOnly, error: undefined });
 
     const service = { widget: { type: "qui", instance: "", fields: ["leech", "seed", "total", "errored"] } };

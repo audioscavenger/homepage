@@ -29,7 +29,7 @@ async function handler(req, res) {
   try {
     // maintain backwards compatibility with old ping where may be http://...
     hostname = new URL(pingHostOrURL).hostname;
-  } catch (e) {
+  } catch {
     // ignore URL parse error, fallback to original value
   }
 

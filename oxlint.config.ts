@@ -23,8 +23,8 @@ const config: OxlintConfig = {
     // the preset import in ticket #13.
     eqeqeq: 'error',
     curly: 'error',
-    "no-unused-vars": "off",
-    "no-useless-assignment": "off",
+    "no-unused-vars": 'error',
+    "no-useless-assignment": 'error',
     "prefer-promise-reject-errors": "off",
     "object-shorthand": "off",
     "prefer-object-has-own": "off",

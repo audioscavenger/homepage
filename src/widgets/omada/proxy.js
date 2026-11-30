@@ -48,7 +48,7 @@ async function login(loginUrl, username, password, controllerVersionMajor, sessi
     };
   }
 
-  const [status, contentType, data, responseHeaders] = await httpProxy(loginUrl, {
+  const [status, , data, responseHeaders] = await httpProxy(loginUrl, {
     method: "POST",
     body: JSON.stringify(params),
     headers: {
@@ -83,7 +83,7 @@ export default async function omadaProxyHandler(req, res) {
 
       const controllerInfoURL = `${url}/api/info`;
 
-      let [status, contentType, data] = await httpProxy(controllerInfoURL, {
+      let [status, , data] = await httpProxy(controllerInfoURL, {
         headers: {
           "Content-Type": "application/json",
         },
@@ -100,7 +100,7 @@ export default async function omadaProxyHandler(req, res) {
       try {
         cId = JSON.parse(data).result.omadacId;
         controllerVersion = JSON.parse(data).result.controllerVer;
-      } catch (e) {
+      } catch {
         controllerVersion = "3.2.x";
       }
 

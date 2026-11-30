@@ -35,7 +35,7 @@ function generateStreamTitle(session, enableUser, showEpisodeNumber) {
     NowPlayingItem: { Name, SeriesName, Type, ParentIndexNumber, IndexNumber, AlbumArtist, Album },
     UserName,
   } = session;
-  let streamTitle = "";
+  let streamTitle;
 
   if (Type === "Episode" && showEpisodeNumber) {
     const seasonStr = ParentIndexNumber ? `S${ParentIndexNumber.toString().padStart(2, "0")}` : "";
@@ -179,7 +179,6 @@ function SessionEntry({ playCommand, session, enableUser, showEpisodeNumber, ena
 
 function CountBlocks({ service, countData }) {
   const { t } = useTranslation();
-  const { widget } = service;
 
   if (!countData) {
     return (

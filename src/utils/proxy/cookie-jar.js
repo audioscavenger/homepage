@@ -22,7 +22,7 @@ export function addCookieToJar(url, headers) {
 
   if (!cookieHeader || cookieHeader.length === 0) {return;}
 
-  let cookies = null;
+  let cookies;
   if (cookieHeader instanceof Array) {
     cookies = cookieHeader.map((c) => {
       const cookie = Cookie.parse(c);

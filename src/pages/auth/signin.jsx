@@ -247,7 +247,7 @@ export default function SignIn({ providers, settings, autoLogin }) {
   );
 }
 
-export async function getServerSideProps(context) {
+export async function getServerSideProps(_context) {
   // Avoid getProviders() fetch
   let providers = {};
   try {

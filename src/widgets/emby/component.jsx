@@ -32,7 +32,7 @@ function generateStreamTitle(session, enableUser, showEpisodeNumber) {
     NowPlayingItem: { Name, SeriesName, Type, ParentIndexNumber, IndexNumber, AlbumArtist, Album },
     UserName,
   } = session;
-  let streamTitle = "";
+  let streamTitle;
 
   if (Type === "Episode" && showEpisodeNumber) {
     const seasonStr = ParentIndexNumber ? `S${ParentIndexNumber.toString().padStart(2, "0")}` : "";

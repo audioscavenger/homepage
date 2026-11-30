@@ -3,7 +3,7 @@ import * as shvl from "utils/config/shvl";
 export function getValue(field, data) {
   let value = data;
   let lastField = field;
-  let key = "";
+  let key;
 
   // Support APIs that return arrays or scalars directly.
   if (typeof field === "undefined") {
@@ -136,7 +136,7 @@ export function getColor(mapping, customData) {
       try {
         const number = parseFloat(value);
         return number > 0 ? "text-emerald-300" : "text-rose-300";
-      } catch (e) {
+      } catch {
         return "";
       }
     case "black":

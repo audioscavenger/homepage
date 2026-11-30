@@ -5,7 +5,7 @@ import createLogger from "utils/logger";
 
 const logger = createLogger("resources");
 
-function isMissingNetworkStat(networkData, interfaceName) {
+function isMissingNetworkStat(networkData) {
   return (
     networkData.operstate === "unknown" &&
     networkData.rx_bytes === 0 &&
