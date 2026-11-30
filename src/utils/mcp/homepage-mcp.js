@@ -1,8 +1,6 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createHash, timingSafeEqual } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-
-import * as yaml from "js-yaml";
 
 import { CONF_DIR } from "utils/config/config";
 import { loadYaml } from "utils/config/yaml";
@@ -66,7 +64,9 @@ function requiredToken() {
 }
 
 function tokenMatches(provided, expectedDigest) {
-  if (typeof provided !== "string") {return false;}
+  if (typeof provided !== "string") {
+    return false;
+  }
   const providedDigest = createHash("sha256").update(provided, "utf8").digest();
   return timingSafeEqual(providedDigest, expectedDigest);
 }
@@ -126,7 +126,9 @@ const PLACEHOLDER_TOKEN_PATTERN = /__HOMEPAGE_MCP_PLACEHOLDER_(\d+)__/g;
 function parseYamlConfig(file) {
   const placeholders = [];
   const masked = readConfig(file).replaceAll(PLACEHOLDER_PATTERN, (match, quote, key) => {
-    if (!HOMEPAGE_KEY_PATTERN.test(key)) {return match;}
+    if (!HOMEPAGE_KEY_PATTERN.test(key)) {
+      return match;
+    }
     placeholders.push(match);
     return `__HOMEPAGE_MCP_PLACEHOLDER_${placeholders.length - 1}__`;
   });
@@ -187,7 +189,9 @@ function dumpYamlConfig(file, content, placeholders) {
 
 function addService(args) {
   const disabled = ensureWriteEnabled();
-  if (disabled) {return disabled;}
+  if (disabled) {
+    return disabled;
+  }
 
   if (typeof args.group !== "string" || !args.group.trim()) {
     throw new Error("group must be a non-empty string");
@@ -240,7 +244,9 @@ function addService(args) {
 
 function addInfoWidget(args) {
   const disabled = ensureWriteEnabled();
-  if (disabled) {return disabled;}
+  if (disabled) {
+    return disabled;
+  }
 
   if (typeof args.type !== "string" || !args.type.trim()) {
     throw new Error("type must be a non-empty string");
@@ -415,7 +421,9 @@ function callTool(name, args = {}) {
     }
     case "write_config_file": {
       const disabled = ensureWriteEnabled();
-      if (disabled) {return disabled;}
+      if (disabled) {
+        return disabled;
+      }
 
       assertKnownConfigFile(args.file);
       if (typeof args.content !== "string") {
@@ -458,7 +466,9 @@ export function mcpEnabled() {
 }
 
 export function mcpTokenConfigError() {
-  if (!enabled()) {return null;}
+  if (!enabled()) {
+    return null;
+  }
   const token = requiredToken();
   if (token && token.length < MIN_TOKEN_LENGTH) {
     return `HOMEPAGE_MCP_TOKEN must be at least ${MIN_TOKEN_LENGTH} characters. Generate one with: openssl rand -base64 32`;
@@ -468,7 +478,9 @@ export function mcpTokenConfigError() {
 
 export function mcpTokenAuthorized(req) {
   const token = requiredToken();
-  if (!token || token.length < MIN_TOKEN_LENGTH) {return false;}
+  if (!token || token.length < MIN_TOKEN_LENGTH) {
+    return false;
+  }
 
   const authHeader = req.headers.authorization;
   const bearerToken = typeof authHeader === "string" && authHeader.startsWith("Bearer ") ? authHeader.slice(7) : null;

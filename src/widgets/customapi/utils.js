@@ -1,4 +1,4 @@
-import * as shvl from "utils/config/shvl";
+import { get } from "utils/config/shvl";
 
 export function getValue(field, data) {
   let value = data;
@@ -12,7 +12,7 @@ export function getValue(field, data) {
 
   // shvl is easier, everything else is kept for backwards compatibility.
   if (typeof field === "string") {
-    return shvl.get(data, field, null) ?? data[field] ?? null;
+    return get(data, field, null) ?? data[field] ?? null;
   }
 
   while (typeof lastField === "object") {

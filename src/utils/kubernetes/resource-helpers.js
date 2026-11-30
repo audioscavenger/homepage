@@ -8,7 +8,7 @@ import {
   HTTPROUTE_API_GROUP,
   HTTPROUTE_API_VERSION,
 } from "utils/config/kubernetes";
-import * as shvl from "utils/config/shvl";
+import { set } from "utils/config/shvl";
 import createLogger from "utils/logger";
 
 const logger = createLogger("resource-helpers");
@@ -119,11 +119,7 @@ export async function constructedServiceFromResource(resource) {
 
   Object.keys(resource.metadata.annotations).forEach((annotation) => {
     if (annotation.startsWith(ANNOTATION_WIDGET_BASE)) {
-      shvl.set(
-        constructedService,
-        annotation.replace(`${ANNOTATION_BASE}/`, ""),
-        resource.metadata.annotations[annotation],
-      );
+      set(constructedService, annotation.replace(`${ANNOTATION_BASE}/`, ""), resource.metadata.annotations[annotation]);
     }
   });
 
