@@ -4,23 +4,17 @@ import type { OxlintConfig } from "oxlint";
 // pre-commit hook (language: node, additional_dependencies: oxlint only)
 // can load it in CI where repo node_modules are not installed yet.
 //
-// Baseline: Cloudflare anti-slop rules that fail on the existing codebase
-// are left off with a reason. Enable them one at a time (ticket #13).
-// Repo is JS-only (no .ts/.tsx), so type-aware rules add strictness noise
-// and are disabled per spec.
+// Anti-slop rules were enabled incrementally in ticket #13. Rules that do
+// not fit this codebase are left off with an inline reason below.
+// Repo is JS-only (no .ts/.tsx), so type-aware rules are disabled per spec.
 const config: OxlintConfig = {
   options: {
     typeAware: false,
   },
   ignorePatterns: [".next", "node_modules", "coverage", "config", "site", "dist", "build", "jsconfig.json"],
   rules: {
-    // Cloudflare rules that fail on existing codebase - temporarily disabled
-    // for baseline (ticket #13 will re-enable one at a time).
-    //
-    // Note: @nkzw/* and quality/* rule names come from the
-    // @cloudflare/oxlint-config preset plugins and are not oxlint built-ins,
-    // so they are omitted here while disabled. Re-add when re-enabling via
-    // the preset import in ticket #13.
+    // @nkzw/* and quality/* rules come from Cloudflare preset plugins that
+    // are unavailable in this self-contained config, so they stay omitted.
     eqeqeq: "error",
     curly: "error",
     "no-unused-vars": "error",
