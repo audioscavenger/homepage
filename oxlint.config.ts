@@ -3,6 +3,12 @@ import cloudflare from '@cloudflare/oxlint-config';
 
 const config: OxlintConfig = {
   ...cloudflare,
+  options: {
+    ...cloudflare.options,
+    // Repo is JS-only (no .ts/.tsx); TS7 type-aware rules add strictness noise
+    // (: unknown in catch clauses, etc.) that can't be expressed here.
+    typeAware: false,
+  },
   ignorePatterns: ['.next', 'node_modules', 'coverage', 'config', 'site', 'dist', 'build', 'jsconfig.json'],
   rules: {
     ...cloudflare.rules,
