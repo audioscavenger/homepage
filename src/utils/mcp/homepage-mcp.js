@@ -1,6 +1,6 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createHash, timingSafeEqual } from "node:crypto";
-import { join } from "path";
+import { join } from "node:path";
 
 import * as yaml from "js-yaml";
 

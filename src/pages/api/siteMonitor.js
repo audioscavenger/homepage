@@ -1,4 +1,4 @@
-import { performance } from "perf_hooks";
+import { performance } from "node:perf_hooks";
 
 import { withAuth } from "utils/auth";
 import { getServiceItem } from "utils/config/service-helpers";

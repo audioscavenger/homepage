@@ -1,5 +1,5 @@
-import crypto from "crypto";
-import querystring from "querystring";
+import crypto from "node:crypto";
+import querystring from "node:querystring";
 
 import { createEncryptionToken, decrypt, encrypt, sha256, uniqueRid, validateRid } from "./tools";
 
