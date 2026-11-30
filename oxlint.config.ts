@@ -30,7 +30,7 @@ const config: OxlintConfig = {
     "prefer-object-has-own": "error",
     "no-extra-boolean-cast": "error",
     "no-console": "off",
-    "no-accumulating-spread": "off",
+    "no-accumulating-spread": "error",
     // Intentional empty skeleton placeholder at src/skeleton/custom.js.
     "unicorn/no-empty-file": "off",
     "unicorn/no-new-array": "error",
