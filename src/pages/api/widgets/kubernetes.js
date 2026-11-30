@@ -38,9 +38,9 @@ async function handler(req, res) {
     nodes.items.forEach((node) => {
       const cpu = Number.parseInt(node.status.capacity.cpu, 10);
       const mem = parseMemory(node.status.capacity.memory);
-      const ready =
-        node.status.conditions.filter((condition) => condition.type === "Ready" && condition.status === "True").length >
-        0;
+      const ready = node.status.conditions.some(
+        (condition) => condition.type === "Ready" && condition.status === "True",
+      );
       nodeMap[node.metadata.name] = {
         name: node.metadata.name,
         ready,
