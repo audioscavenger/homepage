@@ -116,7 +116,8 @@ export default function Component({ service: configuredService }) {
       <Block
         label="dockhand.stacks"
         value={
-          stacksRunning != null && stacksTotal != null
+          stacksRunning !== null && stacksRunning !== undefined &&
+          stacksTotal !== null && stacksTotal !== undefined
             ? `${stacksRunning} / ${stacksTotal}`
             : t("common.number", { value: stacksRunning ?? stacksTotal ?? 0 })
         }

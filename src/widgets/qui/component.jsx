@@ -13,7 +13,7 @@ export default function Component({ service: configuredService }) {
   const { widget } = service;
 
   // A specific instance id selects per-instance stats; otherwise aggregate all instances.
-  const perInstance = widget.instance != null && widget.instance !== "";
+  const perInstance = widget.instance !== null && widget.instance !== undefined && widget.instance !== "";
   const mapping = perInstance ? "torrents" : "torrentsAll";
   const { data: torrentData, error: torrentError } = useWidgetAPI(widget, mapping);
 

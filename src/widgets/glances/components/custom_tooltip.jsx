@@ -1,5 +1,5 @@
 export default function Tooltip({ active, payload, formatter }) {
-  const entries = payload?.filter((pld) => pld.value != null);
+  const entries = payload?.filter((pld) => pld.value !== null && pld.value !== undefined);
 
   if (active && entries?.length) {
     return (

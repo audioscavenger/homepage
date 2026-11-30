@@ -82,13 +82,13 @@ export default async function frigateProxyHandler(req, res, map) {
 
       data = asJson(data);
 
-      if (endpoint == "stats") {
+      if (endpoint === "stats") {
         return res.status(status).send({
           num_cameras: data?.cameras !== undefined ? Object.keys(data?.cameras).length : 0,
           uptime: data?.service?.uptime,
           version: data?.service.version,
         });
-      } else if (endpoint == "events") {
+      } else if (endpoint === "events") {
         return res.status(status).send(
           data.slice(0, 5).map((event) => ({
             id: event.id,

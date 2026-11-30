@@ -90,7 +90,7 @@ async function processBg(url, filename) {
     }),
   );
 
-  if (resp == null) {
+  if (resp === null || resp === undefined) {
     const errText = "The maximum number of attempts to receive a response from Bg data has been exceeded.";
     logger.error(errText);
     return errText;

@@ -21,7 +21,7 @@ const config: OxlintConfig = {
     // @cloudflare/oxlint-config preset plugins and are not oxlint built-ins,
     // so they are omitted here while disabled. Re-add when re-enabling via
     // the preset import in ticket #13.
-    eqeqeq: "off",
+    eqeqeq: 'error',
     curly: 'error',
     "no-unused-vars": "off",
     "no-useless-assignment": "off",
