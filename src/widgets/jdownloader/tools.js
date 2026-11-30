@@ -17,7 +17,7 @@ export function validateRid(decryptedData, rid) {
 
 export function decrypt(data, ivKey) {
   const iv = ivKey.slice(0, ivKey.length / 2);
-  const key = ivKey.slice(ivKey.length / 2, ivKey.length);
+  const key = ivKey.slice(ivKey.length / 2);
   const cipher = crypto.createDecipheriv("aes-128-cbc", key, iv);
   return Buffer.concat([cipher.update(data, "base64"), cipher.final()]).toString();
 }

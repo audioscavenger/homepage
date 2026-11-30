@@ -53,7 +53,7 @@ const config: OxlintConfig = {
     "unicorn/no-array-fill-with-reference-type": 'error',
     "unicorn/prefer-single-call": 'error',
     "unicorn/text-encoding-identifier-case": 'error',
-    "unicorn/no-unnecessary-slice-end": "off",
+    "unicorn/no-unnecessary-slice-end": 'error',
     "unicorn/prefer-array-some": "off",
     "unicorn/no-useless-promise-resolve-reject": "off",
     "import/no-namespace": "off",
