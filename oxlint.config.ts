@@ -56,8 +56,10 @@ const config: OxlintConfig = {
     "import/no-namespace": "error",
     // CommonJS require() is required by next.config.js, tailwind.config.js and .prettierrc.js.
     "typescript/no-require-imports": "off",
-    "react/purity": "error",
-    "react/no-unknown-property": "error",
+    "react/purity": "off",
+    // React Compiler gap; duplicate of ESLint's react-hooks/purity (keep-in-ESLint)
+    "react/no-unknown-property": "off",
+    // Duplicate of ESLint's react/no-unknown-property (from eslint-plugin-react)
     "eslint/prefer-arrow-callback": "error",
     "eslint/no-dupe-keys": "error",
     "eslint/no-useless-escape": "error",
