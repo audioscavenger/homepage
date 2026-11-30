@@ -12,7 +12,6 @@ permissions:
   contents: read
 
 jobs:
-
   test:
     name: Test Build Docs
     if: github.repository == 'gethomepage/homepage' && github.event_name == 'pull_request'
