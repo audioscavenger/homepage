@@ -9,10 +9,10 @@ export default function UpdateBanner() {
     fetch("/api/update-status")
       .then((r) => r.json())
       .then((data) => {
-        if (!cancelled) setStatus(data);
+        if (!cancelled) {setStatus(data);}
       })
       .catch(() => {
-        if (!cancelled) setStatus({ failed: false });
+        if (!cancelled) {setStatus({ failed: false });}
       });
     return () => {
       cancelled = true;
@@ -20,7 +20,7 @@ export default function UpdateBanner() {
   }, []);
 
   // No status file, or success path: no banner.
-  if (!status || !status.failed) return null;
+  if (!status || !status.failed) {return null;}
 
   return (
     <div className="w-full p-3 mb-2 bg-red-900 text-white text-sm border border-red-700 rounded" role="alert">

@@ -7,7 +7,7 @@ import QueueEntry from "../../components/widgets/queue/queueEntry";
 import useWidgetAPI from "utils/proxy/use-widget-api";
 
 function getProgress(sizeLeft, size) {
-  if (!Number.isFinite(size) || size <= 0) return 0;
+  if (!Number.isFinite(size) || size <= 0) {return 0;}
   return Math.min(100, Math.max(0, (1 - sizeLeft / size) * 100));
 }
 
@@ -37,10 +37,10 @@ function getActivity(status, trackedDownloadState) {
 function getTitle(queueEntry, seriesData) {
   let title = "";
   const seriesTitle = seriesData.find((entry) => entry.id === queueEntry.seriesId)?.title;
-  if (seriesTitle) title += `${seriesTitle}: `;
+  if (seriesTitle) {title += `${seriesTitle}: `;}
   const { episodeTitle } = queueEntry;
-  if (episodeTitle) title += episodeTitle;
-  if (title === "") return null;
+  if (episodeTitle) {title += episodeTitle;}
+  if (title === "") {return null;}
   return title;
 }
 

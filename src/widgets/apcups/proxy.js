@@ -21,7 +21,7 @@ function parseResponse(buffer) {
 
 function statusAsJSON(statusOutput) {
   return statusOutput?.reduce((output, line) => {
-    if (!line || line.startsWith("END APC")) return output;
+    if (!line || line.startsWith("END APC")) {return output;}
     const [key, value] = line.trim().split(":");
     const newOutput = { ...output };
     newOutput[key.trim()] = value?.trim();

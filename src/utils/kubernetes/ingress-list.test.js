@@ -7,7 +7,7 @@ const { state, getKubernetes, getKubeConfig, logger } = vi.hoisted(() => {
     throw: null,
     networking: {
       listIngressForAllNamespaces: vi.fn(async () => {
-        if (state.throw) throw state.throw;
+        if (state.throw) {throw state.throw;}
         return { items: state.items };
       }),
     },

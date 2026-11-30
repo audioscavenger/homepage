@@ -55,7 +55,7 @@ export default function Status({ service, style }) {
     colorClass = WARNING_CLASS;
   } else if (data && STATE_LABELS[data.status]) {
     statusLabel = t(STATE_LABELS[data.status]);
-    if (WARNING_STATES.has(data.status)) colorClass = WARNING_CLASS;
+    if (WARNING_STATES.has(data.status)) {colorClass = WARNING_CLASS;}
   }
 
   if (style === "dot") {

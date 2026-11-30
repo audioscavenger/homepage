@@ -12,7 +12,7 @@ function getRateFormatter() {
     services: {
       formatter: {
         add(name, formatter) {
-          if (name === "rate") rateFormatter = formatter;
+          if (name === "rate") {rateFormatter = formatter;}
         },
       },
     },

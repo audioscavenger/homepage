@@ -26,7 +26,7 @@ export default function Component({ service }) {
 
   const handleData = useCallback(
     (newData) => {
-      if (newData) addDataPoint({ a: newData.used, b: newData.available });
+      if (newData) {addDataPoint({ a: newData.used, b: newData.available });}
     },
     [addDataPoint],
   );

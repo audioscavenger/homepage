@@ -9,8 +9,8 @@ export function yAxisRange(chartMin, chartMax) {
   const hasMin = Number.isFinite(min);
   const hasMax = Number.isFinite(max);
 
-  if (!hasMin && !hasMax) return undefined;
-  if (hasMin && hasMax && min >= max) return undefined;
+  if (!hasMin && !hasMax) {return undefined;}
+  if (hasMin && hasMax && min >= max) {return undefined;}
 
   return [hasMin ? min : 0, hasMax ? max : "auto"];
 }

@@ -71,7 +71,7 @@ export default function Component({ service }) {
   switch (display) {
     case "dynamic-list":
       let listItems = customData;
-      if (mappings.items) listItems = shvl.get(customData, mappings.items, null);
+      if (mappings.items) {listItems = shvl.get(customData, mappings.items, null);}
       let error;
       if (!listItems || !Array.isArray(listItems)) {
         error = { message: "Unable to find items" };

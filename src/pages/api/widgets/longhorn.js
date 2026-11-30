@@ -79,7 +79,7 @@ async function handler(req, res) {
     logger.error("HTTP %d getting data from Longhorn API. Data: %s", status, data);
   }
 
-  if (contentType) res.setHeader("Content-Type", contentType);
+  if (contentType) {res.setHeader("Content-Type", contentType);}
 
   const nodes = parseLonghornData(data);
 

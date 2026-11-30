@@ -11,7 +11,7 @@ vi.mock("@headlessui/react", async () => {
   const { Fragment } = React;
 
   function passthrough({ as: As = "div", children, ...props }) {
-    if (As === Fragment) return <>{typeof children === "function" ? children({ open: true }) : children}</>;
+    if (As === Fragment) {return <>{typeof children === "function" ? children({ open: true }) : children}</>;}
     const content = typeof children === "function" ? children({ open: true }) : children;
     return <As {...props}>{content}</As>;
   }

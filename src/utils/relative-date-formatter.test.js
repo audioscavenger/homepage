@@ -12,7 +12,7 @@ function getRelativeDateFormatter() {
     services: {
       formatter: {
         add(name, formatter) {
-          if (name === "relativeDate") relativeDateFormatter = formatter;
+          if (name === "relativeDate") {relativeDateFormatter = formatter;}
         },
       },
     },

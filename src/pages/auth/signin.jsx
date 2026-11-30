@@ -37,7 +37,7 @@ export default function SignIn({ providers, settings, autoLogin }) {
   const attempted = useRef(false);
 
   useEffect(() => {
-    if (!redirecting || attempted.current) return;
+    if (!redirecting || attempted.current) {return;}
     attempted.current = true;
 
     let lastAttempt = 0;

@@ -22,7 +22,7 @@ const config: OxlintConfig = {
     // so they are omitted here while disabled. Re-add when re-enabling via
     // the preset import in ticket #13.
     eqeqeq: "off",
-    curly: "off",
+    curly: 'error',
     "no-unused-vars": "off",
     "no-useless-assignment": "off",
     "prefer-promise-reject-errors": "off",

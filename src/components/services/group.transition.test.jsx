@@ -14,7 +14,7 @@ vi.mock("@headlessui/react", async () => {
       setTimeout(() => beforeLeave?.(), 200);
     }, [beforeEnter, beforeLeave]);
 
-    if (As === Fragment) return <>{children}</>;
+    if (As === Fragment) {return <>{children}</>;}
     return <As>{children}</As>;
   }
 
@@ -36,8 +36,8 @@ vi.mock("@headlessui/react", async () => {
             // JSDOM doesn't calculate layout; give the panel a deterministic height.
             Object.defineProperty(node, "scrollHeight", { value: 123, configurable: true });
           }
-          if (typeof ref === "function") ref(node);
-          else if (ref) ref.current = node;
+          if (typeof ref === "function") {ref(node);}
+          else if (ref) {ref.current = node;}
         }}
         data-testid="disclosure-panel"
         {...rest}

@@ -33,8 +33,8 @@ describe("widgets/kubernetes/component", () => {
 
   it("renders offline status when status endpoint reports non-running state", () => {
     useSWR.mockImplementation((key) => {
-      if (String(key).includes("/status/")) return { data: { status: "stopped" }, error: undefined };
-      if (String(key).includes("/stats/")) return { data: { stats: { cpu: 0.1, mem: 10 } }, error: undefined };
+      if (String(key).includes("/status/")) {return { data: { status: "stopped" }, error: undefined };}
+      if (String(key).includes("/stats/")) {return { data: { stats: { cpu: 0.1, mem: 10 } }, error: undefined };}
       return { data: undefined, error: undefined };
     });
 
@@ -48,12 +48,12 @@ describe("widgets/kubernetes/component", () => {
 
   it("renders cpu percent when cpuLimit is present, otherwise raw cpu number", () => {
     useSWR.mockImplementation((key) => {
-      if (String(key).includes("/status/")) return { data: { status: "running" }, error: undefined };
+      if (String(key).includes("/status/")) {return { data: { status: "running" }, error: undefined };}
       if (String(key).includes("/stats/"))
-        return {
+        {return {
           data: { stats: { cpuLimit: true, cpuUsage: 12.3, cpu: 0.0001, mem: 1024 } },
           error: undefined,
-        };
+        };}
       return { data: undefined, error: undefined };
     });
 

@@ -73,7 +73,7 @@ async function sendMethod(ws, method, params = []) {
   ws.send(JSON.stringify(payload));
 
   return waitForEvent(ws, (message) => {
-    if (message?.id !== id) return undefined;
+    if (message?.id !== id) {return undefined;}
     if (message?.error) {
       return new Error(message.error?.message || JSON.stringify(message.error));
     }
@@ -85,7 +85,7 @@ async function authenticate(ws, widget) {
   if (widget?.key) {
     try {
       const apiKeyResult = await sendMethod(ws, "auth.login_with_api_key", [widget.key]);
-      if (apiKeyResult === true) return;
+      if (apiKeyResult === true) {return;}
       logger.warn("TrueNAS API key authentication failed, falling back to username/password when available.");
     } catch (err) {
       logger.error("TrueNAS API key authentication failed: %s", err?.message ?? err);
@@ -94,7 +94,7 @@ async function authenticate(ws, widget) {
 
   if (widget?.username && widget?.password) {
     const loginResult = await sendMethod(ws, "auth.login", [widget.username, widget.password]);
-    if (loginResult === true) return;
+    if (loginResult === true) {return;}
     logger.warn("TrueNAS username/password authentication failed.");
   }
 
@@ -151,7 +151,7 @@ export default async function truenasProxyHandler(req, res, map) {
       return res.status(500).json({ error: { message: "Invalid data", url: sanitizeErrorURL(widget.url), data } });
     }
 
-    if (map) data = map(data);
+    if (map) {data = map(data);}
 
     return res.status(200).json(data);
   } catch (err) {

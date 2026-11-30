@@ -18,7 +18,7 @@ async function healthByContainerId(docker) {
 
   const health = {};
   results.forEach((containers, index) => {
-    if (!Array.isArray(containers)) return;
+    if (!Array.isArray(containers)) {return;}
     containers.forEach((container) => {
       health[container.Id] = HEALTH_STATES[index];
     });
@@ -53,7 +53,7 @@ export async function getDockerStatuses(server) {
     const labelled = hasHomepageLabels(container.Labels, instanceName);
     container.Names.forEach((name) => {
       const containerName = name.replace(/^\//, "");
-      if (labelled || configured.has(containerName)) statuses[containerName] = info;
+      if (labelled || configured.has(containerName)) {statuses[containerName] = info;}
     });
   });
 
@@ -74,8 +74,8 @@ export async function getDockerStatuses(server) {
 
   services.forEach((service) => {
     const name = service.Spec?.Name;
-    if (!name || statuses[name]) return;
-    if (!configured.has(name) && !hasHomepageLabels(service.Spec?.Labels, instanceName)) return;
+    if (!name || statuses[name]) {return;}
+    if (!configured.has(name) && !hasHomepageLabels(service.Spec?.Labels, instanceName)) {return;}
 
     const serviceTasks = tasksByService[service.ID] ?? [];
 

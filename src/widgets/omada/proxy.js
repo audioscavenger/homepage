@@ -19,12 +19,12 @@ function shouldRetryWithFreshSession(status, responseData, attempt, usedCachedSe
 
 function getCookieHeader(responseHeaders) {
   const setCookie = responseHeaders?.["set-cookie"];
-  if (!setCookie) return null;
+  if (!setCookie) {return null;}
 
   const cookies = new Map();
   (Array.isArray(setCookie) ? setCookie : [setCookie]).forEach((cookie) => {
     const cookiePair = cookie.split(";")[0];
-    if (!cookiePair) return;
+    if (!cookiePair) {return;}
 
     const separatorIndex = cookiePair.indexOf("=");
     const cookieName = separatorIndex === -1 ? cookiePair : cookiePair.slice(0, separatorIndex);

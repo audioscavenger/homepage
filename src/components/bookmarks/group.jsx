@@ -17,7 +17,7 @@ export default function BookmarksGroup({
   const panel = useRef();
 
   useEffect(() => {
-    if (layout?.initiallyCollapsed ?? groupsInitiallyCollapsed) panel.current.style.height = `0`;
+    if (layout?.initiallyCollapsed ?? groupsInitiallyCollapsed) {panel.current.style.height = `0`;}
   }, [layout, groupsInitiallyCollapsed]);
 
   return (

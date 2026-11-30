@@ -63,10 +63,10 @@ export default async function genericProxyHandler(req, res, map) {
             .status(status)
             .json({ error: { message: "Invalid data", url: sanitizeErrorURL(url), data: resultData } });
         }
-        if (map) resultData = map(resultData, responseHeaders);
+        if (map) {resultData = map(resultData, responseHeaders);}
       }
 
-      if (contentType) res.setHeader("Content-Type", contentType);
+      if (contentType) {res.setHeader("Content-Type", contentType);}
 
       if (status === 204 || status === 304) {
         return res.status(status).end();

@@ -63,7 +63,7 @@ export default async function audiobookshelfProxyHandler(req, res) {
 
     return res.status(200).send(libraryStats);
   } catch (e) {
-    if (e) logger.error(e);
+    if (e) {logger.error(e);}
     return res.status(500).send({ error: { message: e.message } });
   }
 }

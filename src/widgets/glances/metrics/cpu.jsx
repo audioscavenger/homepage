@@ -25,7 +25,7 @@ export default function Component({ service }) {
 
   const handleData = useCallback(
     (newData) => {
-      if (newData) addDataPoint({ value: newData.total });
+      if (newData) {addDataPoint({ value: newData.total });}
     },
     [addDataPoint],
   );

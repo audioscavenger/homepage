@@ -13,7 +13,7 @@ vi.mock("@headlessui/react", async () => {
       setTimeout(() => beforeLeave?.(), 200);
     }, [beforeEnter, beforeLeave]);
 
-    if (As === Fragment) return <>{children}</>;
+    if (As === Fragment) {return <>{children}</>;}
     return <As>{children}</As>;
   }
 
@@ -31,9 +31,9 @@ vi.mock("@headlessui/react", async () => {
     return (
       <div
         ref={(node) => {
-          if (node) Object.defineProperty(node, "scrollHeight", { value: 50, configurable: true });
-          if (typeof ref === "function") ref(node);
-          else if (ref) ref.current = node;
+          if (node) {Object.defineProperty(node, "scrollHeight", { value: 50, configurable: true });}
+          if (typeof ref === "function") {ref(node);}
+          else if (ref) {ref.current = node;}
         }}
         data-testid="disclosure-panel"
         {...rest}

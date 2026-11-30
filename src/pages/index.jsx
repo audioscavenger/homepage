@@ -53,7 +53,7 @@ function Index({ initialSettings, fallback }) {
   const { error: validateError } = errorsData || {};
 
   const handleHashData = useCallback((hashData) => {
-    if (typeof window === "undefined" || !hashData?.hash) return;
+    if (typeof window === "undefined" || !hashData?.hash) {return;}
 
     const previousHash = localStorage.getItem("hash");
 
@@ -203,7 +203,7 @@ function Home({ initialSettings }) {
   const quicklaunchDisabled = settings?.quicklaunch?.disabled === true;
 
   useEffect(() => {
-    if (quicklaunchDisabled) return undefined;
+    if (quicklaunchDisabled) {return undefined;}
 
     function handleKeyDown(e) {
       if (e.target.tagName === "BODY" || e.target.id === "inner_wrapper") {
@@ -509,8 +509,8 @@ export default function Wrapper({ initialSettings, fallback }) {
     const body = document.body;
 
     html.classList.remove("dark", "scheme-dark", "scheme-light", "font-plex", "font-plex-data");
-    if (initialSettings.font === "plex") html.classList.add("font-plex");
-    if (initialSettings.font === "plexData") html.classList.add("font-plex-data");
+    if (initialSettings.font === "plex") {html.classList.add("font-plex");}
+    if (initialSettings.font === "plexData") {html.classList.add("font-plex-data");}
     html.classList.toggle("dark", theme === "dark");
     html.classList.add(theme === "dark" ? "scheme-dark" : "scheme-light");
 

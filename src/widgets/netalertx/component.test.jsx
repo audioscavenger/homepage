@@ -32,7 +32,7 @@ describe("widgets/netalertx/component", () => {
 
   it("uses datav2 endpoint for version > 1 and renders parsed totals", () => {
     useWidgetAPI.mockImplementation((_widget, endpoint) => {
-      if (endpoint === "datav2") return { data: ["10", "5", "0", "2", "1"], error: undefined };
+      if (endpoint === "datav2") {return { data: ["10", "5", "0", "2", "1"], error: undefined };}
       return { data: undefined, error: undefined };
     });
 

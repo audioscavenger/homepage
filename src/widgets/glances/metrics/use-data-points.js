@@ -6,7 +6,7 @@ export default function useDataPoints(pointsLimit, initialPoint) {
   const addDataPoint = useCallback(
     (dataPoint) => {
       setDataPoints((currentDataPoints) => {
-        if (pointsLimit <= 0) return [];
+        if (pointsLimit <= 0) {return [];}
         return [...currentDataPoints, dataPoint].slice(-pointsLimit);
       });
     },

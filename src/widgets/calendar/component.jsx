@@ -47,7 +47,7 @@ export default function Component({ service }) {
   useEffect(() => {
     // seeded after mount, not during render: "today" is client-only and would break hydration
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (!showDate) setShowDate(currentDate);
+    if (!showDate) {setShowDate(currentDate);}
   }, [showDate, currentDate]);
 
   // params for API fetch

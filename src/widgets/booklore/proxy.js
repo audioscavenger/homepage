@@ -105,8 +105,8 @@ function summarizeStatuses(books = []) {
   return books.reduce(
     (accumulator, book) => {
       const status = (book?.readStatus || "").toString().toUpperCase();
-      if (status === "READING") accumulator.reading += 1;
-      else if (status === "READ") accumulator.finished += 1;
+      if (status === "READING") {accumulator.reading += 1;}
+      else if (status === "READ") {accumulator.finished += 1;}
       return accumulator;
     },
     { reading: 0, finished: 0 },

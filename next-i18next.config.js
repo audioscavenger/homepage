@@ -140,7 +140,7 @@ module.exports = {
               ? BIBYTE_UNITS
               : BYTE_UNITS;
 
-          if (value === 0) return `0 ${sizes[0]}/s`;
+          if (value === 0) {return `0 ${sizes[0]}/s`;}
 
           const dm = options.decimals ? options.decimals : 0;
 

@@ -20,7 +20,7 @@ export function addCookieToJar(url, headers) {
     cookieHeader = headers.get("set-cookie");
   }
 
-  if (!cookieHeader || cookieHeader.length === 0) return;
+  if (!cookieHeader || cookieHeader.length === 0) {return;}
 
   let cookies = null;
   if (cookieHeader instanceof Array) {

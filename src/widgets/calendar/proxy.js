@@ -25,7 +25,7 @@ export default async function calendarProxyHandler(req, res) {
       }
       const [status, contentType, data] = await httpProxy(integration.url, options);
 
-      if (contentType) res.setHeader("Content-Type", contentType);
+      if (contentType) {res.setHeader("Content-Type", contentType);}
 
       if (status !== 200) {
         logger.debug(`HTTP ${status} retrieving data from integration URL ${integration.url} : ${data}`);

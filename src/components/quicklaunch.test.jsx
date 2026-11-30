@@ -11,7 +11,7 @@ const { state, useSWR, getStoredProvider } = vi.hoisted(() => ({
     widgets: {},
   },
   useSWR: vi.fn((key) => {
-    if (key === "/api/widgets") return { data: state.widgets, error: undefined };
+    if (key === "/api/widgets") {return { data: state.widgets, error: undefined };}
     return { data: undefined, error: undefined };
   }),
   getStoredProvider: vi.fn(() => null),

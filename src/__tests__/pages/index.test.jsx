@@ -46,15 +46,15 @@ const {
   }));
 
   const servicesResponse = vi.fn(async () => {
-    if (state.throwIn === "services") throw new Error("services failed");
+    if (state.throwIn === "services") {throw new Error("services failed");}
     return [{ name: "svc" }];
   });
   const bookmarksResponse = vi.fn(async () => {
-    if (state.throwIn === "bookmarks") throw new Error("bookmarks failed");
+    if (state.throwIn === "bookmarks") {throw new Error("bookmarks failed");}
     return [{ name: "bm" }];
   });
   const widgetsResponse = vi.fn(async () => {
-    if (state.throwIn === "widgets") throw new Error("widgets failed");
+    if (state.throwIn === "widgets") {throw new Error("widgets failed");}
     return [{ type: "search" }];
   });
 
@@ -62,14 +62,14 @@ const {
   const logger = { error: vi.fn() };
 
   const useSWR = vi.fn((key, config) => {
-    if (key === "/api/validate") return { data: state.validateData };
+    if (key === "/api/validate") {return { data: state.validateData };}
     if (key === "/api/hash") {
       state.hashConfig = config;
       return { data: state.hashData, mutate: state.mutateHash };
     }
-    if (key === "/api/services") return { data: state.servicesData };
-    if (key === "/api/bookmarks") return { data: state.bookmarksData };
-    if (key === "/api/widgets") return { data: state.widgetsData };
+    if (key === "/api/services") {return { data: state.servicesData };}
+    if (key === "/api/bookmarks") {return { data: state.bookmarksData };}
+    if (key === "/api/widgets") {return { data: state.widgetsData };}
     return { data: undefined };
   });
 
