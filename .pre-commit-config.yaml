@@ -32,4 +32,5 @@ repos:
           - jsx
         additional_dependencies:
           - oxlint@^1.94.0
+          - '@cloudflare/oxlint-config@0.2.0'
         pass_filenames: false
