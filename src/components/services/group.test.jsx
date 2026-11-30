@@ -33,19 +33,15 @@ vi.mock("@headlessui/react", async () => {
 });
 
 vi.mock("components/resolvedicon", () => ({
-  default: function ResolvedIconMock() {
-    return <div data-testid="resolved-icon" />;
-  },
+  default: () => <div data-testid="resolved-icon" />,
 }));
 
 vi.mock("components/services/list", () => ({
-  default: function ServicesListMock({ groupName, services }) {
-    return (
-      <div data-testid="services-list-mock">
-        {groupName}:{services?.length ?? 0}
-      </div>
-    );
-  },
+  default: ({ groupName, services }) => (
+    <div data-testid="services-list-mock">
+      {groupName}:{services?.length ?? 0}
+    </div>
+  ),
 }));
 
 import ServicesGroup from "./group";

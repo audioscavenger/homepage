@@ -150,15 +150,15 @@ const headerStyles = {
   boxedWidgets: "m-5 mb-0 sm:m-9 sm:mb-0 sm:mt-1",
 };
 
-function getAllServices(services) {
-  function getServices(group) {
-    let nestedServices = [...group.services];
-    if (group.groups.length > 0) {
-      nestedServices = [...nestedServices, ...group.groups.map(getServices).flat()];
-    }
-    return nestedServices;
+function getServices(group) {
+  let nestedServices = [...group.services];
+  if (group.groups.length > 0) {
+    nestedServices = [...nestedServices, ...group.groups.map(getServices).flat()];
   }
+  return nestedServices;
+}
 
+function getAllServices(services) {
   return [...services.map(getServices).flat()];
 }
 

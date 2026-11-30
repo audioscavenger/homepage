@@ -22,9 +22,7 @@ vi.mock("swr", () => ({
 }));
 
 vi.mock("./resolvedicon", () => ({
-  default: function ResolvedIconMock() {
-    return <div data-testid="resolved-icon" />;
-  },
+  default: () => <div data-testid="resolved-icon" />,
 }));
 
 vi.mock("./widgets/search/search", () => ({

@@ -147,14 +147,14 @@ describe("utils/proxy/http cachedRequest", () => {
   });
 });
 
-describe("utils/proxy/http homepageDNSLookupFn", () => {
-  const getLookupFn = async () => {
-    const httpMod = await import("./http");
-    await httpMod.httpProxy("http://example.com");
-    expect(state.lastAgentOptions?.lookup).toEqual(expect.any(Function));
-    return state.lastAgentOptions.lookup;
-  };
+const getLookupFn = async () => {
+  const httpMod = await import("./http");
+  await httpMod.httpProxy("http://example.com");
+  expect(state.lastAgentOptions?.lookup).toEqual(expect.any(Function));
+  return state.lastAgentOptions.lookup;
+};
 
+describe("utils/proxy/http homepageDNSLookupFn", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     state.error = null;
