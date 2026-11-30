@@ -159,7 +159,7 @@ function getServices(group) {
 }
 
 function getAllServices(services) {
-  return [...services.flatMap(getServices)];
+  return services.flatMap(getServices);
 }
 
 function Home({ initialSettings }) {

@@ -44,7 +44,7 @@ const config: OxlintConfig = {
     "unicorn/prefer-node-protocol": 'error',
     "unicorn/prefer-set-has": 'error',
     "unicorn/prefer-array-flat-map": 'error',
-    "unicorn/no-useless-spread": "off",
+    "unicorn/no-useless-spread": 'error',
     "unicorn/prefer-native-coercion-functions": "off",
     "unicorn/prefer-string-slice": "off",
     "unicorn/prefer-string-raw": "off",
