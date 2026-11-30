@@ -14,6 +14,17 @@
 | **keep-in-ESLint** | 39    | Next.js-specific, React Compiler gaps, or no oxlint equivalent |
 | **replace**        | 0     | No rules required replacement                                  |
 
+## Ticket #14: Overlap Deduplication
+
+Two rules existed in both ESLint and oxlint. Disabled in oxlint to avoid duplicate diagnostics:
+
+| ESLint Rule                 | Oxlint Rule                 | Resolution                                                                              |
+| --------------------------- | --------------------------- | --------------------------------------------------------------------------------------- |
+| `react-hooks/purity`        | `react/purity`              | **Dedup**: disabled in oxlint (keep in ESLint — React Compiler gap)                     |
+| `react/no-unknown-property` | `react/no-unknown-property` | **Dedup**: disabled in oxlint (keep in ESLint — from `eslint-plugin-react` recommended) |
+
+**Method**: Manual disable in `oxlint.config.ts` (cleaner, keeps config self-contained, no extra dependency).
+
 ---
 
 ## Detailed Rule Mappings
@@ -96,12 +107,13 @@
 
 ## Verification Against `oxlint.config.ts`
 
-The audit aligns with the baseline `oxlint.config.ts` committed in ticket #9:
+The audit aligns with the baseline `oxlint.config.ts` committed in ticket #9, plus ticket #14 dedup:
 
 - **51 rules temporarily off** in `oxlint.config.ts` (eqeqeq, curly, no-unused-vars, etc.) are application-level suppressions, unrelated to the 65 active JS/JSX rules mapped here.
-- **`react/purity`** is off in `oxlint.config.ts` (line 49), consistent with marking `react-hooks/purity` as **keep-in-ESLint** due to React Compiler gap.
+- **`react/purity`** is off in `oxlint.config.ts`, consistent with marking `react-hooks/purity` as **keep-in-ESLint** due to React Compiler gap. (Deduped per #14: disabled in oxlint to avoid duplicate of ESLint's `react-hooks/purity`.)
+- **`react/no-unknown-property`** is off in `oxlint.config.ts`. (Deduped per #14: disabled in oxlint to avoid duplicate of ESLint's `react/no-unknown-property` from `eslint-plugin-react`.)
 - No `@next/next` rules appear in `oxlint.config.ts` because they have no oxlint equivalents (all marked keep-in-ESLint).
-- `import/no-namespace` is off in `oxlint.config.ts` (line 47) but our `import/no-anonymous-default-export` has no oxlint equivalent → keep-in-ESLint.
+- `import/no-namespace` is off in `oxlint.config.ts` but our `import/no-anonymous-default-export` has no oxlint equivalent → keep-in-ESLint.
 
 ---
 
