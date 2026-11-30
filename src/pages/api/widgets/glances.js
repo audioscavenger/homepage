@@ -73,8 +73,8 @@ async function handler(req, res) {
     }
 
     return res.status(200).send(data);
-  } catch (e) {
-    return res.status(400).json({ error: e.message });
+  } catch (error) {
+    return res.status(400).json({ error: error.message });
   }
 }
 

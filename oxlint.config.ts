@@ -34,7 +34,7 @@ const config: OxlintConfig = {
     "unicorn/no-empty-file": "off",
     "unicorn/no-new-array": "off",
     "unicorn/no-useless-fallback-in-spread": "off",
-    "unicorn/catch-error-name": "off",
+    "unicorn/catch-error-name": 'error',
     "unicorn/numeric-separators-style": "off",
     "unicorn/consistent-function-scoping": "off",
     "unicorn/prefer-optional-catch-binding": "off",

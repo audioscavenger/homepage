@@ -54,8 +54,8 @@ async function getStatus(host = "127.0.0.1", port = 3551) {
           const buffer = Buffer.concat(response);
           const output = parseResponse(buffer);
           resolve(output);
-        } catch (e) {
-          reject(e);
+        } catch (error) {
+          reject(error);
         }
         socket.end();
       }
@@ -103,9 +103,9 @@ export default async function apcupsProxyHandler(req, res) {
     data.load = jsonData.LOADPCT;
     data.bcharge = jsonData.BCHARGE;
     data.timeleft = jsonData.TIMELEFT;
-  } catch (e) {
-    logger.error(e);
-    return res.status(500).json({ error: e.message });
+  } catch (error) {
+    logger.error(error);
+    return res.status(500).json({ error: error.message });
   }
 
   return res.status(200).send(data);

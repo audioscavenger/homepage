@@ -75,8 +75,8 @@ export default async function rutorrentProxyHandler(req, res) {
         const parsedData = Object.keys(rawData.t).map((hashString) => getTorrentInfo(rawData.t[hashString]));
 
         return res.status(200).send(parsedData);
-      } catch (e) {
-        return res.status(500).json({ error: { message: e?.toString() ?? "Error parsing rutorrent data", url, data } });
+      } catch (error) {
+        return res.status(500).json({ error: { message: error?.toString() ?? "Error parsing rutorrent data", url, data } });
       }
     }
   }

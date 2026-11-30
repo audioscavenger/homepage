@@ -254,8 +254,8 @@ export async function getServerSideProps(_context) {
     // Dynamic so a bad config throws in here rather than at page load
     const { authOptions } = await import("pages/api/auth/[...nextauth]");
     providers = Object.fromEntries(authOptions.providers.map(({ id, name, type }) => [id, { id, name, type }]));
-  } catch (e) {
-    console.error("Unable to load auth providers: %s", e.message);
+  } catch (error) {
+    console.error("Unable to load auth providers: %s", error.message);
   }
 
   const homepageSettings = getSettings();

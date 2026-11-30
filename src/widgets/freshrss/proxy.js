@@ -33,8 +33,8 @@ async function login(widget, service) {
       .split("=");
     cache.put(`${sessionTokenCacheKey}.${service}`, token);
     return { token };
-  } catch (e) {
-    logger.error("Unable to login to FreshRSS API: %s", e);
+  } catch (error) {
+    logger.error("Unable to login to FreshRSS API: %s", error);
   }
 
   return { token: false };

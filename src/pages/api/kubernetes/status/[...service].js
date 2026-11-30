@@ -33,8 +33,8 @@ async function handler(req, res) {
         namespace,
         labelSelector,
       })
-      .catch((err) => {
-        logger.error("Error getting pods: %d %s %s", err.statusCode, err.body, err.response);
+      .catch((error) => {
+        logger.error("Error getting pods: %d %s %s", error.statusCode, error.body, error.response);
         return null;
       });
     if (!podsResponse) {
@@ -63,8 +63,8 @@ async function handler(req, res) {
     res.status(200).json({
       status,
     });
-  } catch (e) {
-    if (e) {logger.error(e);}
+  } catch (error) {
+    if (error) {logger.error(error);}
     res.status(500).send({
       error: "unknown error",
     });

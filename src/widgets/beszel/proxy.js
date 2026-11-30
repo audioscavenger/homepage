@@ -79,8 +79,8 @@ export default async function beszelProxyHandler(req, res) {
       try {
         const json = JSON.parse(text);
         isEmpty = Array.isArray(json.items) && json.items.length === 0;
-      } catch (err) {
-        logger.debug("Failed to parse Beszel response JSON:", err);
+      } catch (error) {
+        logger.debug("Failed to parse Beszel response JSON:", error);
       }
 
       if (badRequest || isEmpty) {

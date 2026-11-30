@@ -28,8 +28,8 @@ async function login(widget, service) {
 
     cache.put(`${sessionTokenCacheKey}.${service}`, accessToken, expiresIn * 1000 - 5 * 60 * 1000); // expiresIn (s) - 5m
     return { accessToken };
-  } catch (e) {
-    logger.error("Unable to login to Homebridge API: %s", e);
+  } catch (error) {
+    logger.error("Unable to login to Homebridge API: %s", error);
   }
 
   return { accessToken: false };

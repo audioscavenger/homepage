@@ -35,9 +35,9 @@ function waitForEvent(ws, handler, { event = "message", parseJson = true } = {})
             resolve(handlerResult);
           }
         }
-      } catch (err) {
+      } catch (error) {
         cleanup();
-        reject(err);
+        reject(error);
       }
     };
 
@@ -87,8 +87,8 @@ async function authenticate(ws, widget) {
       const apiKeyResult = await sendMethod(ws, "auth.login_with_api_key", [widget.key]);
       if (apiKeyResult === true) {return;}
       logger.warn("TrueNAS API key authentication failed, falling back to username/password when available.");
-    } catch (err) {
-      logger.error("TrueNAS API key authentication failed: %s", err?.message ?? err);
+    } catch (error) {
+      logger.error("TrueNAS API key authentication failed: %s", error?.message ?? error);
     }
   }
 
@@ -154,11 +154,11 @@ export default async function truenasProxyHandler(req, res, map) {
     if (map) {data = map(data);}
 
     return res.status(200).json(data);
-  } catch (err) {
-    if (err?.status) {
-      return res.status(err.status).json({ error: err.message });
+  } catch (error) {
+    if (error?.status) {
+      return res.status(error.status).json({ error: error.message });
     }
-    logger.error("Websocket call for TrueNAS failed: %s", err?.message ?? err);
-    return res.status(500).json({ error: err?.message ?? "TrueNAS websocket call failed" });
+    logger.error("Websocket call for TrueNAS failed: %s", error?.message ?? error);
+    return res.status(500).json({ error: error?.message ?? "TrueNAS websocket call failed" });
   }
 }

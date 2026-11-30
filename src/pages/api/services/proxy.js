@@ -140,8 +140,8 @@ async function handler(req, res) {
 
     logger.debug("Unknown proxy service type: %s", type);
     return res.status(403).json({ error: "Unknown proxy service type" });
-  } catch (e) {
-    if (e) {logger.error(e);}
+  } catch (error) {
+    if (error) {logger.error(error);}
     return res.status(500).send({ error: "Unexpected error" });
   }
 }

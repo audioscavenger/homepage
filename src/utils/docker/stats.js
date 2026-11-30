@@ -22,9 +22,9 @@ async function statsForContainer(docker, id) {
     }
 
     return stats;
-  } catch (e) {
+  } catch (error) {
     // ensure one failed call does not look like an absent container
-    return { error: e?.message ?? "stats unavailable" };
+    return { error: error?.message ?? "stats unavailable" };
   }
 }
 

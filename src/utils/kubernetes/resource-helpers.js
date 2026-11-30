@@ -129,9 +129,9 @@ export async function constructedServiceFromResource(resource) {
 
   try {
     constructedService = JSON.parse(substituteEnvironmentVars(JSON.stringify(constructedService)));
-  } catch (e) {
+  } catch (error) {
     logger.error("Error attempting k8s environment variable substitution.");
-    logger.debug(e);
+    logger.debug(error);
   }
 
   return constructedService;

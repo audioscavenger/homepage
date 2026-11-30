@@ -52,14 +52,14 @@ export async function sendJsonRpcRequest(url, method, params, widget) {
   try {
     const response = await client.request(method, params);
     return [200, "application/json", JSON.stringify(response)];
-  } catch (e) {
-    if (e instanceof JSONRPCErrorException) {
-      logger.debug("Error calling JSONPRC endpoint: %s.  %s", url, e.message);
-      return [200, "application/json", JSON.stringify({ result: null, error: { code: e.code, message: e.message } })];
+  } catch (error) {
+    if (error instanceof JSONRPCErrorException) {
+      logger.debug("Error calling JSONPRC endpoint: %s.  %s", url, error.message);
+      return [200, "application/json", JSON.stringify({ result: null, error: { code: error.code, message: error.message } })];
     }
 
-    logger.warn("Error calling JSONPRC endpoint: %s.  %s", url, e);
-    return [500, "application/json", JSON.stringify({ result: null, error: { code: 2, message: e.toString() } })];
+    logger.warn("Error calling JSONPRC endpoint: %s.  %s", url, error);
+    return [500, "application/json", JSON.stringify({ result: null, error: { code: 2, message: error.toString() } })];
   }
 }
 

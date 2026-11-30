@@ -37,9 +37,9 @@ async function requestEndpoint(apiBaseUrl, service, action) {
     responseElements.forEach((element) => {
       response[element.name] = element.elements?.[0].text || "";
     });
-  } catch (e) {
+  } catch (error) {
     logger.debug(`Failed parsing ${service}->${action} response:`, data);
-    throw new Error(`Failed parsing '${action}' response`, { cause: e });
+    throw new Error(`Failed parsing '${action}' response`, { cause: error });
   }
 
   return response;

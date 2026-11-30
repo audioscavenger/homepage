@@ -155,9 +155,9 @@ export default async function pyloadProxyHandler(req, res, map = {}) {
         return res.json(data);
       }
     }
-  } catch (e) {
-    if (e) {logger.error(e);}
-    return res.status(500).send({ error: { message: `Error communicating with Pyload API: ${e.toString()}` } });
+  } catch (error) {
+    if (error) {logger.error(error);}
+    return res.status(500).send({ error: { message: `Error communicating with Pyload API: ${error.toString()}` } });
   }
 
   return res.status(400).json({ error: "Invalid proxy service type" });

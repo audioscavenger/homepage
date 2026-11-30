@@ -93,8 +93,8 @@ async function handler(req, res) {
       cluster,
       nodes: Object.entries(nodeMap).map(([name, node]) => ({ name, ...node })),
     });
-  } catch (e) {
-    if (e) {logger.error(e);}
+  } catch (error) {
+    if (error) {logger.error(error);}
     return res.status(500).send({
       error: "unknown error",
     });

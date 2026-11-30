@@ -18,12 +18,12 @@ export default function validateWidgetData(widget, endpoint, data) {
   if (Buffer.isBuffer(data)) {
     try {
       dataParsed = JSON.parse(data);
-    } catch (e) {
+    } catch (error_) {
       try {
         // try once more stripping whitespace
         dataParsed = JSON.parse(data.toString().replace(/\s/g, ""));
-      } catch (e2) {
-        error = e || e2;
+      } catch (error__) {
+        error = error_ || error__;
         valid = false;
       }
     }

@@ -32,8 +32,8 @@ async function requestTokens(widget, service, endpoint, body) {
     cache.put(`${accessTokenCacheKey}.${service}`, accessToken);
     if (refreshToken) {cache.put(`${refreshTokenCacheKey}.${service}`, refreshToken);}
     return accessToken;
-  } catch (e) {
-    logger.error("Unable to parse BookOrbit %s response: %s", endpoint, e);
+  } catch (error) {
+    logger.error("Unable to parse BookOrbit %s response: %s", endpoint, error);
   }
 
   return null;
@@ -94,8 +94,8 @@ async function apiCall(widget, endpoint, service) {
 
   try {
     return { status, data: JSON.parse(data.toString()) };
-  } catch (e) {
-    logger.error("Error parsing BookOrbit response: %s", e);
+  } catch (error) {
+    logger.error("Error parsing BookOrbit response: %s", error);
   }
 
   return { status: 500, data: null };

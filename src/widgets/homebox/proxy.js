@@ -27,8 +27,8 @@ async function login(widget, service) {
     const expiresAtDate = new Date(expiresAt).getTime();
     cache.put(`${sessionTokenCacheKey}.${service}`, token, expiresAtDate - Date.now());
     return { token };
-  } catch (e) {
-    logger.error("Unable to login to Homebox API: %s", e);
+  } catch (error) {
+    logger.error("Unable to login to Homebox API: %s", error);
   }
 
   return { token: false };

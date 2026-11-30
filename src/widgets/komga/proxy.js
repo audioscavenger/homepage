@@ -75,8 +75,8 @@ export default async function komgaProxyHandler(req, res) {
         data.books = JSON.parse(Buffer.from(booksData).toString());
 
         return res.send(data);
-      } catch (e) {
-        logger.error("Error communicating with Komga API: %s", e);
+      } catch (error) {
+        logger.error("Error communicating with Komga API: %s", error);
         return res.status(500).json({ error: "Error communicating with Komga API" });
       }
     }

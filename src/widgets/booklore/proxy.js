@@ -44,8 +44,8 @@ async function login(widget, service) {
       cache.put(`${sessionTokenCacheKey}.${service}`, accessToken, 10 * 60 * 60 * 1000 - 60 * 1000);
       return { accessToken };
     }
-  } catch (e) {
-    logger.error("Unable to login to Booklore API: %s", e);
+  } catch (error) {
+    logger.error("Unable to login to Booklore API: %s", error);
   }
 
   return { accessToken: false };
@@ -94,8 +94,8 @@ async function apiCall(widget, endpoint, service) {
 
   try {
     return { status, data: JSON.parse(data.toString()) };
-  } catch (e) {
-    logger.error("Error parsing Booklore response: %s", e);
+  } catch (error) {
+    logger.error("Error parsing Booklore response: %s", error);
   }
 
   return { status, data: null };

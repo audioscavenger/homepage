@@ -99,8 +99,8 @@ export async function cachedRequest(url, duration = 5, ua = "homepage") {
   if (Buffer.isBuffer(data)) {
     try {
       data = JSON.parse(Buffer.from(data).toString());
-    } catch (e) {
-      logger.debug("Error parsing cachedRequest data for %s: %s %s", url, Buffer.from(data).toString(), e);
+    } catch (error) {
+      logger.debug("Error parsing cachedRequest data for %s: %s %s", url, Buffer.from(data).toString(), error);
       data = Buffer.from(data).toString();
     }
   }
@@ -268,8 +268,8 @@ export async function httpProxy(url, params = {}) {
   try {
     const [status, contentType, data, responseHeaders] = await request;
     return [status, contentType, data, responseHeaders, params];
-  } catch (err) {
-    const rawError = Array.isArray(err) ? err[1] : err;
+  } catch (error) {
+    const rawError = Array.isArray(error) ? error[1] : error;
     logger.error(
       "Error calling %s//%s%s%s...",
       constructedUrl.protocol,
@@ -277,7 +277,7 @@ export async function httpProxy(url, params = {}) {
       constructedUrl.port ? `:${constructedUrl.port}` : "",
       constructedUrl.pathname,
     );
-    if (err) {logger.error(err);}
+    if (error) {logger.error(error);}
     return [
       500,
       "application/json",
