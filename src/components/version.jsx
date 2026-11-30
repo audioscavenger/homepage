@@ -32,7 +32,7 @@ export default function Version({ disableUpdateCheck = false }) {
   if (releaseData) {
     latestRelease = releaseData?.[0];
     // cache the latest release for 1h
-    cache.put(LATEST_RELEASE_CACHE_KEY, latestRelease, 3600000);
+    cache.put(LATEST_RELEASE_CACHE_KEY, latestRelease, 3_600_000);
   }
 
   return (

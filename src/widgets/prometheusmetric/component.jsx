@@ -52,7 +52,7 @@ export default function Component({ service }) {
 
   const { widget } = service;
 
-  const { metrics: allMetrics = [], refreshInterval = 10000 } = widget;
+  const { metrics: allMetrics = [], refreshInterval = 10_000 } = widget;
   const metrics = allMetrics.slice(0, 4);
 
   const metricResults = metrics.map((metric) => {

@@ -43,7 +43,7 @@ export default function Component({ service }) {
   });
 
   const uptime = wan["gw_system-stats"]
-    ? `${t("common.number", { value: wan["gw_system-stats"].uptime / 86400, maximumFractionDigits: 1 })} ${t(
+    ? `${t("common.number", { value: wan["gw_system-stats"].uptime / 86_400, maximumFractionDigits: 1 })} ${t(
         "unifi.days",
       )}`
     : null;

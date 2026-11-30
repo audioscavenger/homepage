@@ -65,7 +65,7 @@ describe("widgets/fritzbox/component", () => {
         connectionStatus: 1,
         uptime: 100,
         maxDown: 8000,
-        maxUp: 16000,
+        maxUp: 16_000,
         down: 80,
         up: 40,
         received: 1024,

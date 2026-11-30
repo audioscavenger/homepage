@@ -131,7 +131,7 @@ describe("widgets/duplicati/proxy", () => {
   it("fails login when the token is missing from the response", async () => {
     httpProxy.mockResolvedValueOnce([200, "application/json", Buffer.from("{}")]);
 
-    await expect(login({ type: "duplicati", url: "http://dup", password: 121284 })).rejects.toThrow("access token");
+    await expect(login({ type: "duplicati", url: "http://dup", password: 121_284 })).rejects.toThrow("access token");
 
     expect(httpProxy.mock.calls[0][1]).toEqual(
       expect.objectContaining({

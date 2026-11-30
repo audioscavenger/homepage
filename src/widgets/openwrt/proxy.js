@@ -36,7 +36,7 @@ async function getWidget(req) {
 
 function isUnauthorized(data) {
   const json = JSON.parse(data.toString());
-  return json?.error?.code === -32002;
+  return json?.error?.code === -32_002;
 }
 
 async function login(url, username, password) {
@@ -77,7 +77,7 @@ async function fetchSystem(url) {
   const systemResponse = JSON.parse(data.toString())[1];
   const response = {
     uptime: systemResponse.uptime,
-    cpuLoad: (systemResponse.load[1] / 65536.0).toFixed(2),
+    cpuLoad: (systemResponse.load[1] / 65_536.0).toFixed(2),
   };
   return [200, contentType, response];
 }

@@ -24,7 +24,7 @@ const fullSystem = {
     dt: 43.5,
     la: [1.75, 1.17, 0.85],
     g: 12,
-    u: 90061,
+    u: 90_061,
     sv: [60, 2],
     pu: [7, 1],
     bat: [85, 4],
@@ -135,7 +135,7 @@ describe("widgets/beszel/component", () => {
     expectBlockValue(container, "beszel.temp", 43.5);
     expectBlockValue(container, "beszel.load", 1.75);
     expectBlockValue(container, "beszel.gpu", 12);
-    expectBlockValue(container, "beszel.uptime", 90061);
+    expectBlockValue(container, "beszel.uptime", 90_061);
   });
 
   it("renders services, updates, battery and agent fields", () => {

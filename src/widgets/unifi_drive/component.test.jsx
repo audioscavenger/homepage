@@ -60,7 +60,7 @@ describe("widgets/unifi_drive/component", () => {
   it("renders storage statistics from single pool", () => {
     useWidgetAPI.mockReturnValue({
       data: {
-        pools: [{ capacity: 1000000000000, usage: 350000000000, status: "fullyOperational" }],
+        pools: [{ capacity: 1_000_000_000_000, usage: 350_000_000_000, status: "fullyOperational" }],
       },
       error: undefined,
     });
@@ -69,9 +69,9 @@ describe("widgets/unifi_drive/component", () => {
     const { container } = renderWithProviders(<Component service={service} />, { settings: { hideErrors: false } });
 
     expect(container.querySelectorAll(".service-block")).toHaveLength(4);
-    expectBlockValue(container, "resources.total", 1000000000000);
-    expectBlockValue(container, "resources.used", 350000000000);
-    expectBlockValue(container, "resources.free", 650000000000);
+    expectBlockValue(container, "resources.total", 1_000_000_000_000);
+    expectBlockValue(container, "resources.used", 350_000_000_000);
+    expectBlockValue(container, "resources.free", 650_000_000_000);
     expectBlockValue(container, "widget.status", "unifi_drive.healthy");
   });
 
@@ -79,8 +79,8 @@ describe("widgets/unifi_drive/component", () => {
     useWidgetAPI.mockReturnValue({
       data: {
         pools: [
-          { capacity: 1000000000000, usage: 300000000000, status: "fullyOperational" },
-          { capacity: 500000000000, usage: 100000000000, status: "noDataProtectionYet" },
+          { capacity: 1_000_000_000_000, usage: 300_000_000_000, status: "fullyOperational" },
+          { capacity: 500_000_000_000, usage: 100_000_000_000, status: "noDataProtectionYet" },
         ],
       },
       error: undefined,
@@ -90,9 +90,9 @@ describe("widgets/unifi_drive/component", () => {
     const { container } = renderWithProviders(<Component service={service} />, { settings: { hideErrors: false } });
 
     expect(container.querySelectorAll(".service-block")).toHaveLength(4);
-    expectBlockValue(container, "resources.total", 1500000000000);
-    expectBlockValue(container, "resources.used", 400000000000);
-    expectBlockValue(container, "resources.free", 1100000000000);
+    expectBlockValue(container, "resources.total", 1_500_000_000_000);
+    expectBlockValue(container, "resources.used", 400_000_000_000);
+    expectBlockValue(container, "resources.free", 1_100_000_000_000);
     expectBlockValue(container, "widget.status", "unifi_drive.healthy");
   });
 

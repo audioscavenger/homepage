@@ -39,7 +39,7 @@ describe("widgets/jdownloader/component", () => {
     });
 
     expect(useWidgetAPI.mock.calls[0][1]).toBe("unified");
-    expect(useWidgetAPI.mock.calls[0][2]?.refreshInterval).toBe(30000);
+    expect(useWidgetAPI.mock.calls[0][2]?.refreshInterval).toBe(30_000);
   });
 
   it("renders error UI when widget API errors", () => {

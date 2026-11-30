@@ -11,7 +11,7 @@ import normalizeLanguage from "utils/language";
 
 const PUBLIC_SIGN_IN_SETTINGS = ["theme", "color", "title", "background", "backgroundOpacity"];
 const AUTO_LOGIN_KEY = "homepage-autologin-attempt";
-const AUTO_LOGIN_RETRY_MS = 10000;
+const AUTO_LOGIN_RETRY_MS = 10_000;
 
 export default function SignIn({ providers, settings, autoLogin }) {
   const router = useRouter();

@@ -37,14 +37,14 @@ describe("widgets/openwrt/proxy", () => {
 
     sendJsonRpcRequest
       // initial call -> unauthorized
-      .mockResolvedValueOnce([200, "application/json", Buffer.from(JSON.stringify({ error: { code: -32002 } }))])
+      .mockResolvedValueOnce([200, "application/json", Buffer.from(JSON.stringify({ error: { code: -32_002 } }))])
       // login -> sets ubus token
       .mockResolvedValueOnce([200, "application/json", Buffer.from(JSON.stringify([0, { ubus_rpc_session: "sess" }]))])
       // retry system info -> ok
       .mockResolvedValueOnce([
         200,
         "application/json",
-        Buffer.from(JSON.stringify([0, { uptime: 1, load: [0, 131072, 0] }])),
+        Buffer.from(JSON.stringify([0, { uptime: 1, load: [0, 131_072, 0] }])),
       ]);
 
     const req = { query: { group: "g", service: "svc", index: "0" } };

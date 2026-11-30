@@ -10,6 +10,6 @@ describe("utils/weather/condition-map", () => {
   });
 
   it("falls back to a default icon for unknown codes", () => {
-    expect(mapIcon(999999, "day")).toBe(Icons.WiDaySunny);
+    expect(mapIcon(999_999, "day")).toBe(Icons.WiDaySunny);
   });
 });

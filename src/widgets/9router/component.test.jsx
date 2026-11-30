@@ -47,7 +47,7 @@ describe("widgets/9router/component", () => {
             models: [
               { provider: "cc", caps: { reasoning: true } },
               { provider: "cc", caps: { vision: true } },
-              { provider: "oc", caps: { contextWindow: 131072 } },
+              { provider: "oc", caps: { contextWindow: 131_072 } },
             ],
           },
           error: undefined,

@@ -12,7 +12,7 @@ function CurrentTime({ refreshInterval }) {
 describe("utils/hooks/use-current-time", () => {
   beforeEach(() => {
     vi.useFakeTimers();
-    vi.setSystemTime(1_000);
+    vi.setSystemTime(1000);
   });
 
   afterEach(() => {
@@ -20,11 +20,11 @@ describe("utils/hooks/use-current-time", () => {
   });
 
   it("updates at the requested interval", () => {
-    render(<CurrentTime refreshInterval={5_000} />);
+    render(<CurrentTime refreshInterval={5000} />);
     expect(screen.getByText("1000")).toBeInTheDocument();
 
     act(() => {
-      vi.advanceTimersByTime(5_000);
+      vi.advanceTimersByTime(5000);
     });
 
     expect(screen.getByText("6000")).toBeInTheDocument();

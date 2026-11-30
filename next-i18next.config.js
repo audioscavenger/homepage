@@ -99,7 +99,7 @@ function duration(durationInSeconds, i18next) {
 }
 
 function relativeDate(date, formatter) {
-  const cutoffs = [60, 3600, 86400, 86400 * 7, 86400 * 30, 86400 * 365, Infinity];
+  const cutoffs = [60, 3600, 86_400, 86_400 * 7, 86_400 * 30, 86_400 * 365, Infinity];
   const units = ["second", "minute", "hour", "day", "week", "month", "year"];
 
   const delta = Math.round((date.getTime() - Date.now()) / 1000);
@@ -109,7 +109,7 @@ function relativeDate(date, formatter) {
   if (units[unitIndex] === "day") {
     // compare calendar days, not elapsed 24h blocks
     const startOfDay = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
-    return formatter.format(Math.round((startOfDay(date) - startOfDay(new Date())) / 86400000), "day");
+    return formatter.format(Math.round((startOfDay(date) - startOfDay(new Date())) / 86_400_000), "day");
   }
 
   return formatter.format(Math.floor(delta / divisor), units[unitIndex]);

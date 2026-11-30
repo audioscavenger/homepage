@@ -109,7 +109,7 @@ describe("utils/highlights", () => {
   it("supports numeric parsing for dot/comma thousands formats", () => {
     const cfg = buildHighlightConfig(null, {
       num: { numeric: { when: "eq", value: 1234.56, level: "good" } },
-      grouped: { numeric: { when: "eq", value: 1234567, level: "warn" } },
+      grouped: { numeric: { when: "eq", value: 1_234_567, level: "warn" } },
     });
 
     expect(evaluateHighlight("num", "1,234.56", cfg)).toMatchObject({ level: "good", source: "numeric" });
@@ -198,6 +198,6 @@ describe("utils/highlights", () => {
     });
 
     expect(evaluateHighlight("weird", "10", cfg)).toBeNull();
-    expect(evaluateHighlight("big", 9007199254740993n, cfg)).toMatchObject({ level: "good", source: "string" });
+    expect(evaluateHighlight("big", 9_007_199_254_740_993n, cfg)).toMatchObject({ level: "good", source: "string" });
   });
 });

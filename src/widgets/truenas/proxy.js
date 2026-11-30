@@ -14,7 +14,7 @@ function waitForEvent(ws, handler, { event = "message", parseJson = true } = {})
     const timeout = setTimeout(() => {
       cleanup();
       reject(new Error("TrueNAS websocket wait timed out"));
-    }, 10000);
+    }, 10_000);
 
     const handleEvent = (payload) => {
       try {

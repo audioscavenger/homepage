@@ -478,7 +478,7 @@ export function mcpTokenAuthorized(req) {
 
 export function handleMcpRequest(message) {
   if (!message || message.jsonrpc !== "2.0" || typeof message.method !== "string") {
-    return jsonRpcError(message?.id, -32600, "Invalid JSON-RPC request");
+    return jsonRpcError(message?.id, -32_600, "Invalid JSON-RPC request");
   }
 
   if (message.method.startsWith("notifications/")) {
@@ -517,9 +517,9 @@ export function handleMcpRequest(message) {
         });
       }
       default:
-        return jsonRpcError(message.id, -32601, `Method not found: ${message.method}`);
+        return jsonRpcError(message.id, -32_601, `Method not found: ${message.method}`);
     }
   } catch (error) {
-    return jsonRpcError(message.id, -32602, error.message);
+    return jsonRpcError(message.id, -32_602, error.message);
   }
 }

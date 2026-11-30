@@ -57,7 +57,7 @@ describe("widgets/glances/components/chart", () => {
     });
 
     it("accepts numeric strings", () => {
-      expect(yAxisRange("0", " 1e8 ")).toEqual([0, 100000000]);
+      expect(yAxisRange("0", " 1e8 ")).toEqual([0, 100_000_000]);
     });
 
     it("allows a range entirely below zero", () => {

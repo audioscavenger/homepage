@@ -11,7 +11,7 @@ import withWidgetFields from "utils/widget-fields";
 const DEFAULT_FIELDS = ["movies", "series", "episodes", "songs"];
 
 function ticksToTime(ticks) {
-  const milliseconds = ticks / 10000;
+  const milliseconds = ticks / 10_000;
   const seconds = Math.floor((milliseconds / 1000) % 60);
   const minutes = Math.floor((milliseconds / (1000 * 60)) % 60);
   const hours = Math.floor((milliseconds / (1000 * 60 * 60)) % 24);
@@ -227,7 +227,7 @@ export default function Component({ service: configuredService }) {
   });
 
   const { data: countData, error: countError } = useWidgetAPI(widget, countEndpoint, {
-    refreshInterval: 60000,
+    refreshInterval: 60_000,
   });
 
   async function handlePlayCommand(session, command) {

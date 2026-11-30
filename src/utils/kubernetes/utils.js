@@ -5,9 +5,9 @@ export function parseCpu(cpuStr) {
   if (Number.isNaN(Number(units))) {
     switch (units) {
       case "n":
-        return base / 1000000000;
+        return base / 1_000_000_000;
       case "u":
-        return base / 1000000;
+        return base / 1_000_000;
       case "m":
         return base / 1000;
       default:
@@ -29,11 +29,11 @@ export function parseMemory(memStr) {
       case "K":
         return base * 1024;
       case "Mi":
-        return base * 1000000;
+        return base * 1_000_000;
       case "M":
         return base * 1024 * 1024;
       case "Gi":
-        return base * 1000000000;
+        return base * 1_000_000_000;
       case "G":
         return base * 1024 * 1024 * 1024;
       default:

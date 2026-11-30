@@ -14,7 +14,7 @@ import { formatValue, getValue } from "widgets/customapi/utils";
 export default function CustomApi({ options }) {
   const { t } = useTranslation();
 
-  const { index, icon, label, mappings = [], refreshInterval = 10000 } = options;
+  const { index, icon, label, mappings = [], refreshInterval = 10_000 } = options;
 
   const { data, error } = useSWR(`/api/widgets/customapi?${new URLSearchParams({ index }).toString()}`, {
     refreshInterval: Math.max(1000, refreshInterval),
