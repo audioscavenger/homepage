@@ -18,7 +18,7 @@ describe("widgets/glances/components/container", () => {
 
     expect(screen.getByText("child")).toBeInTheDocument();
     expect(document.querySelector(".service-container")).toBeTruthy();
-    expect(document.querySelector(".h-\\[68px\\]")).toBeTruthy();
+    expect(document.querySelector(String.raw`.h-\[68px\]`)).toBeTruthy();
   });
 
   it("renders nothing when error is present and errors are hidden", () => {

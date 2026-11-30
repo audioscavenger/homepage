@@ -47,7 +47,7 @@ const config: OxlintConfig = {
     "unicorn/no-useless-spread": 'error',
     "unicorn/prefer-native-coercion-functions": 'error',
     "unicorn/prefer-string-slice": 'error',
-    "unicorn/prefer-string-raw": "off",
+    "unicorn/prefer-string-raw": 'error',
     "unicorn/prefer-at": "off",
     "unicorn/no-typeof-undefined": "off",
     "unicorn/no-array-fill-with-reference-type": "off",
