@@ -119,7 +119,7 @@ export default function QuickLaunch({ servicesAndBookmarks, searchString, setSea
     );
   }
 
-  let mobileButtonPosition = settings.quicklaunch?.mobileButtonPosition
+  const mobileButtonPosition = settings.quicklaunch?.mobileButtonPosition
     ? MOBILE_BUTTON_POSITIONS[settings.quicklaunch.mobileButtonPosition]
     : null;
 

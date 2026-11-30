@@ -27,7 +27,7 @@ vi.mock("@headlessui/react", async () => {
     return <button type="button" {...props} />;
   }
 
-  const DisclosurePanel = React.forwardRef(function DisclosurePanel(props, ref) {
+  const DisclosurePanel = React.forwardRef((props, ref) => {
     const { static: _static, ...rest } = props;
     return (
       <div
@@ -44,6 +44,7 @@ vi.mock("@headlessui/react", async () => {
       />
     );
   });
+  DisclosurePanel.displayName = "DisclosurePanel";
 
   Disclosure.Button = DisclosureButton;
   Disclosure.Panel = DisclosurePanel;

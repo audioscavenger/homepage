@@ -58,7 +58,7 @@ export default async function dockhandProxyHandler(req, res) {
     }
   }
 
-  let resultData = data;
+  const resultData = data;
 
   if (status >= 400) {
     logger.error("HTTP Error %d calling %s", status, url.toString());

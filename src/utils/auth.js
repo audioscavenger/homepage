@@ -47,7 +47,7 @@ async function authorized(req, res) {
 }
 
 export function withAuth(handler, { public: isPublic } = {}) {
-  return withAllowedHost(async function authenticatedHandler(req, res) {
+  return withAllowedHost(async (req, res) => {
     if (!isPublic?.(req) && !(await authorized(req, res))) {
       return res.status(401).json({ error: "Unauthorized" });
     }

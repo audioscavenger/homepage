@@ -19,8 +19,8 @@ export function buildResponse(plans) {
   const numFailure30Days = sumField(plans, "backupsFailed30days");
   const bytesAdded30Days = sumField(plans, "bytesAddedLast30days");
 
-  var numSuccessLatest = 0;
-  var numFailureLatest = 0;
+  let numSuccessLatest = 0;
+  let numFailureLatest = 0;
 
   plans.forEach((plan) => {
     const statuses = plan?.recentBackups?.status;
