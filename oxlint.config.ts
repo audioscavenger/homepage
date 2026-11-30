@@ -31,9 +31,10 @@ const config: OxlintConfig = {
     "no-extra-boolean-cast": "error",
     "no-console": "off",
     "no-accumulating-spread": "off",
+    // Intentional empty skeleton placeholder at src/skeleton/custom.js.
     "unicorn/no-empty-file": "off",
-    "unicorn/no-new-array": "off",
-    "unicorn/no-useless-fallback-in-spread": "off",
+    "unicorn/no-new-array": "error",
+    "unicorn/no-useless-fallback-in-spread": "error",
     "unicorn/catch-error-name": "error",
     "unicorn/numeric-separators-style": "error",
     "unicorn/consistent-function-scoping": "off",
@@ -72,7 +73,7 @@ const config: OxlintConfig = {
     "eslint/preserve-caught-error": "error",
     "eslint/no-constant-binary-expression": "error",
     "eslint/no-empty": "error",
-    "oxc/const-comparisons": "off",
+    "oxc/const-comparisons": "error",
   },
 };
 

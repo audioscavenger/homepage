@@ -25,7 +25,9 @@ export default function Component({ service }) {
 
   const handleData = useCallback(
     (newData) => {
-      if (newData) {addDataPoint({ value: newData.total });}
+      if (newData) {
+        addDataPoint({ value: newData.total });
+      }
     },
     [addDataPoint],
   );
@@ -74,7 +76,7 @@ export default function Component({ service }) {
 
       {!chart && quicklookData && !quicklookError && (
         <Block position="top-3 right-3">
-          <div className="text-[0.6rem] opacity-50">{quicklookData.cpu_name && quicklookData.cpu_name}</div>
+          <div className="text-[0.6rem] opacity-50">{quicklookData.cpu_name}</div>
         </Block>
       )}
 

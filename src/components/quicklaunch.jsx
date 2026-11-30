@@ -16,7 +16,9 @@ const MOBILE_BUTTON_POSITIONS = {
 };
 
 function parseUrl(searchString) {
-  if (!/.+[.:].+/.test(searchString)) {return null;} // basic test for probably a url
+  if (!/.+[.:].+/.test(searchString)) {
+    return null;
+  } // basic test for probably a url
 
   try {
     return new URL(searchString.toLowerCase().startsWith("http") ? searchString : `https://${searchString}`);
@@ -35,13 +37,17 @@ function getSearchResults({
   t,
   url,
 }) {
-  if (searchString.trim().length === 0) {return [];}
+  if (searchString.trim().length === 0) {
+    return [];
+  }
 
   const results = servicesAndBookmarks.flatMap((result) => {
     const nameMatch = result.name.toLowerCase().includes(searchString);
     const descriptionMatch = searchDescriptions && result.description?.toLowerCase().includes(searchString);
 
-    if (!nameMatch && !descriptionMatch) {return [];}
+    if (!nameMatch && !descriptionMatch) {
+      return [];
+    }
     return [{ ...result, ...(searchDescriptions && { priority: nameMatch ? 2 : +descriptionMatch }) }];
   });
 
@@ -149,7 +155,9 @@ export default function QuickLaunch({ servicesAndBookmarks, searchString, setSea
   }
 
   function handleSearchKeyDown(event) {
-    if (!isOpen) {return;}
+    if (!isOpen) {
+      return;
+    }
 
     if (event.key === "Escape") {
       closeAndReset();
@@ -184,7 +192,9 @@ export default function QuickLaunch({ servicesAndBookmarks, searchString, setSea
   }
 
   function handleItemKeyDown(event) {
-    if (!isOpen) {return;}
+    if (!isOpen) {
+      return;
+    }
 
     // native button handles other keys
     if (event.key === "Escape") {
@@ -241,7 +251,9 @@ export default function QuickLaunch({ servicesAndBookmarks, searchString, setSea
 
   useEffect(() => {
     function handleBackdropClick(event) {
-      if (event.target?.tagName === "DIV") {closeAndReset();}
+      if (event.target?.tagName === "DIV") {
+        closeAndReset();
+      }
     }
 
     if (isOpen) {
@@ -327,7 +339,7 @@ export default function QuickLaunch({ servicesAndBookmarks, searchString, setSea
                           {(r.icon || r.abbr) && (
                             <div className="w-5 text-xs mr-4">
                               {r.icon && <ResolvedIcon icon={r.icon} />}
-                              {r.abbr && r.abbr}
+                              {r.abbr}
                             </div>
                           )}
                           <div className="flex flex-col md:flex-row text-left items-baseline mr-4 pointer-events-none">

@@ -5,13 +5,21 @@ const DEFAULT_LEVEL_CLASSES = {
 };
 
 const normalizeFieldKeys = (fields, widgetType) => {
-  if (!fields || typeof fields !== "object") {return {};}
+  if (!fields || typeof fields !== "object") {
+    return {};
+  }
 
   return Object.entries(fields).reduce((acc, [key, value]) => {
-    if (value === null || value === undefined) {return acc;}
-    if (typeof key !== "string") {return acc;}
+    if (value === null || value === undefined) {
+      return acc;
+    }
+    if (typeof key !== "string") {
+      return acc;
+    }
     const trimmedKey = key.trim();
-    if (trimmedKey === "") {return acc;}
+    if (trimmedKey === "") {
+      return acc;
+    }
 
     acc[trimmedKey] = value;
 
@@ -29,8 +37,8 @@ const normalizeFieldKeys = (fields, widgetType) => {
 export const buildHighlightConfig = (globalConfig, widgetConfig, widgetType) => {
   const levels = {
     ...DEFAULT_LEVEL_CLASSES,
-    ...(globalConfig?.levels || {}),
-    ...(widgetConfig?.levels || {}),
+    ...globalConfig?.levels,
+    ...widgetConfig?.levels,
   };
 
   const { levels: _levels, ...fields } = widgetConfig || {};
@@ -39,7 +47,9 @@ export const buildHighlightConfig = (globalConfig, widgetConfig, widgetType) => 
   const hasLevels = Object.values(levels).some(Boolean);
   const hasFields = Object.keys(normalizedFields).length > 0;
 
-  if (!hasLevels && !hasFields) {return null;}
+  if (!hasLevels && !hasFields) {
+    return null;
+  }
 
   return { levels, fields: normalizedFields };
 };
@@ -65,45 +75,67 @@ const STRING_OPERATORS = {
 };
 
 const toNumber = (value) => {
-  if (typeof value === "number" && Number.isFinite(value)) {return value;}
+  if (typeof value === "number" && Number.isFinite(value)) {
+    return value;
+  }
   if (typeof value === "string" && value.trim()) {
     const trimmed = value.trim();
     const candidate = Number(trimmed);
-    if (!Number.isNaN(candidate)) {return candidate;}
+    if (!Number.isNaN(candidate)) {
+      return candidate;
+    }
   }
   return undefined;
 };
 
 const extractNumericToken = (value) => {
-  if (typeof value !== "string") {return undefined;}
+  if (typeof value !== "string") {
+    return undefined;
+  }
   const match = value.match(/[-+]?\d[\d\s.,]*/);
-  if (!match) {return undefined;}
+  if (!match) {
+    return undefined;
+  }
 
   const token = match[0].trim();
-  if (!token) {return undefined;}
+  if (!token) {
+    return undefined;
+  }
 
   const prefix = value.slice(0, match.index).trim();
   const suffix = value.slice((match.index ?? 0) + match[0].length).trim();
-  if (/\d/.test(prefix) || /\d/.test(suffix)) {return undefined;}
+  if (/\d/.test(prefix) || /\d/.test(suffix)) {
+    return undefined;
+  }
 
   return token;
 };
 
 const parseNumericValue = (value) => {
-  if (value === null || value === undefined) {return undefined;}
-  if (typeof value === "number" && Number.isFinite(value)) {return value;}
+  if (value === null || value === undefined) {
+    return undefined;
+  }
+  if (typeof value === "number" && Number.isFinite(value)) {
+    return value;
+  }
 
   if (typeof value === "string") {
     const trimmed = value.trim();
-    if (!trimmed) {return undefined;}
+    if (!trimmed) {
+      return undefined;
+    }
 
     const direct = Number(trimmed);
-    if (!Number.isNaN(direct)) {return direct;}
+    if (!Number.isNaN(direct)) {
+      return direct;
+    }
 
     const candidate = extractNumericToken(trimmed);
     const numericString = candidate ?? trimmed;
     const compact = numericString.replaceAll(/\s+/g, "");
-    if (!compact || !/^[-+]?[0-9.,]+$/.test(compact)) {return undefined;}
+    if (!compact || !/^[-+]?[0-9.,]+$/.test(compact)) {
+      return undefined;
+    }
 
     const commaCount = (compact.match(/,/g) || []).length;
     const dotCount = (compact.match(/\./g) || []).length;
@@ -112,11 +144,11 @@ const parseNumericValue = (value) => {
       const lastComma = compact.lastIndexOf(",");
       const lastDot = compact.lastIndexOf(".");
       if (lastComma > lastDot) {
-        const asDecimal = compact.replaceAll('.', "").replaceAll(',', ".");
+        const asDecimal = compact.replaceAll(".", "").replaceAll(",", ".");
         const parsed = Number(asDecimal);
         return Number.isNaN(parsed) ? undefined : parsed;
       }
-      const asThousands = compact.replaceAll(',', "");
+      const asThousands = compact.replaceAll(",", "");
       const parsed = Number(asThousands);
       return Number.isNaN(parsed) ? undefined : parsed;
     }
@@ -125,12 +157,16 @@ const parseNumericValue = (value) => {
       const parts = compact.split(",");
       if (commaCount === 1 && parts[1]?.length <= 2) {
         const parsed = Number(compact.replace(",", "."));
-        if (!Number.isNaN(parsed)) {return parsed;}
+        if (!Number.isNaN(parsed)) {
+          return parsed;
+        }
       }
       const isGrouped = parts.length > 1 && parts.slice(1).every((part) => part.length === 3);
       if (isGrouped) {
-        const parsed = Number(compact.replaceAll(',', ""));
-        if (!Number.isNaN(parsed)) {return parsed;}
+        const parsed = Number(compact.replaceAll(",", ""));
+        if (!Number.isNaN(parsed)) {
+          return parsed;
+        }
       }
       return undefined;
     }
@@ -139,12 +175,16 @@ const parseNumericValue = (value) => {
       const parts = compact.split(".");
       if (dotCount === 1 && parts[1]?.length <= 2) {
         const parsed = Number(compact);
-        if (!Number.isNaN(parsed)) {return parsed;}
+        if (!Number.isNaN(parsed)) {
+          return parsed;
+        }
       }
       const isGrouped = parts.length > 1 && parts.slice(1).every((part) => part.length === 3);
       if (isGrouped) {
-        const parsed = Number(compact.replaceAll('.', ""));
-        if (!Number.isNaN(parsed)) {return parsed;}
+        const parsed = Number(compact.replaceAll(".", ""));
+        if (!Number.isNaN(parsed)) {
+          return parsed;
+        }
       }
       const parsed = Number(compact);
       return Number.isNaN(parsed) ? undefined : parsed;
@@ -162,7 +202,9 @@ const parseNumericValue = (value) => {
 };
 
 const evaluateNumericRule = (value, rule) => {
-  if (!rule || typeof rule !== "object") {return false;}
+  if (!rule || typeof rule !== "object") {
+    return false;
+  }
   const operator = rule.when && NUMERIC_OPERATORS[rule.when];
   const numericValue = toNumber(rule.value);
   if (operator && numericValue !== undefined) {
@@ -173,7 +215,9 @@ const evaluateNumericRule = (value, rule) => {
   if (rule.when === "between") {
     const min = toNumber(rule.min ?? rule.value?.min);
     const max = toNumber(rule.max ?? rule.value?.max);
-    if (min === undefined && max === undefined) {return false;}
+    if (min === undefined && max === undefined) {
+      return false;
+    }
     const lowerBound = min ?? Number.NEGATIVE_INFINITY;
     const upperBound = max ?? Number.POSITIVE_INFINITY;
     const passes = value >= lowerBound && value <= upperBound;
@@ -183,7 +227,9 @@ const evaluateNumericRule = (value, rule) => {
   if (rule.when === "outside") {
     const min = toNumber(rule.min ?? rule.value?.min);
     const max = toNumber(rule.max ?? rule.value?.max);
-    if (min === undefined && max === undefined) {return false;}
+    if (min === undefined && max === undefined) {
+      return false;
+    }
     const passes = value < (min ?? Number.NEGATIVE_INFINITY) || value > (max ?? Number.POSITIVE_INFINITY);
     return rule.negate ? !passes : passes;
   }
@@ -192,7 +238,9 @@ const evaluateNumericRule = (value, rule) => {
 };
 
 const evaluateStringRule = (value, rule) => {
-  if (!rule || typeof rule !== "object") {return false;}
+  if (!rule || typeof rule !== "object") {
+    return false;
+  }
   if (rule.when === "regex" && typeof rule.value === "string") {
     try {
       const flags = rule.flags || (rule.caseSensitive ? "" : "i");
@@ -205,14 +253,20 @@ const evaluateStringRule = (value, rule) => {
   }
 
   const operator = rule.when && STRING_OPERATORS[rule.when];
-  if (!operator || typeof rule.value !== "string") {return false;}
+  if (!operator || typeof rule.value !== "string") {
+    return false;
+  }
   const passes = operator(value, rule.value, Boolean(rule.caseSensitive));
   return rule.negate ? !passes : passes;
 };
 
 const ensureArray = (value) => {
-  if (Array.isArray(value)) {return value;}
-  if (value === undefined || value === null) {return [];}
+  if (Array.isArray(value)) {
+    return value;
+  }
+  if (value === undefined || value === null) {
+    return [];
+  }
   return [value];
 };
 
@@ -244,12 +298,18 @@ const findHighlightLevel = (ruleSet, numericValue, stringValue) => {
 };
 
 export const evaluateHighlight = (fieldKey, value, highlightConfig) => {
-  if (!highlightConfig || !fieldKey) {return null;}
+  if (!highlightConfig || !fieldKey) {
+    return null;
+  }
   const { fields } = highlightConfig;
-  if (!fields || typeof fields !== "object") {return null;}
+  if (!fields || typeof fields !== "object") {
+    return null;
+  }
 
   const ruleSet = fields[fieldKey];
-  if (!ruleSet) {return null;}
+  if (!ruleSet) {
+    return null;
+  }
 
   const numericValue = parseNumericValue(value);
   let stringValue;
@@ -267,7 +327,9 @@ export const evaluateHighlight = (fieldKey, value, highlightConfig) => {
 };
 
 export const getHighlightClass = (level, highlightConfig) => {
-  if (!level || !highlightConfig) {return undefined;}
+  if (!level || !highlightConfig) {
+    return undefined;
+  }
   return highlightConfig.levels?.[level];
 };
 
