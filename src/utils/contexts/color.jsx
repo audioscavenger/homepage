@@ -14,21 +14,21 @@ const getInitialColor = () => {
   return "slate"; // slate as the default color;
 };
 
-const rawSetColor = (rawColor) => {
-  const root = window.document.documentElement;
-
-  root.classList.remove(`theme-${lastColor}`);
-  root.classList.add(`theme-${rawColor}`);
-
-  localStorage.setItem("theme-color", rawColor);
-
-  lastColor = rawColor;
-};
-
 export const ColorContext = createContext();
 
 export function ColorProvider({ initialTheme, children }) {
   const [color, setColor] = useState(() => initialTheme ?? getInitialColor());
+
+  const rawSetColor = (rawColor) => {
+    const root = window.document.documentElement;
+
+    root.classList.remove(`theme-${lastColor}`);
+    root.classList.add(`theme-${rawColor}`);
+
+    localStorage.setItem("theme-color", rawColor);
+
+    lastColor = rawColor;
+  };
 
   useEffect(() => {
     rawSetColor(color);
