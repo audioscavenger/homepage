@@ -150,7 +150,7 @@ vi.mock("components/errorboundry", () => ({
 vi.mock("components/tab", () => ({
   default: ({ tab }) => <li data-testid="tab">{tab}</li>,
   slugifyAndEncode: (tabName) =>
-    tabName !== undefined ? encodeURIComponent(tabName.toString().replace(/\\s+/g, "-").toLowerCase()) : "",
+    tabName !== undefined ? encodeURIComponent(tabName.toString().replaceAll(/\\s+/g, "-").toLowerCase()) : "",
 }));
 
 vi.mock("components/quicklaunch", () => ({

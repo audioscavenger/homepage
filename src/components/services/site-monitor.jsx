@@ -48,7 +48,7 @@ export default function SiteMonitor({ groupName, serviceName, style }) {
 
   if (style === "dot") {
     backgroundClass = "p-4";
-    colorClass = colorClass.replace(/text-/g, "bg-").replace(/\/\d\d/g, "");
+    colorClass = colorClass.replaceAll('text-', "bg-").replaceAll(/\/\d\d/g, "");
   }
 
   return (

@@ -21,7 +21,7 @@ export default function validateWidgetData(widget, endpoint, data) {
     } catch (error_) {
       try {
         // try once more stripping whitespace
-        dataParsed = JSON.parse(data.toString().replace(/\s/g, ""));
+        dataParsed = JSON.parse(data.toString().replaceAll(/\s/g, ""));
       } catch (error__) {
         error = error_ || error__;
         valid = false;

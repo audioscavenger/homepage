@@ -125,7 +125,7 @@ const PLACEHOLDER_TOKEN_PATTERN = /__HOMEPAGE_MCP_PLACEHOLDER_(\d+)__/g;
 // mask {{HOMEPAGE_*}} placeholders so they survive a parse/dump round-trip
 function parseYamlConfig(file) {
   const placeholders = [];
-  const masked = readConfig(file).replace(PLACEHOLDER_PATTERN, (match, quote, key) => {
+  const masked = readConfig(file).replaceAll(PLACEHOLDER_PATTERN, (match, quote, key) => {
     if (!HOMEPAGE_KEY_PATTERN.test(key)) {return match;}
     placeholders.push(match);
     return `__HOMEPAGE_MCP_PLACEHOLDER_${placeholders.length - 1}__`;
@@ -179,7 +179,7 @@ function ensureWriteEnabled() {
 function dumpYamlConfig(file, content, placeholders) {
   const dumped = yaml
     .dump(content, { lineWidth: -1, noRefs: true })
-    .replace(PLACEHOLDER_TOKEN_PATTERN, (match, index) => placeholders[index] ?? match);
+    .replaceAll(PLACEHOLDER_TOKEN_PATTERN, (match, index) => placeholders[index] ?? match);
   mkdirSync(CONF_DIR, { recursive: true });
   writeFileSync(configPath(file), dumped, "utf8");
   return dumped;

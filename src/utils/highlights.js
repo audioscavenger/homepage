@@ -102,7 +102,7 @@ const parseNumericValue = (value) => {
 
     const candidate = extractNumericToken(trimmed);
     const numericString = candidate ?? trimmed;
-    const compact = numericString.replace(/\s+/g, "");
+    const compact = numericString.replaceAll(/\s+/g, "");
     if (!compact || !/^[-+]?[0-9.,]+$/.test(compact)) {return undefined;}
 
     const commaCount = (compact.match(/,/g) || []).length;
@@ -112,11 +112,11 @@ const parseNumericValue = (value) => {
       const lastComma = compact.lastIndexOf(",");
       const lastDot = compact.lastIndexOf(".");
       if (lastComma > lastDot) {
-        const asDecimal = compact.replace(/\./g, "").replace(/,/g, ".");
+        const asDecimal = compact.replaceAll('.', "").replaceAll(',', ".");
         const parsed = Number(asDecimal);
         return Number.isNaN(parsed) ? undefined : parsed;
       }
-      const asThousands = compact.replace(/,/g, "");
+      const asThousands = compact.replaceAll(',', "");
       const parsed = Number(asThousands);
       return Number.isNaN(parsed) ? undefined : parsed;
     }
@@ -129,7 +129,7 @@ const parseNumericValue = (value) => {
       }
       const isGrouped = parts.length > 1 && parts.slice(1).every((part) => part.length === 3);
       if (isGrouped) {
-        const parsed = Number(compact.replace(/,/g, ""));
+        const parsed = Number(compact.replaceAll(',', ""));
         if (!Number.isNaN(parsed)) {return parsed;}
       }
       return undefined;
@@ -143,7 +143,7 @@ const parseNumericValue = (value) => {
       }
       const isGrouped = parts.length > 1 && parts.slice(1).every((part) => part.length === 3);
       if (isGrouped) {
-        const parsed = Number(compact.replace(/\./g, ""));
+        const parsed = Number(compact.replaceAll('.', ""));
         if (!Number.isNaN(parsed)) {return parsed;}
       }
       const parsed = Number(compact);
