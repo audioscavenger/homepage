@@ -5,15 +5,17 @@ import createMockRes from "test-utils/create-mock-res";
 const { UrbackupServer, state, getServiceWidget } = vi.hoisted(() => {
   const state = { instances: [] };
 
-  const UrbackupServer = vi.fn((opts) => {
-    const instance = {
-      opts,
-      getStatus: vi.fn(),
-      getUsage: vi.fn(),
-    };
-    state.instances.push(instance);
-    return instance;
-  });
+  // Constructor mocks must stay constructible: the proxy calls `new UrbackupServer(...)`.
+  const UrbackupServer = vi.fn(
+    class UrbackupServer {
+      constructor(opts) {
+        this.opts = opts;
+        this.getStatus = vi.fn();
+        this.getUsage = vi.fn();
+        state.instances.push(this);
+      }
+    },
+  );
 
   return {
     UrbackupServer,
@@ -46,15 +48,16 @@ describe("widgets/urbackup/proxy", () => {
       maxDays: 5,
     });
 
-    UrbackupServer.mockImplementationOnce((opts) => {
-      const instance = {
-        opts,
-        getStatus: vi.fn().mockResolvedValue([{ id: 1 }]),
-        getUsage: vi.fn(),
-      };
-      state.instances.push(instance);
-      return instance;
-    });
+    UrbackupServer.mockImplementationOnce(
+      class UrbackupServer {
+        constructor(opts) {
+          this.opts = opts;
+          this.getStatus = vi.fn().mockResolvedValue([{ id: 1 }]);
+          this.getUsage = vi.fn();
+          state.instances.push(this);
+        }
+      },
+    );
 
     const req = { query: { group: "g", service: "svc", index: "0" } };
     const res = createMockRes();
@@ -76,15 +79,16 @@ describe("widgets/urbackup/proxy", () => {
       fields: ["totalUsed"],
     });
 
-    UrbackupServer.mockImplementationOnce((opts) => {
-      const instance = {
-        opts,
-        getStatus: vi.fn().mockResolvedValue([{ id: 1 }]),
-        getUsage: vi.fn().mockResolvedValue({ totalUsed: 123 }),
-      };
-      state.instances.push(instance);
-      return instance;
-    });
+    UrbackupServer.mockImplementationOnce(
+      class UrbackupServer {
+        constructor(opts) {
+          this.opts = opts;
+          this.getStatus = vi.fn().mockResolvedValue([{ id: 1 }]);
+          this.getUsage = vi.fn().mockResolvedValue({ totalUsed: 123 });
+          state.instances.push(this);
+        }
+      },
+    );
 
     const req = { query: { group: "g", service: "svc", index: "0" } };
     const res = createMockRes();
@@ -99,15 +103,16 @@ describe("widgets/urbackup/proxy", () => {
   it("returns 500 on server errors", async () => {
     getServiceWidget.mockResolvedValue({ url: "http://ur", username: "u", password: "p" });
 
-    UrbackupServer.mockImplementationOnce((opts) => {
-      const instance = {
-        opts,
-        getStatus: vi.fn().mockRejectedValue(new Error("nope")),
-        getUsage: vi.fn(),
-      };
-      state.instances.push(instance);
-      return instance;
-    });
+    UrbackupServer.mockImplementationOnce(
+      class UrbackupServer {
+        constructor(opts) {
+          this.opts = opts;
+          this.getStatus = vi.fn().mockRejectedValue(new Error("nope"));
+          this.getUsage = vi.fn();
+          state.instances.push(this);
+        }
+      },
+    );
 
     const req = { query: { group: "g", service: "svc", index: "0" } };
     const res = createMockRes();

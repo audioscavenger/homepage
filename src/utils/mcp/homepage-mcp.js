@@ -2,6 +2,8 @@ import { createHash, timingSafeEqual } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
+import { dump } from "js-yaml";
+
 import { CONF_DIR } from "utils/config/config";
 import { loadYaml } from "utils/config/yaml";
 
@@ -179,9 +181,10 @@ function ensureWriteEnabled() {
 }
 
 function dumpYamlConfig(file, content, placeholders) {
-  const dumped = yaml
-    .dump(content, { lineWidth: -1, noRefs: true })
-    .replaceAll(PLACEHOLDER_TOKEN_PATTERN, (match, index) => placeholders[index] ?? match);
+  const dumped = dump(content, { lineWidth: -1, noRefs: true }).replaceAll(
+    PLACEHOLDER_TOKEN_PATTERN,
+    (match, index) => placeholders[index] ?? match,
+  );
   mkdirSync(CONF_DIR, { recursive: true });
   writeFileSync(configPath(file), dumped, "utf8");
   return dumped;
