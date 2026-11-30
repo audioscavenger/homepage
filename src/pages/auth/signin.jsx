@@ -37,7 +37,9 @@ export default function SignIn({ providers, settings, autoLogin }) {
   const attempted = useRef(false);
 
   useEffect(() => {
-    if (!redirecting || attempted.current) {return;}
+    if (!redirecting || attempted.current) {
+      return;
+    }
     attempted.current = true;
 
     let lastAttempt = 0;
@@ -261,7 +263,7 @@ export async function getServerSideProps(_context) {
   const homepageSettings = getSettings();
   const language = normalizeLanguage(homepageSettings.language);
   const settings = Object.fromEntries(
-    PUBLIC_SIGN_IN_SETTINGS.filter((key) => Object.prototype.hasOwnProperty.call(homepageSettings, key)).map((key) => [
+    PUBLIC_SIGN_IN_SETTINGS.filter((key) => Object.hasOwn(homepageSettings, key)).map((key) => [
       key,
       homepageSettings[key],
     ]),

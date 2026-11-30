@@ -416,7 +416,7 @@ function callTool(name, args = {}) {
     }
     case "validate_config_file": {
       assertKnownConfigFile(args.file);
-      const content = Object.prototype.hasOwnProperty.call(args, "content") ? args.content : readConfig(args.file);
+      const content = Object.hasOwn(args, "content") ? args.content : readConfig(args.file);
       return textContent(JSON.stringify(validateYaml(args.file, content), null, 2));
     }
     case "write_config_file": {
