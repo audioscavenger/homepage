@@ -29,6 +29,7 @@ const config: OxlintConfig = {
     "object-shorthand": "error",
     "prefer-object-has-own": "error",
     "no-extra-boolean-cast": "error",
+    // Console diagnostics are intentional in the error boundary, auth failures and tests.
     "no-console": "off",
     "no-accumulating-spread": "error",
     // Intentional empty skeleton placeholder at src/skeleton/custom.js.
@@ -37,6 +38,7 @@ const config: OxlintConfig = {
     "unicorn/no-useless-fallback-in-spread": "error",
     "unicorn/catch-error-name": "error",
     "unicorn/numeric-separators-style": "error",
+    // Test mocks declared inside vi.mock factories and other scoped helpers must stay local.
     "unicorn/consistent-function-scoping": "off",
     "unicorn/prefer-optional-catch-binding": "error",
     "unicorn/prefer-number-properties": "error",
@@ -58,9 +60,10 @@ const config: OxlintConfig = {
     "unicorn/prefer-array-some": "error",
     "unicorn/no-useless-promise-resolve-reject": "error",
     "import/no-namespace": "error",
+    // CommonJS require() is required by next.config.js, tailwind.config.js and .prettierrc.js.
     "typescript/no-require-imports": "off",
-    "react/purity": "off",
-    "react/no-unknown-property": "off",
+    "react/purity": "error",
+    "react/no-unknown-property": "error",
     "eslint/prefer-arrow-callback": "error",
     "eslint/no-dupe-keys": "error",
     "eslint/no-useless-escape": "error",
