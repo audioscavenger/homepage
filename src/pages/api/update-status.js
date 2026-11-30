@@ -1,7 +1,9 @@
 import fs from "fs";
 import path from "path";
 
-export default function handler(req, res) {
+import { withAuth } from "utils/auth";
+
+async function handler(req, res) {
   const file = process.env.UPDATE_STATUS_FILE || path.join(process.cwd(), ".update-failure.json");
 
   try {
@@ -15,3 +17,5 @@ export default function handler(req, res) {
     return res.status(200).json({ failed: false });
   }
 }
+
+export default withAuth(handler);
