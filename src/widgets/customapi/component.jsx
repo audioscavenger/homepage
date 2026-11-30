@@ -5,7 +5,7 @@ import { useTranslation } from "next-i18next/pages";
 
 import { formatValue, getColor, getValue } from "./utils";
 
-import * as shvl from "utils/config/shvl";
+import { get } from "utils/config/shvl";
 import useWidgetAPI from "utils/proxy/use-widget-api";
 
 export default function Component({ service }) {
@@ -13,7 +13,7 @@ export default function Component({ service }) {
 
   const { widget } = service;
 
-  const { mappings = [], refreshInterval = 10000, display = "block" } = widget;
+  const { mappings = [], refreshInterval = 10_000, display = "block" } = widget;
   const { data: customData, error: customError } = useWidgetAPI(widget, null, {
     refreshInterval: Math.max(1000, refreshInterval),
   });
@@ -69,9 +69,11 @@ export default function Component({ service }) {
   }
 
   switch (display) {
-    case "dynamic-list":
+    case "dynamic-list": {
       let listItems = customData;
-      if (mappings.items) listItems = shvl.get(customData, mappings.items, null);
+      if (mappings.items) {
+        listItems = get(customData, mappings.items, null);
+      }
       let error;
       if (!listItems || !Array.isArray(listItems)) {
         error = { message: "Unable to find items" };
@@ -86,7 +88,7 @@ export default function Component({ service }) {
       }
 
       const target = mappings.target;
-      if (mappings.limit && parseInt(mappings.limit, 10) > 0) {
+      if (mappings.limit && Number.parseInt(mappings.limit, 10) > 0) {
         listItems.splice(mappings.limit);
       }
 
@@ -99,14 +101,14 @@ export default function Component({ service }) {
               </div>
             ) : (
               listItems.map((item, index) => {
-                const itemName = shvl.get(item, name, item[name]) ?? "";
-                const itemLabel = shvl.get(item, label, item[label]) ?? "";
+                const itemName = get(item, name, item[name]) ?? "";
+                const itemLabel = get(item, label, item[label]) ?? "";
 
                 const itemUrl = target
                   ? [...target.matchAll(/\{(.*?)\}/g)]
                       .map((match) => match[1])
                       .reduce((url, targetTemplate) => {
-                        const value = shvl.get(item, targetTemplate, item[targetTemplate]) ?? "";
+                        const value = get(item, targetTemplate, item[targetTemplate]) ?? "";
                         return url.replaceAll(`{${targetTemplate}}`, value);
                       }, target)
                   : null;
@@ -139,6 +141,7 @@ export default function Component({ service }) {
           </div>
         </Container>
       );
+    }
     case "list":
       return (
         <Container service={service}>

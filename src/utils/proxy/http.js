@@ -46,7 +46,9 @@ function handleRequest(requestor, url, params) {
 
         // zlib errors
         responseContent.on("error", (e) => {
-          if (e) logger.error(e);
+          if (e) {
+            logger.error(e);
+          }
           responseContent = response; // fallback
         });
         response.pipe(responseContent);
@@ -63,7 +65,7 @@ function handleRequest(requestor, url, params) {
     });
 
     request.on("error", (error) => {
-      reject([500, error]);
+      reject(error);
     });
 
     if (params?.body) {
@@ -99,8 +101,8 @@ export async function cachedRequest(url, duration = 5, ua = "homepage") {
   if (Buffer.isBuffer(data)) {
     try {
       data = JSON.parse(Buffer.from(data).toString());
-    } catch (e) {
-      logger.debug("Error parsing cachedRequest data for %s: %s %s", url, Buffer.from(data).toString(), e);
+    } catch (error) {
+      logger.debug("Error parsing cachedRequest data for %s: %s %s", url, Buffer.from(data).toString(), error);
       data = Buffer.from(data).toString();
     }
   }
@@ -252,7 +254,7 @@ function getAgent(protocol, disableIpv6) {
 export async function httpProxy(url, params = {}) {
   const constructedUrl = new URL(url);
   const disableIpv6 = process.env.HOMEPAGE_PROXY_DISABLE_IPV6 === "true";
-  let request = null;
+  let request;
   if (constructedUrl.protocol === "https:") {
     request = httpsRequest(constructedUrl, {
       agent: getAgent(constructedUrl.protocol, disableIpv6),
@@ -268,8 +270,8 @@ export async function httpProxy(url, params = {}) {
   try {
     const [status, contentType, data, responseHeaders] = await request;
     return [status, contentType, data, responseHeaders, params];
-  } catch (err) {
-    const rawError = Array.isArray(err) ? err[1] : err;
+  } catch (error) {
+    const rawError = Array.isArray(error) ? error[1] : error;
     logger.error(
       "Error calling %s//%s%s%s...",
       constructedUrl.protocol,
@@ -277,7 +279,9 @@ export async function httpProxy(url, params = {}) {
       constructedUrl.port ? `:${constructedUrl.port}` : "",
       constructedUrl.pathname,
     );
-    if (err) logger.error(err);
+    if (error) {
+      logger.error(error);
+    }
     return [
       500,
       "application/json",

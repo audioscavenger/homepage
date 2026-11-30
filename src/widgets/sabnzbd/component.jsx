@@ -11,7 +11,7 @@ function fromUnits(value) {
   if (index === -1) {
     return 0;
   }
-  return parseFloat(number) * 1024 ** index;
+  return Number.parseFloat(number) * 1024 ** index;
 }
 
 export default function Component({ service }) {

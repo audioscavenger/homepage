@@ -39,9 +39,9 @@ describe("widgets/sonarr/component", () => {
 
   it("renders counts and queue entries when enabled", () => {
     useWidgetAPI.mockImplementation((_widget, endpoint) => {
-      if (endpoint === "wanted/missing") return { data: { totalRecords: 1 }, error: undefined };
-      if (endpoint === "queue") return { data: { totalRecords: 2 }, error: undefined };
-      if (endpoint === "series") return { data: [{ id: 10, title: "Show" }], error: undefined };
+      if (endpoint === "wanted/missing") {return { data: { totalRecords: 1 }, error: undefined };}
+      if (endpoint === "queue") {return { data: { totalRecords: 2 }, error: undefined };}
+      if (endpoint === "series") {return { data: [{ id: 10, title: "Show" }], error: undefined };}
       if (endpoint === "queue/details") {
         return {
           data: [

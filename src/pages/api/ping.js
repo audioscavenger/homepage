@@ -29,13 +29,15 @@ async function handler(req, res) {
   try {
     // maintain backwards compatibility with old ping where may be http://...
     hostname = new URL(pingHostOrURL).hostname;
-  } catch (e) {}
+  } catch {
+    // ignore URL parse error, fallback to original value
+  }
 
   try {
     const response = await ping.probe(hostname);
     return res.status(200).json(response);
-  } catch (e) {
-    logger.debug("Error attempting ping: %s", e);
+  } catch (error) {
+    logger.debug("Error attempting ping: %s", error);
     return res.status(400).send({
       error: "Error attempting ping, see logs.",
     });

@@ -30,7 +30,7 @@ export default function Component({ service }) {
   let sitesUp = 0;
   let sitesDown = 0;
   Object.values(heartbeatData.heartbeatList).forEach((siteList) => {
-    const lastHeartbeat = siteList[siteList.length - 1];
+    const lastHeartbeat = siteList.at(-1);
     if (lastHeartbeat?.status === 1) {
       sitesUp += 1;
     } else {

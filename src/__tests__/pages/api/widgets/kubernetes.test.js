@@ -116,14 +116,14 @@ describe("pages/api/widgets/kubernetes", () => {
     getKubeConfig.mockReturnValueOnce(kc);
 
     parseMemory.mockImplementation((value) => {
-      if (value === "100") return 100;
-      if (value === "50") return 50;
-      if (value === "30") return 30;
+      if (value === "100") {return 100;}
+      if (value === "50") {return 50;}
+      if (value === "30") {return 30;}
       return 0;
     });
     parseCpu.mockImplementation((value) => {
-      if (value === "100m") return 0.1;
-      if (value === "200m") return 0.2;
+      if (value === "100m") {return 0.1;}
+      if (value === "200m") {return 0.2;}
       return 0;
     });
 

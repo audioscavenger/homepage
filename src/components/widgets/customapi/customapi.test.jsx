@@ -25,7 +25,7 @@ describe("components/widgets/customapi", () => {
     const options = {
       index: 6,
       label: "Homepage",
-      refreshInterval: 300000,
+      refreshInterval: 300_000,
       mappings: [
         { field: "stargazers_count", label: "Stars", format: "number" },
         { field: "open_issues_count", label: "Open", format: "number" },
@@ -36,13 +36,13 @@ describe("components/widgets/customapi", () => {
     useSWR.mockReturnValue({ data: undefined, error: undefined });
     const { container, rerender } = renderWithProviders(<CustomApi options={options} />, settings);
 
-    expect(useSWR).toHaveBeenCalledWith("/api/widgets/customapi?index=6", { refreshInterval: 300000 });
+    expect(useSWR).toHaveBeenCalledWith("/api/widgets/customapi?index=6", { refreshInterval: 300_000 });
     expect(screen.getAllByText("-")).toHaveLength(3);
     expect(screen.queryByTestId("resolved-icon")).toBeNull();
     expect(container.querySelector("svg")).not.toBeNull();
 
     useSWR.mockReturnValue({
-      data: { stargazers_count: 32809, open_issues_count: 1, forks_count: 2127, owner: { login: "gethomepage" } },
+      data: { stargazers_count: 32_809, open_issues_count: 1, forks_count: 2127, owner: { login: "gethomepage" } },
       error: undefined,
     });
     rerender(<CustomApi options={options} />);
@@ -71,7 +71,7 @@ describe("components/widgets/customapi", () => {
       settings,
     );
 
-    expect(useSWR).toHaveBeenCalledWith("/api/widgets/customapi?index=7", { refreshInterval: 10000 });
+    expect(useSWR).toHaveBeenCalledWith("/api/widgets/customapi?index=7", { refreshInterval: 10_000 });
     expect(screen.getByTestId("resolved-icon")).toHaveAttribute("data-icon", "mdi-thermometer");
     expect(screen.getByText("7.8 °C")).toBeInTheDocument();
   });

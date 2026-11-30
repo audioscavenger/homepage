@@ -1,18 +1,18 @@
-import * as shvl from "utils/config/shvl";
+import { get } from "utils/config/shvl";
 
 export function getValue(field, data) {
   let value = data;
   let lastField = field;
-  let key = "";
+  let key;
 
   // Support APIs that return arrays or scalars directly.
-  if (typeof field === "undefined") {
+  if (field === undefined) {
     return value;
   }
 
   // shvl is easier, everything else is kept for backwards compatibility.
   if (typeof field === "string") {
-    return shvl.get(data, field, null) ?? data[field] ?? null;
+    return get(data, field, null) ?? data[field] ?? null;
   }
 
   while (typeof lastField === "object") {
@@ -26,7 +26,7 @@ export function getValue(field, data) {
     lastField = lastField[key];
   }
 
-  if (typeof value === "undefined") {
+  if (value === undefined) {
     return null;
   }
 
@@ -40,7 +40,7 @@ export function getSize(data) {
     return Object.keys(data).length;
   }
 
-  return NaN;
+  return Number.NaN;
 }
 
 export function formatValue(t, mapping, rawValue) {
@@ -63,15 +63,15 @@ export function formatValue(t, mapping, rawValue) {
     value *= scale;
   } else if (typeof scale === "string") {
     const parts = scale.split("/");
-    const numerator = parts[0] ? parseFloat(parts[0]) : 1;
-    const denominator = parts[1] ? parseFloat(parts[1]) : 1;
+    const numerator = parts[0] ? Number.parseFloat(parts[0]) : 1;
+    const denominator = parts[1] ? Number.parseFloat(parts[1]) : 1;
     value = (value * numerator) / denominator;
   }
 
   // Format the value using a known type.
   switch (mapping?.format) {
     case "number":
-      value = t("common.number", { value: parseInt(value, 10) });
+      value = t("common.number", { value: Number.parseInt(value, 10) });
       break;
     case "float":
       value = t("common.number", { value });
@@ -134,9 +134,9 @@ export function getColor(mapping, customData) {
   switch (color) {
     case "adaptive":
       try {
-        const number = parseFloat(value);
+        const number = Number.parseFloat(value);
         return number > 0 ? "text-emerald-300" : "text-rose-300";
-      } catch (e) {
+      } catch {
         return "";
       }
     case "black":

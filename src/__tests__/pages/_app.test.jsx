@@ -23,12 +23,12 @@ vi.mock("utils/contexts/tab", () => ({
 
 import App from "pages/_app.jsx";
 
+function Page({ message }) {
+  return <div>msg:{message}</div>;
+}
+
 describe("pages/_app", () => {
   it("renders the active page component with pageProps", () => {
-    function Page({ message }) {
-      return <div>msg:{message}</div>;
-    }
-
     render(<App Component={Page} pageProps={{ message: "hello" }} />);
 
     expect(screen.getByText("msg:hello")).toBeInTheDocument();

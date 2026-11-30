@@ -4,6 +4,6 @@ const LANGUAGE_ALIASES = {
 };
 
 export default function normalizeLanguage(language) {
-  if (!language) return "en";
+  if (!language) {return "en";}
   return LANGUAGE_ALIASES[language.toLowerCase()] || language;
 }

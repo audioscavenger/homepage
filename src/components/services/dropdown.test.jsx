@@ -9,7 +9,7 @@ vi.mock("@headlessui/react", async () => {
   const { Fragment } = React;
 
   function Transition({ as: As = Fragment, children }) {
-    if (As === Fragment) return <>{children}</>;
+    if (As === Fragment) {return <>{children}</>;}
     return <As>{children}</As>;
   }
 

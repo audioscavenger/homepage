@@ -16,20 +16,20 @@ const getInitialTheme = () => {
   return "dark"; // dark as the default mode
 };
 
+const rawSetTheme = (rawTheme) => {
+  const root = window.document.documentElement;
+  const isDark = rawTheme === "dark";
+
+  root.classList.remove(isDark ? "light" : "dark");
+  root.classList.add(rawTheme);
+
+  localStorage.setItem("theme-mode", rawTheme);
+};
+
 export const ThemeContext = createContext();
 
 export function ThemeProvider({ initialTheme, children }) {
   const [theme, setTheme] = useState(() => initialTheme ?? getInitialTheme());
-
-  const rawSetTheme = (rawTheme) => {
-    const root = window.document.documentElement;
-    const isDark = rawTheme === "dark";
-
-    root.classList.remove(isDark ? "light" : "dark");
-    root.classList.add(rawTheme);
-
-    localStorage.setItem("theme-mode", rawTheme);
-  };
 
   useEffect(() => {
     rawSetTheme(theme);

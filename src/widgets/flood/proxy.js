@@ -23,7 +23,7 @@ async function login(widget) {
     });
   }
 
-  const [status, contentType, data] = await httpProxy(loginUrl, loginParams);
+  const [status, , data] = await httpProxy(loginUrl, loginParams);
   return [status, data];
 }
 
@@ -63,6 +63,6 @@ export default async function floodProxyHandler(req, res) {
     logger.error("HTTP %d getting data from flood.  Data: %s", status, data);
   }
 
-  if (contentType) res.setHeader("Content-Type", contentType);
+  if (contentType) {res.setHeader("Content-Type", contentType);}
   return res.status(status).send(data);
 }

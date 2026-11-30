@@ -67,7 +67,7 @@ describe("widgets/jellyfin/component", () => {
           {
             Id: "s1",
             UserName: "u1",
-            NowPlayingItem: { Name: "Movie1", Type: "Movie", RunTimeTicks: 600000000 },
+            NowPlayingItem: { Name: "Movie1", Type: "Movie", RunTimeTicks: 600_000_000 },
             PlayState: { PositionTicks: 0, IsPaused: false, IsMuted: false },
             TranscodingInfo: { IsVideoDirect: true },
           },

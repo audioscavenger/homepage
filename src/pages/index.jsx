@@ -42,7 +42,7 @@ const Version = dynamic(() => import("components/version"), {
   ssr: false,
 });
 
-const rightAlignedWidgets = ["weatherapi", "openweathermap", "weather", "openmeteo", "search", "datetime"];
+const rightAlignedWidgets = new Set(["weatherapi", "openweathermap", "weather", "openmeteo", "search", "datetime"]);
 
 export const getServerSideProps = withPageAuth(async () => ({ props: await getDashboardData() }));
 
@@ -53,7 +53,7 @@ function Index({ initialSettings, fallback }) {
   const { error: validateError } = errorsData || {};
 
   const handleHashData = useCallback((hashData) => {
-    if (typeof window === "undefined" || !hashData?.hash) return;
+    if (typeof window === "undefined" || !hashData?.hash) {return;}
 
     const previousHash = localStorage.getItem("hash");
 
@@ -150,16 +150,16 @@ const headerStyles = {
   boxedWidgets: "m-5 mb-0 sm:m-9 sm:mb-0 sm:mt-1",
 };
 
-function getAllServices(services) {
-  function getServices(group) {
-    let nestedServices = [...group.services];
-    if (group.groups.length > 0) {
-      nestedServices = [...nestedServices, ...group.groups.map(getServices).flat()];
-    }
-    return nestedServices;
+function getServices(group) {
+  let nestedServices = [...group.services];
+  if (group.groups.length > 0) {
+    nestedServices = [...nestedServices, ...group.groups.flatMap(getServices)];
   }
+  return nestedServices;
+}
 
-  return [...services.map(getServices).flat()];
+function getAllServices(services) {
+  return services.flatMap(getServices);
 }
 
 function Home({ initialSettings }) {
@@ -178,7 +178,7 @@ function Home({ initialSettings }) {
   const { data: bookmarks } = useSWR("/api/bookmarks");
   const { data: widgets } = useSWR("/api/widgets");
 
-  const servicesAndBookmarks = [...bookmarks.map((bg) => bg.bookmarks).flat(), ...getAllServices(services)].filter(
+  const servicesAndBookmarks = [...bookmarks.flatMap((bg) => bg.bookmarks), ...getAllServices(services)].filter(
     (i) => i?.href,
   );
 
@@ -203,7 +203,7 @@ function Home({ initialSettings }) {
   const quicklaunchDisabled = settings?.quicklaunch?.disabled === true;
 
   useEffect(() => {
-    if (quicklaunchDisabled) return undefined;
+    if (quicklaunchDisabled) {return undefined;}
 
     function handleKeyDown(e) {
       if (e.target.tagName === "BODY" || e.target.id === "inner_wrapper") {
@@ -242,7 +242,7 @@ function Home({ initialSettings }) {
       ...new Set(
         Object.keys(settings.layout ?? {})
           .map((groupName) => settings.layout[groupName]?.tab?.toString())
-          .filter((group) => group),
+          .filter(Boolean),
       ),
     ],
     [settings.layout],
@@ -250,7 +250,7 @@ function Home({ initialSettings }) {
 
   useEffect(() => {
     if (!activeTab) {
-      const initialTab = asPath.substring(asPath.indexOf("#") + 1);
+      const initialTab = asPath.slice(asPath.indexOf("#") + 1);
       setActiveTab(initialTab === "/" ? slugifyAndEncode(tabs["0"]) : initialTab);
     }
   });
@@ -431,7 +431,7 @@ function Home({ initialSettings }) {
             {widgets && (
               <>
                 {widgets
-                  .filter((widget) => !rightAlignedWidgets.includes(widget.type))
+                  .filter((widget) => !rightAlignedWidgets.has(widget.type))
                   .map((widget, i) => (
                     <Widget
                       key={i}
@@ -448,7 +448,7 @@ function Home({ initialSettings }) {
                   )}
                 >
                   {widgets
-                    .filter((widget) => rightAlignedWidgets.includes(widget.type))
+                    .filter((widget) => rightAlignedWidgets.has(widget.type))
                     .map((widget, i) => (
                       <Widget
                         key={i}
@@ -509,8 +509,8 @@ export default function Wrapper({ initialSettings, fallback }) {
     const body = document.body;
 
     html.classList.remove("dark", "scheme-dark", "scheme-light", "font-plex", "font-plex-data");
-    if (initialSettings.font === "plex") html.classList.add("font-plex");
-    if (initialSettings.font === "plexData") html.classList.add("font-plex-data");
+    if (initialSettings.font === "plex") {html.classList.add("font-plex");}
+    if (initialSettings.font === "plexData") {html.classList.add("font-plex-data");}
     html.classList.toggle("dark", theme === "dark");
     html.classList.add(theme === "dark" ? "scheme-dark" : "scheme-light");
 

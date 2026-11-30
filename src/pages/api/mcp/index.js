@@ -7,7 +7,7 @@ import createLogger from "utils/logger";
 import { handleMcpRequest, mcpEnabled, mcpTokenAuthorized, mcpTokenConfigError } from "utils/mcp/homepage-mcp";
 
 async function hasHomepageSession(req, res) {
-  if (!isAuthEnabled()) return false;
+  if (!isAuthEnabled()) {return false;}
   return Boolean(await getServerSession(req, res, authOptions));
 }
 

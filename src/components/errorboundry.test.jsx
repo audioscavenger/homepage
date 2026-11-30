@@ -5,6 +5,10 @@ import { describe, expect, it, vi } from "vitest";
 
 import ErrorBoundary from "./errorboundry";
 
+function Boom() {
+  throw new Error("boom");
+}
+
 describe("components/errorboundry", () => {
   it("renders children when no error is thrown", () => {
     render(
@@ -19,10 +23,6 @@ describe("components/errorboundry", () => {
   it("renders a fallback UI when a child throws", () => {
     const consoleSpy = vi.spyOn(console, "error").mockImplementation(() => {});
     try {
-      const Boom = () => {
-        throw new Error("boom");
-      };
-
       render(
         <ErrorBoundary>
           <Boom />

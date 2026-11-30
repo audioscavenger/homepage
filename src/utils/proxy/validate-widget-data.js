@@ -13,17 +13,17 @@ export default function validateWidgetData(widget, endpoint, data) {
     mapping = Object.values(mappings).find((m) => m.endpoint === endpoint);
   }
 
-  if (mapping?.allowEmpty && Buffer.isBuffer(data) && data.length === 0) return true;
+  if (mapping?.allowEmpty && Buffer.isBuffer(data) && data.length === 0) {return true;}
 
   if (Buffer.isBuffer(data)) {
     try {
       dataParsed = JSON.parse(data);
-    } catch (e) {
+    } catch (error_) {
       try {
         // try once more stripping whitespace
-        dataParsed = JSON.parse(data.toString().replace(/\s/g, ""));
-      } catch (e2) {
-        error = e || e2;
+        dataParsed = JSON.parse(data.toString().replaceAll(/\s/g, ""));
+      } catch (error__) {
+        error = error_ || error__;
         valid = false;
       }
     }

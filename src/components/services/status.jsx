@@ -55,11 +55,11 @@ export default function Status({ service, style }) {
     colorClass = WARNING_CLASS;
   } else if (data && STATE_LABELS[data.status]) {
     statusLabel = t(STATE_LABELS[data.status]);
-    if (WARNING_STATES.has(data.status)) colorClass = WARNING_CLASS;
+    if (WARNING_STATES.has(data.status)) {colorClass = WARNING_CLASS;}
   }
 
   if (style === "dot") {
-    colorClass = colorClass.replace(/text-/g, "bg-").replace(/\/\d\d/g, "");
+    colorClass = colorClass.replaceAll('text-', "bg-").replaceAll(/\/\d\d/g, "");
     backgroundClass = "p-4 hover:bg-theme-500/10 dark:hover:bg-theme-900/20";
   }
 

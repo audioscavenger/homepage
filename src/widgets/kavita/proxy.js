@@ -37,8 +37,8 @@ async function login(widget, service) {
     const { token: accessToken } = JSON.parse(data.toString());
     cache.put(`${sessionTokenCacheKey}.${service}`, accessToken);
     return { accessToken };
-  } catch (e) {
-    logger.error("Unable to login to Kavita API: %s", e);
+  } catch (error) {
+    logger.error("Unable to login to Kavita API: %s", error);
   }
 
   return { token: false };

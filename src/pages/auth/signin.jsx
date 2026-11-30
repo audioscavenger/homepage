@@ -11,7 +11,7 @@ import normalizeLanguage from "utils/language";
 
 const PUBLIC_SIGN_IN_SETTINGS = ["theme", "color", "title", "background", "backgroundOpacity"];
 const AUTO_LOGIN_KEY = "homepage-autologin-attempt";
-const AUTO_LOGIN_RETRY_MS = 10000;
+const AUTO_LOGIN_RETRY_MS = 10_000;
 
 export default function SignIn({ providers, settings, autoLogin }) {
   const router = useRouter();
@@ -37,7 +37,9 @@ export default function SignIn({ providers, settings, autoLogin }) {
   const attempted = useRef(false);
 
   useEffect(() => {
-    if (!redirecting || attempted.current) return;
+    if (!redirecting || attempted.current) {
+      return;
+    }
     attempted.current = true;
 
     let lastAttempt = 0;
@@ -247,21 +249,21 @@ export default function SignIn({ providers, settings, autoLogin }) {
   );
 }
 
-export async function getServerSideProps(context) {
+export async function getServerSideProps(_context) {
   // Avoid getProviders() fetch
   let providers = {};
   try {
     // Dynamic so a bad config throws in here rather than at page load
     const { authOptions } = await import("pages/api/auth/[...nextauth]");
     providers = Object.fromEntries(authOptions.providers.map(({ id, name, type }) => [id, { id, name, type }]));
-  } catch (e) {
-    console.error("Unable to load auth providers: %s", e.message);
+  } catch (error) {
+    console.error("Unable to load auth providers: %s", error.message);
   }
 
   const homepageSettings = getSettings();
   const language = normalizeLanguage(homepageSettings.language);
   const settings = Object.fromEntries(
-    PUBLIC_SIGN_IN_SETTINGS.filter((key) => Object.prototype.hasOwnProperty.call(homepageSettings, key)).map((key) => [
+    PUBLIC_SIGN_IN_SETTINGS.filter((key) => Object.hasOwn(homepageSettings, key)).map((key) => [
       key,
       homepageSettings[key],
     ]),

@@ -49,14 +49,14 @@ describe("widgets/truenas/component", () => {
 
   it("renders values and pool list when enablePools is on and data is present", () => {
     useWidgetAPI.mockImplementation((widget, endpoint) => {
-      if (endpoint === "alerts") return { data: { pending: 7 }, error: undefined };
-      if (endpoint === "status") return { data: { loadavg: [1.23], uptime_seconds: 3600 }, error: undefined };
-      if (endpoint === "pools") return { data: [{ id: "1", name: "tank", healthy: true }], error: undefined };
+      if (endpoint === "alerts") {return { data: { pending: 7 }, error: undefined };}
+      if (endpoint === "status") {return { data: { loadavg: [1.23], uptime_seconds: 3600 }, error: undefined };}
+      if (endpoint === "pools") {return { data: [{ id: "1", name: "tank", healthy: true }], error: undefined };}
       if (endpoint === "dataset")
-        return {
+        {return {
           data: [{ pool: "tank", name: "tank", used: { parsed: 10 }, available: { parsed: 20 } }],
           error: undefined,
-        };
+        };}
       return { data: undefined, error: undefined };
     });
 

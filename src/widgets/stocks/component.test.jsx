@@ -27,8 +27,8 @@ describe("widgets/stocks/component", () => {
 
   it("renders stock items for a valid watchlist", () => {
     useWidgetAPI.mockImplementation((_widget, endpoint) => {
-      if (endpoint === "quote") return { data: { dp: 1.23, c: 100 }, error: undefined };
-      if (endpoint === "status") return { data: { isOpen: true }, error: undefined };
+      if (endpoint === "quote") {return { data: { dp: 1.23, c: 100 }, error: undefined };}
+      if (endpoint === "status") {return { data: { isOpen: true }, error: undefined };}
       return { data: undefined, error: undefined };
     });
 

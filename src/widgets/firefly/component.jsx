@@ -49,8 +49,8 @@ export default function Component({ service }) {
   let budgetValue = null;
 
   if (budgetData.data?.length && budgetData.data[0].type === "available_budgets") {
-    const budgetAmount = parseFloat(budgetData.data[0].attributes.amount);
-    const budgetSpent = -parseFloat(budgetData.data[0].attributes.spent_in_budgets[0]?.sum ?? "0");
+    const budgetAmount = Number.parseFloat(budgetData.data[0].attributes.amount);
+    const budgetSpent = -Number.parseFloat(budgetData.data[0].attributes.spent_in_budgets[0]?.sum ?? "0");
     const budgetCurrency = budgetData.data[0].attributes.currency_symbol;
 
     budgetValue = `${budgetCurrency} ${t("common.number", {

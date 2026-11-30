@@ -8,7 +8,8 @@ export default function Component({ service }) {
   const { t } = useTranslation();
   const { widget } = service;
 
-  let { data: spoolData, error: spoolError } = useWidgetAPI(widget, "spools");
+  const { data, error: spoolError } = useWidgetAPI(widget, "spools");
+  let spoolData = data;
 
   if (spoolError) {
     return <Container service={service} error={spoolError} />;

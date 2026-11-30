@@ -32,8 +32,8 @@ async function login(widget, service) {
     const token = jsonData.QDocRoot.authSid._cdata;
     cache.put(`${sessionTokenCacheKey}.${service}`, token);
     return { token };
-  } catch (e) {
-    logger.error("Unable to login to QNAP API: %s", e);
+  } catch (error) {
+    logger.error("Unable to login to QNAP API: %s", error);
   }
 
   return { token: false };

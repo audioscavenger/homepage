@@ -49,6 +49,6 @@ export default async function watchtowerProxyHandler(req, res) {
       jsonRes[key] = value;
     });
 
-  if (contentType) res.setHeader("Content-Type", contentType);
+  if (contentType) {res.setHeader("Content-Type", contentType);}
   return res.status(status).send(jsonRes);
 }

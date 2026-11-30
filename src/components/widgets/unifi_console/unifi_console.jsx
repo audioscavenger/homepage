@@ -72,7 +72,7 @@ export default function Widget({ options }) {
                 <div className="flex flex-row" title={t("unifi.uptime")}>
                   <div className="pr-0.5 text-theme-800 dark:text-theme-200">
                     {t("common.number", {
-                      value: uptime / 86400,
+                      value: uptime / 86_400,
                       maximumFractionDigits: 1,
                     })}
                   </div>

@@ -7,8 +7,8 @@ const { state, getKubernetes, getKubeConfig, checkCRD, logger } = vi.hoisted(() 
     ioItems: [],
     crd: {
       listClusterCustomObject: vi.fn(async ({ group }) => {
-        if (group === "traefik.containo.us") return { items: state.containoItems };
-        if (group === "traefik.io") return { items: state.ioItems };
+        if (group === "traefik.containo.us") {return { items: state.containoItems };}
+        if (group === "traefik.io") {return { items: state.ioItems };}
         return { items: [] };
       }),
     },
@@ -48,8 +48,8 @@ describe("utils/kubernetes/traefik-list", () => {
     state.containoItems = [];
     state.ioItems = [];
     state.crd.listClusterCustomObject.mockImplementation(async ({ group }) => {
-      if (group === "traefik.containo.us") return { items: state.containoItems };
-      if (group === "traefik.io") return { items: state.ioItems };
+      if (group === "traefik.containo.us") {return { items: state.containoItems };}
+      if (group === "traefik.io") {return { items: state.ioItems };}
       return { items: [] };
     });
     checkCRD.mockResolvedValue(true);

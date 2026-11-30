@@ -2,7 +2,7 @@ import credentialedProxyHandler from "utils/proxy/handlers/credentialed";
 
 // Get total from header to avoid pagination limit
 export function totalCount(data, headers) {
-  const count = parseInt(headers?.["x-total-count"], 10);
+  const count = Number.parseInt(headers?.["x-total-count"], 10);
   return { count: Number.isNaN(count) ? null : count };
 }
 

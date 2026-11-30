@@ -31,7 +31,7 @@ async function login(widget, service) {
     cache.put(
       `${sessionSIDCacheKey}.${service}`,
       dataParsed.session.sid,
-      Math.min(2147483647, dataParsed.session.validity * 1000), // https://github.com/ptarjan/node-cache/issues/84
+      Math.min(2_147_483_647, dataParsed.session.validity * 1000), // https://github.com/ptarjan/node-cache/issues/84
     );
   }
 }

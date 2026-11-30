@@ -42,10 +42,10 @@ async function handler(req, res) {
 
   let apiKey;
   Object.entries(providersInConfig).forEach(([key, val]) => {
-    if (key === provider) apiKey = val;
+    if (key === provider) {apiKey = val;}
   });
 
-  if (typeof apiKey === "undefined") {
+  if (apiKey === undefined) {
     return res.status(400).json({ error: "Missing or invalid API Key for provider" });
   }
 
@@ -70,7 +70,7 @@ async function handler(req, res) {
         }
 
         // Rounding percentage, but we want it back to a number for comparison
-        return { ticker, currentPrice: c.toFixed(2), percentChange: parseFloat(dp.toFixed(2)) };
+        return { ticker, currentPrice: c.toFixed(2), percentChange: Number.parseFloat(dp.toFixed(2)) };
       }),
     );
 

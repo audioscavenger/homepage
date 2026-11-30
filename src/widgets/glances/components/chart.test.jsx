@@ -20,7 +20,7 @@ import Chart, { yAxisRange } from "./chart";
 
 describe("widgets/glances/components/chart", () => {
   it("renders a single-series chart scaffold", () => {
-    render(<Chart dataPoints={[{ value: 1 }]} formatter={(v) => String(v)} label={["Series"]} />);
+    render(<Chart dataPoints={[{ value: 1 }]} formatter={String} label={["Series"]} />);
 
     expect(screen.getByTestId("ResponsiveContainer")).toBeInTheDocument();
     expect(screen.getByTestId("AreaChart")).toBeInTheDocument();
@@ -32,7 +32,7 @@ describe("widgets/glances/components/chart", () => {
   });
 
   it("applies a fixed range on a hidden Y axis", () => {
-    render(<Chart dataPoints={[{ value: 1 }]} formatter={(v) => String(v)} label={["Series"]} chartMax={100} />);
+    render(<Chart dataPoints={[{ value: 1 }]} formatter={String} label={["Series"]} chartMax={100} />);
 
     const axis = screen.getByTestId("YAxis");
     expect(axis).toHaveAttribute("data-domain", "0,100");
@@ -57,7 +57,7 @@ describe("widgets/glances/components/chart", () => {
     });
 
     it("accepts numeric strings", () => {
-      expect(yAxisRange("0", " 1e8 ")).toEqual([0, 100000000]);
+      expect(yAxisRange("0", " 1e8 ")).toEqual([0, 100_000_000]);
     });
 
     it("allows a range entirely below zero", () => {

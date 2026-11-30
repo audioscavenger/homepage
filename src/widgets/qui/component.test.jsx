@@ -19,9 +19,9 @@ const aggregatedData = {
 
 // Per-instance response — includes serverState (ratio / free space).
 const perInstanceData = {
-  stats: { downloading: 0, seeding: 3, totalDownloadSpeed: 0, totalUploadSpeed: 141939, total: 6477, error: 0 },
+  stats: { downloading: 0, seeding: 3, totalDownloadSpeed: 0, totalUploadSpeed: 141_939, total: 6477, error: 0 },
   counts: { status: { all: 6477, completed: 6477, errored: 0 } },
-  serverState: { global_ratio: "8.58", free_space_on_disk: 49820224065536 },
+  serverState: { global_ratio: "8.58", free_space_on_disk: 49_820_224_065_536 },
 };
 
 describe("widgets/qui/component", () => {
@@ -109,7 +109,7 @@ describe("widgets/qui/component", () => {
   });
 
   it("falls back to stats when counts are missing", () => {
-    const { counts, ...statsOnly } = aggregatedData;
+    const { counts: _counts, ...statsOnly } = aggregatedData;
     useWidgetAPI.mockReturnValue({ data: statsOnly, error: undefined });
 
     const service = { widget: { type: "qui", instance: "", fields: ["leech", "seed", "total", "errored"] } };

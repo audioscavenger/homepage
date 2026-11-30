@@ -13,15 +13,15 @@ export default async function minecraftProxyHandler(req, res) {
   try {
     const pingResponse = await mc.lookup({
       host: url.hostname,
-      port: url.port || 25565,
+      port: url.port || 25_565,
     });
     res.status(200).send({
       version: pingResponse.status.version.name,
       online: true,
       players: pingResponse.status.players,
     });
-  } catch (e) {
-    if (e) logger.error(e);
+  } catch (error) {
+    if (error) {logger.error(error);}
     res.status(200).send({
       version: undefined,
       online: false,

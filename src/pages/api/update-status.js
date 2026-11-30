@@ -1,5 +1,5 @@
-import fs from "fs";
-import path from "path";
+import fs from "node:fs";
+import path from "node:path";
 
 import { withAuth } from "utils/auth";
 
@@ -12,7 +12,7 @@ async function handler(req, res) {
     }
     const data = JSON.parse(fs.readFileSync(file, "utf8"));
     return res.status(200).json({ failed: true, ...data });
-  } catch (err) {
+  } catch {
     // File unreadable or invalid JSON: treat as no failure.
     return res.status(200).json({ failed: false });
   }

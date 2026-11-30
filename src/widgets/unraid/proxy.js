@@ -56,19 +56,31 @@ function processUnraidResponse(data) {
     response["cpuPercent"] = data?.metrics?.cpu?.percentTotal ?? null;
     response["unreadNotifications"] = data?.notifications?.overview?.unread?.total ?? null;
     response["arrayState"] = data?.array?.state ?? null;
-    response["arrayFree"] = data?.array?.capacity?.kilobytes?.free * 1000 ?? null;
-    response["arrayUsed"] = data?.array?.capacity?.kilobytes?.used * 1000 ?? null;
+    response["arrayFree"] =
+      data?.array?.capacity?.kilobytes?.free !== null && data?.array?.capacity?.kilobytes?.free !== undefined
+        ? data.array.capacity.kilobytes.free * 1000
+        : null;
+    response["arrayUsed"] =
+      data?.array?.capacity?.kilobytes?.used !== null && data?.array?.capacity?.kilobytes?.used !== undefined
+        ? data.array.capacity.kilobytes.used * 1000
+        : null;
     response["arrayUsedPercent"] =
-      (data?.array?.capacity?.kilobytes?.used / data?.array?.capacity?.kilobytes?.total) * 100 ?? null;
+      data?.array?.capacity?.kilobytes?.used !== null && data?.array?.capacity?.kilobytes?.used !== undefined &&
+      data?.array?.capacity?.kilobytes?.total !== null && data?.array?.capacity?.kilobytes?.total !== undefined
+        ? (data.array.capacity.kilobytes.used / data.array.capacity.kilobytes.total) * 100
+        : null;
 
     response["caches"] = {};
     if (data?.array?.caches) {
       data.array.caches.forEach((cache) => {
         if (cache.fsType) {
           response.caches[cache.name] = {
-            fsFree: cache.fsFree * 1000,
-            fsUsed: cache.fsUsed * 1000,
-            fsUsedPercent: (cache.fsUsed / cache.fsSize) * 100 ?? null,
+            fsFree: cache.fsFree !== null && cache.fsFree !== undefined ? cache.fsFree * 1000 : null,
+            fsUsed: cache.fsUsed !== null && cache.fsUsed !== undefined ? cache.fsUsed * 1000 : null,
+            fsUsedPercent:
+              cache.fsUsed !== null && cache.fsUsed !== undefined && cache.fsSize !== null && cache.fsSize !== undefined
+                ? (cache.fsUsed / cache.fsSize) * 100
+                : null,
           };
         }
       });

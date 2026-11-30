@@ -396,8 +396,8 @@ describe("utils/mcp/homepage-mcp", () => {
     const unknownMethodResponse = mod.handleMcpRequest({ jsonrpc: "2.0", id: 21, method: "unknown/method" });
     const notificationResponse = mod.handleMcpRequest({ jsonrpc: "2.0", method: "notifications/initialized" });
 
-    expect(invalidResponse.error).toMatchObject({ code: -32600, message: "Invalid JSON-RPC request" });
-    expect(unknownMethodResponse.error).toMatchObject({ code: -32601, message: "Method not found: unknown/method" });
+    expect(invalidResponse.error).toMatchObject({ code: -32_600, message: "Invalid JSON-RPC request" });
+    expect(unknownMethodResponse.error).toMatchObject({ code: -32_601, message: "Method not found: unknown/method" });
     expect(notificationResponse).toBeNull();
   });
 
@@ -426,13 +426,13 @@ describe("utils/mcp/homepage-mcp", () => {
       params: { name: "missing_tool" },
     });
 
-    expect(unsupportedFileResponse.error).toMatchObject({ code: -32602 });
+    expect(unsupportedFileResponse.error).toMatchObject({ code: -32_602 });
     expect(unsupportedFileResponse.error.message).toContain("Unsupported config file");
     expect(badResourceResponse.error).toMatchObject({
-      code: -32602,
+      code: -32_602,
       message: "Unsupported resource URI. Use homepage://config/<filename>.",
     });
-    expect(unknownToolResponse.error).toMatchObject({ code: -32602, message: "Unknown tool 'missing_tool'" });
+    expect(unknownToolResponse.error).toMatchObject({ code: -32_602, message: "Unknown tool 'missing_tool'" });
   });
 
   it("rejects invalid write_config_file arguments and YAML", async () => {
@@ -458,7 +458,7 @@ describe("utils/mcp/homepage-mcp", () => {
       },
     });
 
-    expect(nonStringResponse.error).toMatchObject({ code: -32602, message: "content must be a string" });
+    expect(nonStringResponse.error).toMatchObject({ code: -32_602, message: "content must be a string" });
     expect(invalidYamlResponse.result.isError).toBe(true);
     expect(JSON.parse(invalidYamlResponse.result.content[0].text).valid).toBe(false);
   });

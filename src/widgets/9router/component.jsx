@@ -47,7 +47,7 @@ export default function Component({ service: configuredService }) {
       caps.vision === true ||
       caps.search === true ||
       caps.tools === true ||
-      (caps.contextWindow ?? 0) >= 131072;
+      (caps.contextWindow ?? 0) >= 131_072;
     const providerId = ALIAS_TO_PROVIDER_ID[model?.provider] ?? model?.provider;
     return isLlm && activeProviderIds.has(providerId);
   }).length;

@@ -12,7 +12,7 @@ export default function Component({ service: configuredService }) {
   const service = withWidgetFields(configuredService, DEFAULT_FIELDS);
   const { widget } = service;
 
-  const envNotSet = widget.env == null || widget.env === "";
+  const envNotSet = widget.env === null || widget.env === undefined || widget.env === "";
 
   const { version = 1 } = widget;
   const containersEndpoint = version === 2 ? "containers_v2" : "containers";

@@ -28,7 +28,7 @@ export default function Component({ service }) {
   let sitesUp = 0;
   let sitesDown = 0;
   Object.values(statusData).forEach((site) => {
-    const lastResult = site.results[site.results.length - 1];
+    const lastResult = site.results.at(-1);
     if (lastResult?.success === true) {
       sitesUp += 1;
     } else {

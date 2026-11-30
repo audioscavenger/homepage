@@ -76,8 +76,8 @@ describe("widgets/tracearr/component", () => {
             id: "1",
             mediaTitle: "Inception",
             mediaType: "movie",
-            durationMs: 7200000, // 2 hours
-            progressMs: 2700000, // 45 minutes in
+            durationMs: 7_200_000, // 2 hours
+            progressMs: 2_700_000, // 45 minutes in
             state: "playing",
             videoDecision: "directplay",
             audioDecision: "directplay",
@@ -135,8 +135,8 @@ describe("widgets/tracearr/component", () => {
             mediaType: "episode",
             seasonNumber: 5,
             episodeNumber: 14,
-            durationMs: 2700000,
-            progressMs: 1200000,
+            durationMs: 2_700_000,
+            progressMs: 1_200_000,
             state: "playing",
             videoDecision: "directplay",
             audioDecision: "directplay",
@@ -168,8 +168,8 @@ describe("widgets/tracearr/component", () => {
             id: "1",
             mediaTitle: "Inception",
             mediaType: "movie",
-            durationMs: 7200000, // 2 hours
-            progressMs: 2700000, // 45 minutes in
+            durationMs: 7_200_000, // 2 hours
+            progressMs: 2_700_000, // 45 minutes in
             state: "playing",
             videoDecision: "directplay",
             audioDecision: "directplay",
@@ -181,8 +181,8 @@ describe("widgets/tracearr/component", () => {
             mediaType: "episode",
             seasonNumber: 5,
             episodeNumber: 14,
-            durationMs: 2700000, // 45 minutes
-            progressMs: 1200000, // 20 minutes in
+            durationMs: 2_700_000, // 45 minutes
+            progressMs: 1_200_000, // 20 minutes in
             state: "playing",
             videoDecision: "transcode",
             audioDecision: "directplay",
@@ -213,8 +213,8 @@ describe("widgets/tracearr/component", () => {
             id: "1",
             mediaTitle: "Inception",
             mediaType: "movie",
-            durationMs: 7200000,
-            progressMs: 2700000,
+            durationMs: 7_200_000,
+            progressMs: 2_700_000,
             state: "playing",
             ...decisions,
           },
@@ -237,8 +237,8 @@ describe("widgets/tracearr/component", () => {
             id: "1",
             mediaTitle: "Inception",
             mediaType: "movie",
-            durationMs: 7200000,
-            progressMs: 2700000,
+            durationMs: 7_200_000,
+            progressMs: 2_700_000,
             state: "paused",
             videoDecision: "directplay",
             audioDecision: "directplay",
@@ -267,8 +267,8 @@ describe("widgets/tracearr/component", () => {
             id: "1",
             mediaTitle: "Inception",
             mediaType: "movie",
-            durationMs: 7200000,
-            progressMs: 2700000,
+            durationMs: 7_200_000,
+            progressMs: 2_700_000,
             state: "playing",
             ...decisions,
           },
@@ -293,8 +293,8 @@ describe("widgets/tracearr/component", () => {
             id: "1",
             mediaTitle: "Inception",
             mediaType: "movie",
-            durationMs: 7200000,
-            progressMs: 2700000,
+            durationMs: 7_200_000,
+            progressMs: 2_700_000,
             state: "paused",
             videoDecision: "directplay",
             audioDecision: "directplay",
@@ -369,8 +369,8 @@ describe("widgets/tracearr/component", () => {
             id: "1",
             mediaTitle: "Inception",
             mediaType: "movie",
-            durationMs: 7200000,
-            progressMs: 2700000,
+            durationMs: 7_200_000,
+            progressMs: 2_700_000,
             state: "playing",
             videoDecision: "directplay",
             audioDecision: "directplay",

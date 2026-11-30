@@ -21,11 +21,11 @@ const widget = {
     },
     tasks: {
       endpoint: "tasks/all?filter=done%3Dfalse&sort_by=due_date",
-      map: map,
+      map,
     },
     tasks_v2: {
       endpoint: "tasks?filter=done%3Dfalse&sort_by=due_date",
-      map: map,
+      map,
     },
   },
 };

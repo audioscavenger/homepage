@@ -35,9 +35,9 @@ describe("widgets/autobrr/component", () => {
 
   it("renders values when loaded", () => {
     useWidgetAPI.mockImplementation((widget, endpoint) => {
-      if (endpoint === "stats") return { data: { push_approved_count: 1, push_rejected_count: 2 }, error: undefined };
-      if (endpoint === "filters") return { data: [{}, {}], error: undefined };
-      if (endpoint === "indexers") return { data: [{}], error: undefined };
+      if (endpoint === "stats") {return { data: { push_approved_count: 1, push_rejected_count: 2 }, error: undefined };}
+      if (endpoint === "filters") {return { data: [{}, {}], error: undefined };}
+      if (endpoint === "indexers") {return { data: [{}], error: undefined };}
       return { data: undefined, error: undefined };
     });
 

@@ -27,7 +27,7 @@ export default function Component({ service }) {
   }
 
   // uptime info
-  const [hour, minutes, seconds] = infoData.data.up_time.split(":");
+  const [hour] = infoData.data.up_time.split(":");
   const days = Math.floor(hour / 24);
   const uptime = `${t("common.number", { value: days })} ${t("diskstation.days")}`;
 
@@ -35,16 +35,16 @@ export default function Component({ service }) {
   const volume = widget.volume
     ? storageData.data.vol_info?.find((vol) => vol.name === widget.volume)
     : storageData.data.vol_info?.[0];
-  const usedBytes = parseFloat(volume?.used_size);
-  const totalBytes = parseFloat(volume?.total_size);
+  const usedBytes = Number.parseFloat(volume?.used_size);
+  const totalBytes = Number.parseFloat(volume?.total_size);
   const freeBytes = totalBytes - usedBytes;
 
   // utilization info
   const { cpu, memory } = utilizationData.data;
-  const cpuLoad = parseFloat(cpu.user_load) + parseFloat(cpu.system_load);
+  const cpuLoad = Number.parseFloat(cpu.user_load) + Number.parseFloat(cpu.system_load);
   const memoryUsage = memory.real_usage
-    ? parseFloat(memory.real_usage)
-    : 100 - (100 * (parseFloat(memory.avail_real) + parseFloat(memory.cached))) / parseFloat(memory.total_real);
+    ? Number.parseFloat(memory.real_usage)
+    : 100 - (100 * (Number.parseFloat(memory.avail_real) + Number.parseFloat(memory.cached))) / Number.parseFloat(memory.total_real);
 
   return (
     <Container service={service}>

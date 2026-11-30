@@ -1,4 +1,4 @@
-import { readdirSync } from "fs";
+import { readdirSync } from "node:fs";
 
 import { expect, it } from "vitest";
 
@@ -7,8 +7,8 @@ import { expect, it } from "vitest";
 function filesIn(dir, found = []) {
   readdirSync(dir, { withFileTypes: true }).forEach((entry) => {
     const path = `${dir}/${entry.name}`;
-    if (entry.isDirectory()) filesIn(path, found);
-    else found.push(path);
+    if (entry.isDirectory()) {filesIn(path, found);}
+    else {found.push(path);}
   });
   return found;
 }

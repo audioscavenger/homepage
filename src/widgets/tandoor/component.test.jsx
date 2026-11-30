@@ -31,8 +31,8 @@ describe("widgets/tandoor/component", () => {
 
   it("renders values when loaded (spaceData.results shape)", () => {
     useWidgetAPI.mockImplementation((_widget, endpoint) => {
-      if (endpoint === "space") return { data: { results: [{ user_count: 1, recipe_count: 2 }] }, error: undefined };
-      if (endpoint === "keyword") return { data: { count: 3 }, error: undefined };
+      if (endpoint === "space") {return { data: { results: [{ user_count: 1, recipe_count: 2 }] }, error: undefined };}
+      if (endpoint === "keyword") {return { data: { count: 3 }, error: undefined };}
       return { data: undefined, error: undefined };
     });
 

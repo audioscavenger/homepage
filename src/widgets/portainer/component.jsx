@@ -42,7 +42,7 @@ export default function Component({ service: configuredService }) {
       return <Container service={service} error={error ?? applicationsCount} />;
     }
 
-    if (applicationsCount == undefined || servicesCount == undefined || namespacesCount == undefined) {
+    if (applicationsCount === undefined || servicesCount === undefined || namespacesCount === undefined) {
       return (
         <Container service={service}>
           <Block label="portainer.applications" />

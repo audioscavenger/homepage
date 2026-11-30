@@ -32,7 +32,7 @@ describe("widgets/uptimekuma/component", () => {
 
   it("computes site up/down and uptime percent when loaded (no incident)", () => {
     useWidgetAPI.mockImplementation((_widget, endpoint) => {
-      if (endpoint === "status_page") return { data: { incident: null }, error: undefined };
+      if (endpoint === "status_page") {return { data: { incident: null }, error: undefined };}
       if (endpoint === "heartbeat") {
         return {
           data: {

@@ -79,7 +79,7 @@ export default function createUnifiProxyHandler({
         csrfToken = responseHeaders["x-csrf-token"];
       }
 
-      [status, contentType, data, responseHeaders] = await login({
+      [status, , data, responseHeaders] = await login({
         api,
         csrfToken,
         endpoint: getLoginEndpoint({ prefix, req, widget }),
@@ -99,7 +99,7 @@ export default function createUnifiProxyHandler({
       addCookieToJar(url, responseHeaders);
       setCookieHeader(url, params, { overwrite: true });
 
-      [status, contentType, data, responseHeaders] = await httpProxy(url, params);
+      [status, contentType, data] = await httpProxy(url, params);
     }
 
     if (status !== 200) {

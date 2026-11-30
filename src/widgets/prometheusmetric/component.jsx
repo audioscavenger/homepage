@@ -5,8 +5,8 @@ import { useTranslation } from "next-i18next/pages";
 import useWidgetAPI from "utils/proxy/use-widget-api";
 
 function formatValue(t, metric, rawValue) {
-  if (!metric?.format) return rawValue;
-  if (!rawValue) return "-";
+  if (!metric?.format) {return rawValue;}
+  if (!rawValue) {return "-";}
 
   let value = rawValue;
 
@@ -17,11 +17,11 @@ function formatValue(t, metric, rawValue) {
     value *= scale;
   } else if (typeof scale === "string" && scale.includes("/")) {
     const parts = scale.split("/");
-    const numerator = parts[0] ? parseFloat(parts[0]) : 1;
-    const denominator = parts[1] ? parseFloat(parts[1]) : 1;
+    const numerator = parts[0] ? Number.parseFloat(parts[0]) : 1;
+    const denominator = parts[1] ? Number.parseFloat(parts[1]) : 1;
     value = (value * numerator) / denominator;
   } else {
-    value = parseFloat(value);
+    value = Number.parseFloat(value);
   }
 
   // Format the value using a known type and optional options.
@@ -52,7 +52,7 @@ export default function Component({ service }) {
 
   const { widget } = service;
 
-  const { metrics: allMetrics = [], refreshInterval = 10000 } = widget;
+  const { metrics: allMetrics = [], refreshInterval = 10_000 } = widget;
   const metrics = allMetrics.slice(0, 4);
 
   const metricResults = metrics.map((metric) => {

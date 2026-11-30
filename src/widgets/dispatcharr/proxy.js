@@ -29,7 +29,7 @@ async function login(loginUrl, username, password, service) {
     } else {
       throw new Error(`HTTP ${status} logging into dispatcharr`);
     }
-  } catch (e) {
+  } catch {
     logger.error(`Error ${status} logging into dispatcharr`, JSON.stringify(data));
     return [status, null];
   }
@@ -77,10 +77,10 @@ export default async function dispatcharrProxyHandler(req, res) {
       let isEmpty = false;
 
       try {
-        const json = JSON.parse(data.toString("utf-8"));
+        const json = JSON.parse(data.toString("utf8"));
         isEmpty = Array.isArray(json.items) && json.items.length === 0;
-      } catch (err) {
-        logger.error("Failed to parse Dispatcharr response JSON:", err);
+      } catch (error) {
+        logger.error("Failed to parse Dispatcharr response JSON:", error);
       }
 
       if (badRequest || isEmpty) {

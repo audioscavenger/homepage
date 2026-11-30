@@ -1,4 +1,4 @@
-import { performance } from "perf_hooks";
+import { performance } from "node:perf_hooks";
 
 import { withAuth } from "utils/auth";
 import { getServiceItem } from "utils/config/service-helpers";
@@ -44,8 +44,8 @@ async function handler(req, res) {
       status,
       latency: endTime - startTime,
     });
-  } catch (e) {
-    logger.debug("Error attempting http monitor: %s", e);
+  } catch (error) {
+    logger.debug("Error attempting http monitor: %s", error);
     return res.status(400).send({
       error: "Error attempting http monitor, see logs.",
     });

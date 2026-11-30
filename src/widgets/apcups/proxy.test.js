@@ -50,7 +50,7 @@ vi.mock("node:net", () => {
     destroy() {}
     _emit(event, payload) {
       const set = this._handlers.get(event);
-      if (!set) return;
+      if (!set) {return;}
       set.forEach((cb) => cb(payload));
     }
   }

@@ -8,7 +8,7 @@ import { getURLSearchParams } from "utils/proxy/api-helpers";
 import useWidgetAPI from "utils/proxy/use-widget-api";
 
 function ticksToTime(ticks) {
-  const milliseconds = ticks / 10000;
+  const milliseconds = ticks / 10_000;
   const seconds = Math.floor((milliseconds / 1000) % 60);
   const minutes = Math.floor((milliseconds / (1000 * 60)) % 60);
   const hours = Math.floor((milliseconds / (1000 * 60 * 60)) % 24);
@@ -21,8 +21,7 @@ function ticksToString(ticks) {
   if (hours > 0) {
     parts.push(hours);
   }
-  parts.push(minutes);
-  parts.push(seconds);
+  parts.push(minutes, seconds);
 
   return parts.map((part) => part.toString().padStart(2, "0")).join(":");
 }
@@ -32,7 +31,7 @@ function generateStreamTitle(session, enableUser, showEpisodeNumber) {
     NowPlayingItem: { Name, SeriesName, Type, ParentIndexNumber, IndexNumber, AlbumArtist, Album },
     UserName,
   } = session;
-  let streamTitle = "";
+  let streamTitle;
 
   if (Type === "Episode" && showEpisodeNumber) {
     const seasonStr = ParentIndexNumber ? `S${ParentIndexNumber.toString().padStart(2, "0")}` : "";
@@ -213,7 +212,7 @@ export default function Component({ service }) {
   });
 
   const { data: countData, error: countError } = useWidgetAPI(widget, "Count", {
-    refreshInterval: 60000,
+    refreshInterval: 60_000,
   });
 
   async function handlePlayCommand(session, command) {

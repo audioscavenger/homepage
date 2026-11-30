@@ -13,7 +13,7 @@ vi.mock("@headlessui/react", async () => {
   const ListboxContext = createContext(null);
 
   function passthrough({ as: As = "div", children, ...props }) {
-    if (As === Fragment) return <>{typeof children === "function" ? children({ active: false }) : children}</>;
+    if (As === Fragment) {return <>{typeof children === "function" ? children({ active: false }) : children}</>;}
     const content = typeof children === "function" ? children({ active: false }) : children;
     return <As {...props}>{content}</As>;
   }
@@ -32,7 +32,7 @@ vi.mock("@headlessui/react", async () => {
           {...props}
           onChange={(event) => {
             props.onChange?.(event);
-            if (event.target.value === "") ctx?.onChange?.(null);
+            if (event.target.value === "") {ctx?.onChange?.(null);}
           }}
         />
       );
@@ -235,7 +235,7 @@ describe("components/widgets/search", () => {
       json: async () => ["hel", ["hello", "help", "helm", "helium", "held"]],
     }));
 
-    fetch = fetchSpy;
+    globalThis.fetch = fetchSpy;
 
     renderWithProviders(<Search options={{ provider: ["google"], showSearchSuggestions: true, target: "_self" }} />, {
       settings: {},
@@ -261,6 +261,6 @@ describe("components/widgets/search", () => {
 
     openSpy.mockRestore();
 
-    fetch = originalFetch;
+    globalThis.fetch = originalFetch;
   });
 });

@@ -5,14 +5,14 @@ const asArray = (value) => (value === undefined || value === null ? [] : [].conc
 
 function getText(node) {
   const first = asArray(node)[0];
-  if (first === undefined) return "";
-  if (typeof first !== "object") return String(first);
+  if (first === undefined) {return "";}
+  if (typeof first !== "object") {return String(first);}
   return asArray(first._cdata ?? first._text).join("");
 }
 
 export function httpUrl(value, baseUrl) {
   const trimmed = value?.trim();
-  if (!trimmed) return null;
+  if (!trimmed) {return null;}
   try {
     const url = new URL(trimmed, baseUrl);
     return ["http:", "https:"].includes(url.protocol) ? url.href : null;
@@ -46,18 +46,18 @@ const isPixel = ({ width, height }) => ["0", "1"].includes(width) || ["0", "1"].
 // first usable <img> in item html using sax tokenizer
 function findHtmlImage(htmls, baseUrl) {
   for (const html of htmls) {
-    if (!html) continue;
+    if (!html) {continue;}
     let image = null;
     const parser = sax.parser(false, { lowercase: true });
     parser.onopentag = ({ name, attributes }) => {
-      if (!image && name === "img" && !isPixel(attributes)) image = httpUrl(attributes.src, baseUrl);
+      if (!image && name === "img" && !isPixel(attributes)) {image = httpUrl(attributes.src, baseUrl);}
     };
     parser.onerror = () => {
       parser.error = null;
       parser.resume();
     };
     parser.write(html).close();
-    if (image) return image;
+    if (image) {return image;}
   }
   return null;
 }
@@ -98,7 +98,7 @@ export function parseFeed(xml) {
   } else if (doc.feed) {
     items = asArray(doc.feed.entry).map(parseAtomEntry);
     site = attrs(alternateLink(doc.feed)).href;
-  } else throw new Error("Unsupported feed format");
+  } else {throw new Error("Unsupported feed format");}
 
   // resolve against the feed's own site link, never the configured url
   const baseUrl = httpUrl(site) ?? undefined;

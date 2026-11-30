@@ -42,8 +42,8 @@ export default async function feedProxyHandler(req, res) {
 
     try {
       items = parseFeed(Buffer.from(data).toString());
-    } catch (e) {
-      logger.debug("Error parsing feed %s//%s%s: %s", url.protocol, url.host, url.pathname, e.message);
+    } catch (error) {
+      logger.debug("Error parsing feed %s//%s%s: %s", url.protocol, url.host, url.pathname, error.message);
       return res.status(500).json({ error: { message: "Invalid feed", url: sanitizeErrorURL(url) } });
     }
 
@@ -51,7 +51,7 @@ export default async function feedProxyHandler(req, res) {
     cache.put(cacheKey, items, CACHE_MS);
   }
 
-  const limit = parseInt(widget.maxItems, 10);
+  const limit = Number.parseInt(widget.maxItems, 10);
   const maxItems = limit > 0 ? limit : 5;
   const showImages = widget.images !== false && widget.images !== "false";
 
