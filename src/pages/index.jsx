@@ -153,13 +153,13 @@ const headerStyles = {
 function getServices(group) {
   let nestedServices = [...group.services];
   if (group.groups.length > 0) {
-    nestedServices = [...nestedServices, ...group.groups.map(getServices).flat()];
+    nestedServices = [...nestedServices, ...group.groups.flatMap(getServices)];
   }
   return nestedServices;
 }
 
 function getAllServices(services) {
-  return [...services.map(getServices).flat()];
+  return [...services.flatMap(getServices)];
 }
 
 function Home({ initialSettings }) {
@@ -178,7 +178,7 @@ function Home({ initialSettings }) {
   const { data: bookmarks } = useSWR("/api/bookmarks");
   const { data: widgets } = useSWR("/api/widgets");
 
-  const servicesAndBookmarks = [...bookmarks.map((bg) => bg.bookmarks).flat(), ...getAllServices(services)].filter(
+  const servicesAndBookmarks = [...bookmarks.flatMap((bg) => bg.bookmarks), ...getAllServices(services)].filter(
     (i) => i?.href,
   );
 
