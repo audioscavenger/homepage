@@ -25,7 +25,12 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - run: NEXT_TELEMETRY_DISABLED=1 pnpm run build
+      - run: |
+          export NEXT_PUBLIC_VERSION="${{ github.ref_name }}"
+          export NEXT_PUBLIC_REVISION="${{ github.sha }}"
+          export NEXT_PUBLIC_BUILDTIME="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          export NEXT_TELEMETRY_DISABLED=1
+          pnpm run build
 
       - run: |
           cp -r public .next/standalone/
