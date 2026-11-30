@@ -46,7 +46,7 @@ export async function sendJsonRpcRequest(url, method, params, widget) {
       return client.receive(json);
     }
 
-    return Promise.reject(data?.error ? data : new Error(data.toString()));
+    throw data?.error ? data : new Error(data.toString());
   });
 
   try {

@@ -55,7 +55,7 @@ const config: OxlintConfig = {
     "unicorn/text-encoding-identifier-case": 'error',
     "unicorn/no-unnecessary-slice-end": 'error',
     "unicorn/prefer-array-some": 'error',
-    "unicorn/no-useless-promise-resolve-reject": "off",
+    "unicorn/no-useless-promise-resolve-reject": 'error',
     "import/no-namespace": "off",
     "typescript/no-require-imports": "off",
     "react/purity": "off",
