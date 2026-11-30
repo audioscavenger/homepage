@@ -24,8 +24,7 @@ function ticksToString(ticks) {
   if (hours > 0) {
     parts.push(hours);
   }
-  parts.push(minutes);
-  parts.push(seconds);
+  parts.push(minutes, seconds);
 
   return parts.map((part) => part.toString().padStart(2, "0")).join(":");
 }
