@@ -97,7 +97,7 @@ export default function Favicon() {
       link.type = "image/x-icon";
       link.rel = "shortcut icon";
       link.href = canvas.toDataURL("image/x-icon");
-      document.getElementsByTagName("head")[0].appendChild(link);
+      document.getElementsByTagName("head")[0].append(link);
     };
 
     img.src = image64;

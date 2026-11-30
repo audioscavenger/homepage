@@ -39,7 +39,7 @@ const config: OxlintConfig = {
     "unicorn/consistent-function-scoping": "off",
     "unicorn/prefer-optional-catch-binding": 'error',
     "unicorn/prefer-number-properties": 'error',
-    "unicorn/prefer-dom-node-append": "off",
+    "unicorn/prefer-dom-node-append": 'error',
     "unicorn/prefer-string-replace-all": "off",
     "unicorn/prefer-node-protocol": "off",
     "unicorn/prefer-set-has": "off",
