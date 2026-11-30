@@ -16,16 +16,25 @@ describe("pages/api/update-status", () => {
     dir = fs.mkdtempSync(path.join(os.tmpdir(), "homepage-status-"));
     process.env.UPDATE_STATUS_FILE = path.join(dir, ".update-failure.json");
     // Auth is disabled for these tests; clear any leaked env from other suites.
-    if (originalAuth === undefined) delete process.env.HOMEPAGE_AUTH_ENABLED;
-    else process.env.HOMEPAGE_AUTH_ENABLED = originalAuth;
+    if (originalAuth === undefined) {
+      delete process.env.HOMEPAGE_AUTH_ENABLED;
+    } else {
+      process.env.HOMEPAGE_AUTH_ENABLED = originalAuth;
+    }
   });
 
   afterEach(() => {
     fs.rmSync(dir, { recursive: true, force: true });
-    if (original === undefined) {delete process.env.UPDATE_STATUS_FILE;}
-    else {process.env.UPDATE_STATUS_FILE = original;}
-    if (originalAuth === undefined) {delete process.env.HOMEPAGE_AUTH_ENABLED;}
-    else {process.env.HOMEPAGE_AUTH_ENABLED = originalAuth;}
+    if (original === undefined) {
+      delete process.env.UPDATE_STATUS_FILE;
+    } else {
+      process.env.UPDATE_STATUS_FILE = original;
+    }
+    if (originalAuth === undefined) {
+      delete process.env.HOMEPAGE_AUTH_ENABLED;
+    } else {
+      process.env.HOMEPAGE_AUTH_ENABLED = originalAuth;
+    }
   });
 
   it("reports no failure when status file absent", async () => {
