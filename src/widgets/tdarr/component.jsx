@@ -36,10 +36,10 @@ export default function Component({ service }) {
   const table5Count = tdarrData.table5ViewableCount || tdarrData.table5Count;
   const table6Count = tdarrData.table6ViewableCount || tdarrData.table6Count;
 
-  const queue = parseInt(table1Count, 10) + parseInt(table4Count, 10);
-  const processed = parseInt(table2Count, 10) + parseInt(table5Count, 10);
-  const errored = parseInt(table3Count, 10) + parseInt(table6Count, 10);
-  const saved = parseFloat(tdarrData.sizeDiff, 10) * 1_000_000_000;
+  const queue = Number.parseInt(table1Count, 10) + Number.parseInt(table4Count, 10);
+  const processed = Number.parseInt(table2Count, 10) + Number.parseInt(table5Count, 10);
+  const errored = Number.parseInt(table3Count, 10) + Number.parseInt(table6Count, 10);
+  const saved = Number.parseFloat(tdarrData.sizeDiff, 10) * 1_000_000_000;
 
   return (
     <Container service={service}>

@@ -17,11 +17,11 @@ function formatValue(t, metric, rawValue) {
     value *= scale;
   } else if (typeof scale === "string" && scale.includes("/")) {
     const parts = scale.split("/");
-    const numerator = parts[0] ? parseFloat(parts[0]) : 1;
-    const denominator = parts[1] ? parseFloat(parts[1]) : 1;
+    const numerator = parts[0] ? Number.parseFloat(parts[0]) : 1;
+    const denominator = parts[1] ? Number.parseFloat(parts[1]) : 1;
     value = (value * numerator) / denominator;
   } else {
-    value = parseFloat(value);
+    value = Number.parseFloat(value);
   }
 
   // Format the value using a known type and optional options.

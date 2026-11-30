@@ -70,7 +70,7 @@ async function handler(req, res) {
         }
 
         // Rounding percentage, but we want it back to a number for comparison
-        return { ticker, currentPrice: c.toFixed(2), percentChange: parseFloat(dp.toFixed(2)) };
+        return { ticker, currentPrice: c.toFixed(2), percentChange: Number.parseFloat(dp.toFixed(2)) };
       }),
     );
 

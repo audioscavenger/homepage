@@ -51,7 +51,7 @@ export default async function feedProxyHandler(req, res) {
     cache.put(cacheKey, items, CACHE_MS);
   }
 
-  const limit = parseInt(widget.maxItems, 10);
+  const limit = Number.parseInt(widget.maxItems, 10);
   const maxItems = limit > 0 ? limit : 5;
   const showImages = widget.images !== false && widget.images !== "false";
 

@@ -50,8 +50,8 @@ export default function Component({ service }) {
   const { nextcloud: nextcloudInfo, activeUsers } = nextcloudData.ocs.data;
   const memoryUsage =
     100 *
-    ((parseFloat(nextcloudInfo.system.mem_total) - parseFloat(nextcloudInfo.system.mem_free)) /
-      parseFloat(nextcloudInfo.system.mem_total));
+    ((Number.parseFloat(nextcloudInfo.system.mem_total) - Number.parseFloat(nextcloudInfo.system.mem_free)) /
+      Number.parseFloat(nextcloudInfo.system.mem_total));
 
   return (
     <Container service={service}>

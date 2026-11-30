@@ -25,9 +25,9 @@ export default function Component({ service }) {
   }
 
   const domains = resultData.length;
-  const mailboxes = resultData.reduce((acc, val) => acc + parseInt(val.mboxes_in_domain, 10), 0);
-  const mails = resultData.reduce((acc, val) => acc + parseInt(val.msgs_total, 10), 0);
-  const storage = resultData.reduce((acc, val) => acc + parseInt(val.bytes_total, 10), 0);
+  const mailboxes = resultData.reduce((acc, val) => acc + Number.parseInt(val.mboxes_in_domain, 10), 0);
+  const mails = resultData.reduce((acc, val) => acc + Number.parseInt(val.msgs_total, 10), 0);
+  const storage = resultData.reduce((acc, val) => acc + Number.parseInt(val.bytes_total, 10), 0);
 
   return (
     <Container service={service}>

@@ -4,8 +4,8 @@ import { Area, AreaChart, ResponsiveContainer, Tooltip, YAxis } from "recharts";
 import CustomTooltip from "./custom_tooltip";
 
 export function yAxisRange(chartMin, chartMax) {
-  const min = parseFloat(chartMin);
-  const max = parseFloat(chartMax);
+  const min = Number.parseFloat(chartMin);
+  const max = Number.parseFloat(chartMax);
   const hasMin = Number.isFinite(min);
   const hasMax = Number.isFinite(max);
 

@@ -47,7 +47,7 @@ export default function Component({ service }) {
     return <Container service={service} error={songsError ?? timeError ?? artistsError} />;
   }
 
-  if (isNaN(songsListened) || isNaN(timeListened) || isNaN(artistsListened)) {
+  if (Number.isNaN(songsListened) || Number.isNaN(timeListened) || Number.isNaN(artistsListened)) {
     return (
       <Container service={service}>
         <Block label="yourspotify.songs" />

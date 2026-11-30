@@ -104,7 +104,7 @@ export default async function omadaProxyHandler(req, res) {
         controllerVersion = "3.2.x";
       }
 
-      const controllerVersionMajor = parseInt(controllerVersion.split(".")[0], 10);
+      const controllerVersionMajor = Number.parseInt(controllerVersion.split(".")[0], 10);
 
       if (![3, 4, 5, 6].includes(controllerVersionMajor)) {
         return res.status(500).json({ error: { message: "Error determining controller version", data } });

@@ -86,7 +86,7 @@ export default function Component({ service }) {
       }
 
       const target = mappings.target;
-      if (mappings.limit && parseInt(mappings.limit, 10) > 0) {
+      if (mappings.limit && Number.parseInt(mappings.limit, 10) > 0) {
         listItems.splice(mappings.limit);
       }
 

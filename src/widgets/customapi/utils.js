@@ -40,7 +40,7 @@ export function getSize(data) {
     return Object.keys(data).length;
   }
 
-  return NaN;
+  return Number.NaN;
 }
 
 export function formatValue(t, mapping, rawValue) {
@@ -63,15 +63,15 @@ export function formatValue(t, mapping, rawValue) {
     value *= scale;
   } else if (typeof scale === "string") {
     const parts = scale.split("/");
-    const numerator = parts[0] ? parseFloat(parts[0]) : 1;
-    const denominator = parts[1] ? parseFloat(parts[1]) : 1;
+    const numerator = parts[0] ? Number.parseFloat(parts[0]) : 1;
+    const denominator = parts[1] ? Number.parseFloat(parts[1]) : 1;
     value = (value * numerator) / denominator;
   }
 
   // Format the value using a known type.
   switch (mapping?.format) {
     case "number":
-      value = t("common.number", { value: parseInt(value, 10) });
+      value = t("common.number", { value: Number.parseInt(value, 10) });
       break;
     case "float":
       value = t("common.number", { value });
@@ -134,7 +134,7 @@ export function getColor(mapping, customData) {
   switch (color) {
     case "adaptive":
       try {
-        const number = parseFloat(value);
+        const number = Number.parseFloat(value);
         return number > 0 ? "text-emerald-300" : "text-rose-300";
       } catch {
         return "";

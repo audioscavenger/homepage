@@ -127,7 +127,7 @@ module.exports = {
     {
       init: (i18next) => {
         i18next.services.formatter.add("bytes", (value, lng, options) =>
-          prettyBytes(parseFloat(value), { locale: lng, ...options }),
+          prettyBytes(Number.parseFloat(value), { locale: lng, ...options }),
         );
 
         i18next.services.formatter.add("rate", (value, lng, options) => {
@@ -147,14 +147,14 @@ module.exports = {
           const i = Math.floor(Math.log(value) / Math.log(k));
 
           const formatted = new Intl.NumberFormat(lng, { maximumFractionDigits: dm, minimumFractionDigits: dm }).format(
-            parseFloat(value / k ** i),
+            Number.parseFloat(value / k ** i),
           );
 
           return `${formatted} ${sizes[i]}/s`;
         });
 
         i18next.services.formatter.add("percent", (value, lng, options) =>
-          new Intl.NumberFormat(lng, { style: "percent", ...options }).format(parseFloat(value) / 100.0),
+          new Intl.NumberFormat(lng, { style: "percent", ...options }).format(Number.parseFloat(value) / 100.0),
         );
         i18next.services.formatter.add("date", (value, lng, options) =>
           new Intl.DateTimeFormat(lng, { ...options }).format(new Date(value)),

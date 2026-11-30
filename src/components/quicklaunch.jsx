@@ -174,13 +174,13 @@ export default function QuickLaunch({ servicesAndBookmarks, searchString, setSea
   }
 
   function handleItemHover(event) {
-    setCurrentItemIndex(parseInt(event.target?.dataset?.index, 10));
+    setCurrentItemIndex(Number.parseInt(event.target?.dataset?.index, 10));
   }
 
   function handleItemClick(event) {
     closeAndReset();
     // in case hover doesnt fire, use the clicked item, not the highlighted one
-    openCurrentItem(event.metaKey, parseInt(event.currentTarget.dataset.index, 10));
+    openCurrentItem(event.metaKey, Number.parseInt(event.currentTarget.dataset.index, 10));
   }
 
   function handleItemKeyDown(event) {

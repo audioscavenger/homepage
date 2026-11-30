@@ -38,7 +38,7 @@ const config: OxlintConfig = {
     "unicorn/numeric-separators-style": 'error',
     "unicorn/consistent-function-scoping": "off",
     "unicorn/prefer-optional-catch-binding": 'error',
-    "unicorn/prefer-number-properties": "off",
+    "unicorn/prefer-number-properties": 'error',
     "unicorn/prefer-dom-node-append": "off",
     "unicorn/prefer-string-replace-all": "off",
     "unicorn/prefer-node-protocol": "off",

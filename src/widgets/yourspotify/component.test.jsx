@@ -18,7 +18,7 @@ describe("widgets/yourspotify/component", () => {
 
   it("renders placeholders when any metric is NaN", () => {
     useWidgetAPI.mockImplementation((_widget, endpoint) => {
-      if (endpoint === "songs") {return { data: NaN, error: undefined };}
+      if (endpoint === "songs") {return { data: Number.NaN, error: undefined };}
       if (endpoint === "time") {return { data: 0, error: undefined };}
       if (endpoint === "artists") {return { data: 0, error: undefined };}
       return { data: undefined, error: undefined };

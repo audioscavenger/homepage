@@ -29,7 +29,7 @@ export default function Component({ service }) {
   }
 
   const cpuIdle = activityData.headers[2].match(/ ([0-9.]+)% idle/)[1];
-  const cpu = 100 - parseFloat(cpuIdle);
+  const cpu = 100 - Number.parseFloat(cpuIdle);
   const memory = activityData.headers[3].match(/Mem: (.+) Active,/)[1];
 
   const wan = widget.wan ? interfaceData.interfaces[widget.wan] : interfaceData.interfaces.wan;

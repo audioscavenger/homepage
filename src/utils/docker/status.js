@@ -80,7 +80,7 @@ export async function getDockerStatuses(server) {
     const serviceTasks = tasksByService[service.ID] ?? [];
 
     if (service.Spec.Mode?.Replicated) {
-      const replicas = parseInt(service.Spec.Mode.Replicated.Replicas, 10);
+      const replicas = Number.parseInt(service.Spec.Mode.Replicated.Replicas, 10);
       if (serviceTasks.length === replicas) {
         statuses[name] = { status: `running ${serviceTasks.length}/${replicas}` };
       } else if (serviceTasks.length > 0) {
