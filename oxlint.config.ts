@@ -42,7 +42,7 @@ const config: OxlintConfig = {
     "unicorn/prefer-dom-node-append": 'error',
     "unicorn/prefer-string-replace-all": 'error',
     "unicorn/prefer-node-protocol": 'error',
-    "unicorn/prefer-set-has": "off",
+    "unicorn/prefer-set-has": 'error',
     "unicorn/prefer-array-flat-map": "off",
     "unicorn/no-useless-spread": "off",
     "unicorn/prefer-native-coercion-functions": "off",

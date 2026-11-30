@@ -3,7 +3,7 @@ import Container from "components/services/widget/container";
 
 import useWidgetAPI from "utils/proxy/use-widget-api";
 
-const ACTIVE_STATUSES = ["online", "running"];
+const ACTIVE_STATUSES = new Set(["online", "running"]);
 
 function countResources(data, resources, type) {
   const statsCount = data?.stats?.byType?.[type];
@@ -20,7 +20,7 @@ function countResources(data, resources, type) {
 
 function countActiveResources(resources, type) {
   return resources
-    ? resources.filter((resource) => resource.type === type && ACTIVE_STATUSES.includes(resource.status)).length
+    ? resources.filter((resource) => resource.type === type && ACTIVE_STATUSES.has(resource.status)).length
     : undefined;
 }
 

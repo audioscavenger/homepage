@@ -42,7 +42,7 @@ const Version = dynamic(() => import("components/version"), {
   ssr: false,
 });
 
-const rightAlignedWidgets = ["weatherapi", "openweathermap", "weather", "openmeteo", "search", "datetime"];
+const rightAlignedWidgets = new Set(["weatherapi", "openweathermap", "weather", "openmeteo", "search", "datetime"]);
 
 export const getServerSideProps = withPageAuth(async () => ({ props: await getDashboardData() }));
 
@@ -431,7 +431,7 @@ function Home({ initialSettings }) {
             {widgets && (
               <>
                 {widgets
-                  .filter((widget) => !rightAlignedWidgets.includes(widget.type))
+                  .filter((widget) => !rightAlignedWidgets.has(widget.type))
                   .map((widget, i) => (
                     <Widget
                       key={i}
@@ -448,7 +448,7 @@ function Home({ initialSettings }) {
                   )}
                 >
                   {widgets
-                    .filter((widget) => rightAlignedWidgets.includes(widget.type))
+                    .filter((widget) => rightAlignedWidgets.has(widget.type))
                     .map((widget, i) => (
                       <Widget
                         key={i}
