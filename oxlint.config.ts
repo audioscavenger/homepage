@@ -25,7 +25,7 @@ const config: OxlintConfig = {
     curly: "error",
     "no-unused-vars": "error",
     "no-useless-assignment": "error",
-    "prefer-promise-reject-errors": "off",
+    "prefer-promise-reject-errors": "error",
     "object-shorthand": "off",
     "prefer-object-has-own": "off",
     "no-extra-boolean-cast": "off",

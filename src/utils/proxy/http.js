@@ -46,7 +46,9 @@ function handleRequest(requestor, url, params) {
 
         // zlib errors
         responseContent.on("error", (e) => {
-          if (e) {logger.error(e);}
+          if (e) {
+            logger.error(e);
+          }
           responseContent = response; // fallback
         });
         response.pipe(responseContent);
@@ -63,7 +65,7 @@ function handleRequest(requestor, url, params) {
     });
 
     request.on("error", (error) => {
-      reject([500, error]);
+      reject(error);
     });
 
     if (params?.body) {
@@ -277,7 +279,9 @@ export async function httpProxy(url, params = {}) {
       constructedUrl.port ? `:${constructedUrl.port}` : "",
       constructedUrl.pathname,
     );
-    if (error) {logger.error(error);}
+    if (error) {
+      logger.error(error);
+    }
     return [
       500,
       "application/json",
