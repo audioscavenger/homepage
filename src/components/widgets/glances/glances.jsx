@@ -85,8 +85,8 @@ export default function Widget({ options }) {
 
   if (options.disk) {
     disks = Array.isArray(options.disk)
-      ? options.disk.map((disk) => data.fs.find((d) => d.mnt_point === disk)).filter((d) => d)
-      : [data.fs.find((d) => d.mnt_point === options.disk)].filter((d) => d);
+      ? options.disk.map((disk) => data.fs.find((d) => d.mnt_point === disk)).filter(Boolean)
+      : [data.fs.find((d) => d.mnt_point === options.disk)].filter(Boolean);
   }
 
   const addedClasses = classNames("information-widget-glances", { expanded: options.expanded });

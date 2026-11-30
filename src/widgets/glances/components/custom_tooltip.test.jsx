@@ -7,7 +7,7 @@ import CustomTooltip from "./custom_tooltip";
 
 describe("widgets/glances/components/custom_tooltip", () => {
   it("returns null when inactive", () => {
-    const { container } = render(<CustomTooltip active={false} payload={[]} formatter={(v) => String(v)} />);
+    const { container } = render(<CustomTooltip active={false} payload={[]} formatter={String} />);
     expect(container.firstChild).toBeNull();
   });
 

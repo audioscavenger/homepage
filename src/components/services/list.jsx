@@ -14,7 +14,7 @@ export default function List({ groupName, services, layout, useEqualHeights, hea
     >
       {services.map((service) => (
         <Item
-          key={[service.container, service.app, service.name].filter((s) => s).join("-")}
+          key={[service.container, service.app, service.name].filter(Boolean).join("-")}
           service={service}
           groupName={groupName}
           useEqualHeights={layout?.useEqualHeights ?? useEqualHeights}

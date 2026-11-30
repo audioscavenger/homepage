@@ -311,7 +311,7 @@ export default function QuickLaunch({ servicesAndBookmarks, searchString, setSea
               {results.length > 0 && (
                 <ul className="max-h-[60vh] overflow-y-auto m-2">
                   {results.map((r, i) => (
-                    <li key={[r.name, r.container, r.app, r.href].filter((s) => s).join("-")}>
+                    <li key={[r.name, r.container, r.app, r.href].filter(Boolean).join("-")}>
                       <button
                         type="button"
                         data-index={i}
