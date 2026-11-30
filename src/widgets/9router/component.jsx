@@ -37,9 +37,7 @@ export default function Component({ service: configuredService }) {
     (connection) => connection?.isActive === true && connection?.testStatus !== "unavailable",
   );
   const activeProviderIds = new Set(
-    providersData
-      ? [...activeConnections.map((connection) => connection?.provider).filter(Boolean), "opencode"]
-      : [],
+    providersData ? [...activeConnections.map((connection) => connection?.provider).filter(Boolean), "opencode"] : [],
   );
   const activeProviders = activeProviderIds.size;
   const models = (modelsData.models ?? []).filter((model) => {
@@ -54,10 +52,7 @@ export default function Component({ service: configuredService }) {
     return isLlm && activeProviderIds.has(providerId);
   }).length;
   const combos = combosData.combos?.length ?? 0;
-  const activeRequests = (usageData.activeRequests ?? []).reduce(
-    (total, request) => total + (request?.count ?? 1),
-    0,
-  );
+  const activeRequests = (usageData.activeRequests ?? []).reduce((total, request) => total + (request?.count ?? 1), 0);
 
   return (
     <Container service={service}>

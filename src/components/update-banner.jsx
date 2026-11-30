@@ -23,13 +23,9 @@ export default function UpdateBanner() {
   if (!status || !status.failed) return null;
 
   return (
-    <div
-      className="w-full p-3 mb-2 bg-red-900 text-white text-sm border border-red-700 rounded"
-      role="alert"
-    >
-      <strong>Update failed:</strong>{" "}
-      {status.tag} ({status.timestamp}) — {status.error || "see server logs"}.{" "}
-      Previous bundle kept for rollback.
+    <div className="w-full p-3 mb-2 bg-red-900 text-white text-sm border border-red-700 rounded" role="alert">
+      <strong>Update failed:</strong> {status.tag} ({status.timestamp}) — {status.error || "see server logs"}. Previous
+      bundle kept for rollback.
     </div>
   );
 }
