@@ -48,7 +48,7 @@ export default function Component({ service }) {
   let authorizationsLast24H;
   switch (widget.version) {
     // v1 is default
-    default:
+    default: {
       const yesterday = currentTime - DAY;
       loginsLast24H = loginsData.reduce(
         (total, current) => (current.x_cord >= yesterday ? total + current.y_cord : total),
@@ -59,7 +59,8 @@ export default function Component({ service }) {
         0,
       );
       break;
-    case 2:
+    }
+    case 2: {
       const events = Array.isArray(eventsData) ? eventsData : [];
       const result = events.reduce(
         (acc, current) => {
@@ -83,6 +84,7 @@ export default function Component({ service }) {
       failedLoginsLast24H = result.failed;
       authorizationsLast24H = result.authorizations;
       break;
+    }
   }
 
   return (

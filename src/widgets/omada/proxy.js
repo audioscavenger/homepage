@@ -189,7 +189,7 @@ export default async function omadaProxyHandler(req, res) {
               break;
           }
 
-          [status, contentType, data] = await httpProxy(sitesUrl, {
+          [status, , data] = await httpProxy(sitesUrl, {
             method,
             params,
             body: JSON.stringify(body),
@@ -246,7 +246,7 @@ export default async function omadaProxyHandler(req, res) {
             }
             params = { token };
 
-            [status, contentType, data] = await httpProxy(switchUrl, {
+            [status, , data] = await httpProxy(switchUrl, {
               method,
               params,
               body: JSON.stringify(body),
@@ -265,7 +265,7 @@ export default async function omadaProxyHandler(req, res) {
             }
 
             const statsUrl = `${url}/web/v1/controller?getGlobalStat=&token=${token}`;
-            [status, contentType, data] = await httpProxy(statsUrl, {
+            [status, , data] = await httpProxy(statsUrl, {
               method,
               params,
               body: JSON.stringify({
@@ -295,7 +295,7 @@ export default async function omadaProxyHandler(req, res) {
                 ? `${url}/api/v2/sites/${siteName}/dashboard/overviewDiagram?token=${token}&currentPage=1&currentPageSize=1000`
                 : `${url}/${cId}/api/v2/sites/${siteName}/dashboard/overviewDiagram?token=${token}&currentPage=1&currentPageSize=1000`;
 
-            [status, contentType, data] = await httpProxy(siteStatsUrl, {
+            [status, , data] = await httpProxy(siteStatsUrl, {
               headers: { ...headers },
             });
 
@@ -322,7 +322,7 @@ export default async function omadaProxyHandler(req, res) {
                 ? `${url}/api/v2/sites/${siteName}/alerts/num?token=${token}&currentPage=1&currentPageSize=1000`
                 : `${url}/${cId}/api/v2/sites/${siteName}/alerts/num?token=${token}&currentPage=1&currentPageSize=1000`;
 
-            [status, contentType, data] = await httpProxy(alertUrl, {
+            [status, , data] = await httpProxy(alertUrl, {
               headers: { ...headers },
             });
             const alertResponseData = JSON.parse(data);

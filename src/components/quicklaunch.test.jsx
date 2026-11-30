@@ -155,7 +155,7 @@ describe("components/quicklaunch", () => {
 
     await act(async () => {
       // Close/reset schedules timeouts (200ms + 300ms); flush them to avoid state updates after cleanup.
-      await new Promise((r) => setTimeout(r, 350));
+      await new Promise((r) => { setTimeout(r, 350); });
     });
 
     expect(openSpy).toHaveBeenCalledWith("https://example.com/", "_self", "noreferrer");
@@ -182,7 +182,7 @@ describe("components/quicklaunch", () => {
 
     fireEvent.keyDown(input, { key: "Escape" });
     await act(async () => {
-      await new Promise((r) => setTimeout(r, 350));
+      await new Promise((r) => { setTimeout(r, 350); });
     });
 
     // reopen by "typing" a character, the way pages/index does
@@ -211,7 +211,7 @@ describe("components/quicklaunch", () => {
     fireEvent.keyDown(input, { key: "Escape" });
 
     await act(async () => {
-      await new Promise((r) => setTimeout(r, 350));
+      await new Promise((r) => { setTimeout(r, 350); });
     });
 
     expect(input).toHaveValue("");
@@ -256,7 +256,7 @@ describe("components/quicklaunch", () => {
     fireEvent.click(button0);
 
     await act(async () => {
-      await new Promise((r) => setTimeout(r, 350));
+      await new Promise((r) => { setTimeout(r, 350); });
     });
 
     expect(openSpy).toHaveBeenCalledWith("https://alpha.example", "_self", "noreferrer");
@@ -287,7 +287,7 @@ describe("components/quicklaunch", () => {
     fireEvent.click(document.querySelector('button[data-index="2"]'));
 
     await act(async () => {
-      await new Promise((r) => setTimeout(r, 350));
+      await new Promise((r) => { setTimeout(r, 350); });
     });
 
     expect(openSpy).toHaveBeenCalledWith("https://almond.example", "_self", "noreferrer");
@@ -310,7 +310,7 @@ describe("components/quicklaunch", () => {
     fireEvent.keyDown(button0, { key: "Escape" });
 
     await act(async () => {
-      await new Promise((r) => setTimeout(r, 350));
+      await new Promise((r) => { setTimeout(r, 350); });
     });
 
     expect(input).toHaveValue("");
@@ -453,7 +453,7 @@ describe("components/quicklaunch", () => {
     fireEvent.click(backdrop);
 
     await act(async () => {
-      await new Promise((r) => setTimeout(r, 350));
+      await new Promise((r) => { setTimeout(r, 350); });
     });
 
     expect(input).toHaveValue("");

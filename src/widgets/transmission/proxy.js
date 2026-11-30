@@ -47,12 +47,14 @@ export default async function transmissionProxyHandler(req, res) {
     },
   });
 
-  let [status, contentType, data, responseHeaders] = await httpProxy(url, {
+  const result = await httpProxy(url, {
     method,
     auth,
     body,
     headers,
   });
+  const [, , , responseHeaders] = result;
+  let [status, contentType, data] = result;
 
   if (status === 409) {
     logger.debug("Transmission is rejecting the request, but returning a CSRF token");

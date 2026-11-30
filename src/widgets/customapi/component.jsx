@@ -69,7 +69,7 @@ export default function Component({ service }) {
   }
 
   switch (display) {
-    case "dynamic-list":
+    case "dynamic-list": {
       let listItems = customData;
       if (mappings.items) {listItems = shvl.get(customData, mappings.items, null);}
       let error;
@@ -139,6 +139,7 @@ export default function Component({ service }) {
           </div>
         </Container>
       );
+    }
     case "list":
       return (
         <Container service={service}>
