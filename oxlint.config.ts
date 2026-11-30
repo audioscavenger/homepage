@@ -50,7 +50,7 @@ const config: OxlintConfig = {
     "unicorn/prefer-string-raw": 'error',
     "unicorn/prefer-at": 'error',
     "unicorn/no-typeof-undefined": 'error',
-    "unicorn/no-array-fill-with-reference-type": "off",
+    "unicorn/no-array-fill-with-reference-type": 'error',
     "unicorn/prefer-single-call": "off",
     "unicorn/text-encoding-identifier-case": "off",
     "unicorn/no-unnecessary-slice-end": "off",
