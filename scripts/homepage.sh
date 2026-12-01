@@ -48,7 +48,9 @@ SCRIPT_SLUG="${SCRIPT_SLUG:-audioscavenger-homepage}"
 APP="Homepage"
 var_tags="${var_tags:-dashboard}"
 var_cpu="${var_cpu:-1}"
-var_ram="${var_ram:-512}"
+# Measured on a real container: 256 MiB runs the bundle with room to spare, and
+# an install with 1 GiB disk is comfortable. The engine's floor is 128 MiB.
+var_ram="${var_ram:-256}"
 var_disk="${var_disk:-1}"
 var_os="${var_os:-alpine}"
 var_version="${var_version:-3.24}"
