@@ -73,10 +73,8 @@ command -v curl >/dev/null 2>&1 && command -v jq >/dev/null 2>&1 && command -v t
   exit 1
 }
 
-[[ -d "$APP_DIR" ]] || {
-  err "No Homepage installation found at $APP_DIR"
-  exit 1
-}
+# No installation yet is the normal case on a fresh install: this script is what
+# creates /opt/homepage, so it must not require it to exist.
 
 # ------------------------------------------------------------------------------
 # Which tag is installed, and which is latest
@@ -105,7 +103,11 @@ if [[ "$installed" == "$latest" ]]; then
   exit 0
 fi
 
-msg "Updating Homepage ${installed:-none} -> ${latest}"
+if [[ -z "$installed" ]]; then
+  msg "Installing Homepage ${latest}"
+else
+  msg "Updating Homepage ${installed} -> ${latest}"
+fi
 
 # ------------------------------------------------------------------------------
 # Download and unpack beside the current bundle, so a failed download leaves the
@@ -144,8 +146,11 @@ tar -xzf "$work/$HP_ASSET" -C "${APP_DIR}.new" || {
 msg "Stopping service"
 rc-service "$SERVICE" stop >/dev/null 2>&1 || true
 
+# Nothing to move aside on a fresh install, which is why the swap is conditional.
 rm -rf "$OLD_DIR"
-mv "$APP_DIR" "$OLD_DIR"
+if [[ -d "$APP_DIR" ]]; then
+  mv "$APP_DIR" "$OLD_DIR"
+fi
 mv "${APP_DIR}.new" "$APP_DIR"
 
 # Config and .env belong to the operator, not to the release.
@@ -201,14 +206,20 @@ for _ in $(seq 1 30); do
 done
 
 if ((started == 0)); then
-  err "Homepage ${latest} did not start; rolling back to ${installed:-the previous bundle}"
-  rm -rf "$APP_DIR"
-  mv "$OLD_DIR" "$APP_DIR"
-  rc-service "$SERVICE" start >/dev/null 2>&1 || true
+  err "Homepage ${latest} did not start"
+  if [[ -d "$OLD_DIR" ]]; then
+    rm -rf "$APP_DIR"
+    mv "$OLD_DIR" "$APP_DIR"
+    rc-service "$SERVICE" start >/dev/null 2>&1 || true
+    err "Rolled back to ${installed}"
+  else
+    err "This was a fresh install; there is no previous bundle to roll back to"
+  fi
+  mkdir -p "$APP_DIR"
   cat >"$FAILURE_FILE" <<JSON
 {"tag":"v${latest}","timestamp":"$(date -u +%Y-%m-%dT%H:%M:%S%z)","error":"service failed to start"}
 JSON
-  err "Rolled back. /api/update-status reports this failure."
+  err "See /var/log/homepage.log. /api/update-status reports this failure."
   exit 1
 fi
 
