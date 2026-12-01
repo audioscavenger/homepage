@@ -29,13 +29,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/gethomepage/homepage/actions/workflows/docker-publish.yml"><img alt="GitHub Workflow Status (with event)" src="https://img.shields.io/github/actions/workflow/status/gethomepage/homepage/docker-publish.yml"></a>
+  <a href="https://github.com/audioscavenger/homepage-reborn/actions/workflows/docker-publish.yml"><img alt="GitHub Workflow Status (with event)" src="https://img.shields.io/github/actions/workflow/status/audioscavenger/homepage-reborn/docker-publish.yml"></a>
   &nbsp;
   <a href="https://crowdin.com/project/gethomepage" target="_blank"><img src="https://badges.crowdin.net/gethomepage/localized.svg"></a>
   &nbsp;
   <a href="https://discord.gg/k4ruYNrudu"><img alt="Discord" src="https://img.shields.io/discord/1019316731635834932"></a>
   &nbsp;
-  <a href="https://gethomepage.dev/" title="Docs"><img title="Docs" src="https://github.com/gethomepage/homepage/actions/workflows/docs-publish.yml/badge.svg"/></a>
+  <a href="https://gethomepage.dev/" title="Docs"><img title="Docs" src="https://img.shields.io/badge/docs-gethomepage.dev-00617f"/></a>
   &nbsp;
   <a href="https://www.paypal.com/ncp/payment/VG7BBL2254M6G" title="Donate">
     <img alt="Sponsor via PayPal" src="https://img.shields.io/github/sponsors/audioscavenger">
@@ -90,10 +90,10 @@ Using docker compose:
 ```yaml
 services:
   homepage:
-    image: ghcr.io/gethomepage/homepage:latest
+    image: ghcr.io/audioscavenger/homepage-reborn:latest
     container_name: homepage
     environment:
-      HOMEPAGE_ALLOWED_HOSTS: gethomepage.dev # required, may need port. See gethomepage.dev/installation/#homepage_allowed_hosts
+      HOMEPAGE_ALLOWED_HOSTS: homepage.example.com # required, may need port. See gethomepage.dev/installation/#homepage_allowed_hosts
       PUID: 1000 # optional, your user id
       PGID: 1000 # optional, your group id
     ports:
@@ -108,14 +108,14 @@ or docker run:
 
 ```bash
 docker run --name homepage \
-  -e HOMEPAGE_ALLOWED_HOSTS=gethomepage.dev \
+  -e HOMEPAGE_ALLOWED_HOSTS=homepage.example.com \
   -e PUID=1000 \
   -e PGID=1000 \
   -p 3000:3000 \
   -v /path/to/config:/app/config \
   -v /var/run/docker.sock:/var/run/docker.sock:ro \
   --restart unless-stopped \
-  ghcr.io/gethomepage/homepage:latest
+  ghcr.io/audioscavenger/homepage-reborn:latest
 ```
 
 ## From Source
@@ -123,7 +123,7 @@ docker run --name homepage \
 First, clone the repository:
 
 ```bash
-git clone https://github.com/gethomepage/homepage.git
+git clone https://github.com/audioscavenger/homepage-reborn.git
 ```
 
 Then install dependencies and build the production bundle:
@@ -138,7 +138,7 @@ If this is your first time starting, copy the `src/skeleton` directory to `confi
 Finally, run the server in production mode:
 
 ```bash
-HOMEPAGE_ALLOWED_HOSTS=gethomepage.dev:1234 pnpm start
+HOMEPAGE_ALLOWED_HOSTS=homepage.example.com:1234 pnpm start
 ```
 
 # Configuration
@@ -181,7 +181,7 @@ uv run zensical serve # or build, to build the static site
 
 # Support & Suggestions
 
-If you have any questions, suggestions, or general issues, please start a discussion on the [Discussions](https://github.com/gethomepage/homepage/discussions) page.
+If you have any questions, suggestions, or general issues, please start a discussion on the [Discussions](https://github.com/audioscavenger/homepage-reborn/discussions) page.
 
 ## Troubleshooting
 
