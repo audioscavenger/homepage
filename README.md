@@ -5,6 +5,21 @@
   </picture>
 </p>
 
+> **This repository is Homepage Reborn**, a deployment fork of
+> [gethomepage/homepage](https://github.com/gethomepage/homepage). The application is
+> upstream's; what differs is how it is installed and updated.
+>
+> - **Proxmox LXC**: one installer creates an Alpine 3.24 container (1 CPU, 256 MiB
+>   RAM, 1 GiB disk) that runs the prebuilt bundle under OpenRC. It installs a
+>   release artifact, never a source build:
+>   `bash -c "$(curl -fsSL https://raw.githubusercontent.com/audioscavenger/homepage-reborn/main/scripts/homepage.sh)"`
+> - **Updates** come from the fork's own updater, `/usr/bin/update`, which installs
+>   published releases only.
+> - **Container image**: `ghcr.io/audioscavenger/homepage-reborn`.
+> - **Documentation** is upstream's, at [gethomepage.dev](https://gethomepage.dev).
+>
+> Everything below this banner describes the application, and applies unchanged.
+
 <p align="center">
   A modern, <em>fast</em>, secure <em>fully proxied</em>, highly customizable application dashboard with integrations for over 100 services and translations into multiple languages. Easily configured via YAML files or through docker label discovery.
 </p>
@@ -22,7 +37,9 @@
   &nbsp;
   <a href="https://gethomepage.dev/" title="Docs"><img title="Docs" src="https://github.com/gethomepage/homepage/actions/workflows/docs-publish.yml/badge.svg"/></a>
   &nbsp;
-  <a href="https://paypal.me/phelpsben" title="Donate"><img alt="GitHub Sponsors" src="https://img.shields.io/github/sponsors/benphelps"></a>
+  <a href="https://www.paypal.com/ncp/payment/VG7BBL2254M6G" title="Donate">
+    <img alt="Sponsor via PayPal" src="https://img.shields.io/github/sponsors/audioscavenger">
+  </a>
 </p>
 
 # Features

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Copyright (c) 2026 audioscavenger
 # License: MIT
-# Source: https://gethomepage.dev/ | Github: https://github.com/audioscavenger/homepage
+# Source: https://gethomepage.dev/ | Github: https://github.com/audioscavenger/homepage-reborn
 #
 # Homepage fork update script: the only implementation of "deploy a prebuilt
 # bundle". A fresh install and a later `update` both run this file - the
@@ -17,7 +17,7 @@
 
 set -euo pipefail
 
-HP_REPO="${HP_REPO:-audioscavenger/homepage}"
+HP_REPO="${HP_REPO:-audioscavenger/homepage-reborn}"
 HP_NODE_MAJOR="${HP_NODE_MAJOR:-26}"
 HP_ASSET="${HP_ASSET:-homepage-linux-x64.tar.gz}"
 

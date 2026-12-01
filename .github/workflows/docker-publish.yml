@@ -61,21 +61,20 @@ jobs:
       - name: Install pnpm
         run: npm install -g pnpm@12
 
-      - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v6
-        with:
-          node-version: 26
-          cache: "pnpm"
-
-      - name: Install dependencies
-        run: pnpm install
-
-      - name: Build app
+      # Built on the libc the image runs. GitHub has no Alpine runner, so the
+      # build runs in an Alpine container on the Ubuntu runner: a build on the
+      # host would put glibc variants of the optional native dependencies into a
+      # musl image.
+      - name: Build app (Alpine, the runtime's libc)
         run: |
-          NEXT_PUBLIC_BUILDTIME="${{ fromJSON(steps.meta.outputs.json).labels['org.opencontainers.image.created'] }}" \
-          NEXT_PUBLIC_VERSION="${{ fromJSON(steps.meta.outputs.json).labels['org.opencontainers.image.version'] }}" \
-          NEXT_PUBLIC_REVISION="${{ fromJSON(steps.meta.outputs.json).labels['org.opencontainers.image.revision'] }}" \
-          pnpm run build
+          docker run --rm \
+            -v "$PWD:/app" -w /app \
+            -e NEXT_PUBLIC_BUILDTIME="${{ fromJSON(steps.meta.outputs.json).labels['org.opencontainers.image.created'] }}" \
+            -e NEXT_PUBLIC_VERSION="${{ fromJSON(steps.meta.outputs.json).labels['org.opencontainers.image.version'] }}" \
+            -e NEXT_PUBLIC_REVISION="${{ fromJSON(steps.meta.outputs.json).labels['org.opencontainers.image.revision'] }}" \
+            -e NEXT_TELEMETRY_DISABLED=1 \
+            node:26-alpine \
+            sh -c 'npm install -g pnpm@12 && pnpm install --frozen-lockfile && pnpm run build'
 
       # Published from the Release line and from release tags only. A pull
       # request and a branch push build the image to prove it still builds, but

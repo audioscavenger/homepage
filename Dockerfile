@@ -35,9 +35,9 @@ RUN if [ "$CI" != "true" ]; then \
 FROM node:26-alpine AS runner
 LABEL org.opencontainers.image.title="Homepage"
 LABEL org.opencontainers.image.description="A self-hosted services landing page, with docker and service integrations."
-LABEL org.opencontainers.image.url="https://github.com/audioscavenger/homepage"
-LABEL org.opencontainers.image.documentation='https://github.com/audioscavenger/homepage/wiki'
-LABEL org.opencontainers.image.source='https://github.com/audioscavenger/homepage'
+LABEL org.opencontainers.image.url="https://github.com/audioscavenger/homepage-reborn"
+LABEL org.opencontainers.image.documentation='https://github.com/audioscavenger/homepage-reborn/wiki'
+LABEL org.opencontainers.image.source='https://github.com/audioscavenger/homepage-reborn'
 LABEL org.opencontainers.image.licenses='Apache-2.0'
 
 # Setup

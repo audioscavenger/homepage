@@ -2,7 +2,7 @@
 # Copyright (c) 2021-2026 tteck
 # Author: tteck (tteckster)
 # License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
-# Source: https://gethomepage.dev/ | Github: https://github.com/audioscavenger/homepage
+# Source: https://gethomepage.dev/ | Github: https://github.com/audioscavenger/homepage-reborn
 #
 # Fork of the community-scripts CT script. Container creation is still the
 # community-scripts engine (start/build_container). Everything else is not.
@@ -30,7 +30,7 @@ source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_
 # ------------------------------------------------------------------------------
 # Fork identity
 # ------------------------------------------------------------------------------
-HP_REPO="${HP_REPO:-audioscavenger/homepage}"
+HP_REPO="${HP_REPO:-audioscavenger/homepage-reborn}"
 # The Release line: the branch the fork ships from. `dev` is a work-in-progress
 # branch; override only to test an unreleased change, and remember that the shim
 # bakes whatever this resolves to.
@@ -40,12 +40,13 @@ HP_NODE_MAJOR="${HP_NODE_MAJOR:-26}"
 
 # Community-scripts looks this slug up in its database to decide whether a script
 # is deleted, disabled or has a breaking change, and refuses to run when it is.
-# The fork is not in that database and never will be: an empty record must not be
-# able to block a repository that is not submitted upstream. Setting this also
-# keeps fork installs from reporting themselves as upstream's `homepage`.
-SCRIPT_SLUG="${SCRIPT_SLUG:-audioscavenger-homepage}"
+# The fork is not in that database: an empty record must not be able to block a
+# repository that is not submitted upstream. Setting this also keeps fork
+# installs from reporting themselves as upstream's `homepage`, and names the
+# script page if this is ever submitted.
+SCRIPT_SLUG="${SCRIPT_SLUG:-homepage-reborn}"
 
-APP="Homepage"
+APP="Homepage Reborn"
 var_tags="${var_tags:-dashboard}"
 var_cpu="${var_cpu:-1}"
 # Measured on a real container: 256 MiB runs the bundle with room to spare, and
@@ -235,6 +236,46 @@ function update_script() {
   local rc=0
   /usr/bin/update "$@" || rc=$?
   exit "$rc"
+}
+
+# ------------------------------------------------------------------------------
+# description()
+#
+# The container notes Proxmox shows for this CTID. The engine's version links to
+# https://community-scripts.org/scripts/<slug>, a page that does not exist for a
+# fork; these notes point at the fork instead.
+# ------------------------------------------------------------------------------
+description() {
+  IP=$(pct exec "$CTID" -- ip -4 addr show dev eth0 2>/dev/null | awk '/inet / {print $2}' | cut -d/ -f1 | head -n1 || true)
+  [[ -n "$IP" ]] || IP=$(pct exec "$CTID" -- ip -6 addr show dev eth0 scope global 2>/dev/null | awk '/inet6 / {print $2}' | cut -d/ -f1 | head -n1 || true)
+
+  local repo_url="https://github.com/${HP_REPO}"
+  local notes
+  notes=$(
+    cat <<EOF
+<div align='center'>
+  <h2 style='font-size: 24px; margin: 20px 0;'>${APP} LXC</h2>
+
+  <p style='margin: 16px 0;'>
+    <a href='http://${IP}:3000' target='_blank' rel='noopener noreferrer' style='text-decoration: none; color: #00617f;'>http://${IP}:3000</a>
+  </p>
+
+  <span style='margin: 0 10px;'>
+    <i class="fa fa-github fa-fw" style="color: #f5f5f5;"></i>
+    <a href='${repo_url}' target='_blank' rel='noopener noreferrer' style='text-decoration: none; color: #00617f;'>GitHub</a>
+  </span>
+  <span style='margin: 0 10px;'>
+    <i class="fa fa-download fa-fw" style="color: #f5f5f5;"></i>
+    <a href='${repo_url}/releases' target='_blank' rel='noopener noreferrer' style='text-decoration: none; color: #00617f;'>Releases</a>
+  </span>
+  <span style='margin: 0 10px;'>
+    <i class="fa fa-exclamation-circle fa-fw" style="color: #f5f5f5;"></i>
+    <a href='${repo_url}/issues' target='_blank' rel='noopener noreferrer' style='text-decoration: none; color: #00617f;'>Issues</a>
+  </span>
+</div>
+EOF
+  )
+  pct set "$CTID" -description "$notes" || msg_warn "Could not write the container notes in Proxmox; the container itself is fine"
 }
 
 header_info "$APP"
