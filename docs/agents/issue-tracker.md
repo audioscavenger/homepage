@@ -1,50 +1,144 @@
-# Issue tracker: GitHub
+# Issue tracker: GitHub (MCP)
 
-Issues and specs for this repo live as GitHub issues. Use the `gh` CLI for all operations.
+Issues and specs for this repo live as GitHub issues. Use the official **GitHub MCP server** (`github_*` tools) for all operations. This file mirrors `issue-tracker-github.md` but describes the MCP tool surface, which differs from the `gh` CLI in three ways:
+
+1. **Consolidated tools**: most operations are `*_read` / `*_write` tools with a `method` parameter, not individual commands.
+2. **Native sub-issues**: GitHub MCP supports sub-issues via `issue_read get_sub_issues` / `get_parent` and `issue_write create` / `update` with a `parent` parameter.
+3. **Close reasons**: use the `state_reason` field on close (`completed`, `not_planned`, `reopened`) instead of a comment-then-close pattern.
 
 ## Conventions
 
-- **Create an issue**: `gh issue create --title "..." --body "..."`. Use a heredoc for multi-line bodies.
-- **Read an issue**: `gh issue view <number> --json number,title,body,labels,comments`.
-- **List issues**: `gh issue list --state open --json number,title,body,labels,comments --jq '[.[] | {number, title, body, labels: [.labels[].name], comments: [.comments[].body]}]'` with appropriate `--label` and `--state` filters.
-- **Make an issue a sub-issue of a parent**: `gh issue create --parent <parent> ...`, or `gh issue edit <parent> --add-sub-issue <child>` afterwards (`gh` 2.94+). Older `gh`: `gh api --method POST repos/<owner>/<repo>/issues/<parent>/sub_issues -F sub_issue_id=<child-db-id>` (database id, as in **Blocking** below). Without sub-issues, put `Part of #<parent>` at the top of the child body.
-- **Blocking**: GitHub's **native issue dependencies**, the canonical, UI-visible representation. Add an edge with `gh issue create --blocked-by <n>,<n> ...` or `gh issue edit <child> --add-blocked-by <blocker>` (`gh` 2.94+). Older `gh`: `gh api --method POST repos/<owner>/<repo>/issues/<child>/dependencies/blocked_by -F issue_id=<blocker-db-id>`, where `<blocker-db-id>` is the blocker's numeric **database id** (`gh api repos/<owner>/<repo>/issues/<n> --jq .id`, _not_ the `#number` or `node_id`). Where dependencies aren't available, fall back to a `Blocked by: #<n>, #<n>` line at the top of the child body. A ticket is unblocked when every blocker is closed.
-- **Count open blockers**: `gh api repos/<owner>/<repo>/issues/<n> --jq .issue_dependencies_summary.blocked_by` (open blockers only; 0 means startable). `gh issue view <n> --json blockedBy` also lists closed blockers, so filter it: `--jq '[.blockedBy.nodes[] | select(.state == "OPEN")] | length'`.
-- **Comment on an issue**: `gh issue comment <number> --body "..."`
-- **Apply / remove labels**: `gh issue edit <number> --add-label "..."` / `--remove-label "..."`
-- **Close**: post the explanation with `gh issue comment <number> --body "..."`, then `gh issue close <number>`. On an already-closed issue, `gh issue close --comment` drops the comment and still exits 0.
+### Tool reference
 
-Infer the repo from `git remote -v`; `gh` does this automatically when run inside a clone.
+| Operation               | MCP tool      | method                                       | Key params                                                                                    |
+| ----------------------- | ------------- | -------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Create issue            | `issue_write` | `create`                                     | `title`, `body`, `labels`, `assignees`, `milestone`, `parent`                                 |
+| Read issue              | `issue_read`  | `get`                                        | `issue_number`                                                                                |
+| List issues             | `list_issues` | (dedicated tool)                             | `state`, `labels`, `page`, `perPage`                                                          |
+| Read comments           | `issue_read`  | `get_comments`                               | `issue_number`                                                                                |
+| Add comment             | `issue_write` | `update`? — **use `add_issue_comment` tool** | `issue_number`, `body`                                                                        |
+| Update issue            | `issue_write` | `update`                                     | `issue_number`, `title`, `body`, `state`, `labels`, `assignees`, `milestone`, `parent`        |
+| Add labels              | `issue_write` | `update` with `labels`                       | `issue_number`, `labels` (names)                                                              |
+| Remove label            | `issue_write` | `update` with `labels` (omitted)             | `issue_number`, `labels` (names)                                                              |
+| Close issue             | `issue_write` | `update`                                     | `issue_number`, `state: "closed"`, `state_reason: "completed" \| "not_planned" \| "reopened"` |
+| Reopen issue            | `issue_write` | `update`                                     | `issue_number`, `state: "open"`                                                               |
+| Get sub-issues          | `issue_read`  | `get_sub_issues`                             | `issue_number`                                                                                |
+| Get parent issue        | `issue_read`  | `get_parent`                                 | `issue_number`                                                                                |
+| Get labels on issue     | `issue_read`  | `get_labels`                                 | `issue_number`                                                                                |
+| Get assignee candidates | —             | —                                            | use `list_repository_collaborators`                                                           |
 
-File issues only into the user's own repo. Never file into `mattpocock/skills` (the repo these skills come from) unless the user owns it. In a fork, `gh` can default to the upstream parent, so before the first `gh issue create` of a session, check the target with `gh repo view --json nameWithOwner` and confirm it with the user if it is not their repo.
+**Gotcha**: `add_issue_comment` is a separate tool, not a method on `issue_write`. Use `add_issue_comment({ owner, repo, issue_number, body })`.
 
-## Pull requests as a triage surface
+### Close reasons
+
+GitHub MCP uses the `state_reason` field on the `issue_write update` call. Always include it when closing:
+
+- `state_reason: "completed"` — work is done (all checkboxes checked, code committed, tests pass).
+- `state_reason: "not_planned"` — rejected or will not be actioned (superseded, obsolete, out of scope).
+- `state_reason: "reopened"` — not a close reason; used when reopening a closed issue.
+
+Never close without `state_reason`. See `triage-labels.md` for close-reason definitions.
+
+### Label reference
+
+| Operation         | MCP tool    | method           | Key params                                                   |
+| ----------------- | ----------- | ---------------- | ------------------------------------------------------------ |
+| Get repo label    | `get_label` | (dedicated tool) | `owner`, `repo`, `name`                                      |
+| List repo labels  | —           | —                | **no MCP list method**; fall back to `gh label list` CLI     |
+| Create repo label | —           | —                | **no MCP create method**; fall back to `gh label create` CLI |
+| Update repo label | —           | —                | **no MCP update method**; fall back to `gh label edit` CLI   |
+| Delete repo label | —           | —                | **no MCP delete method**; fall back to `gh label delete` CLI |
+
+**Gotcha**: GitHub MCP has no label list/create/update/delete methods. Use the `gh` CLI for label management. `get_label` only verifies a single label exists by name.
+
+### Issue types (GitHub-specific)
+
+| Operation         | MCP tool            | method      | Key params      |
+| ----------------- | ------------------- | ----------- | --------------- |
+| List issue types  | `list_issue_types`  | (dedicated) | `owner`, `repo` |
+| List issue fields | `list_issue_fields` | (dedicated) | `owner`, `repo` |
+
+Use these when the repo uses custom issue types (e.g., "Task", "Bug", "Feature").
+
+### Pull requests as a triage surface
 
 **PRs as a request surface: no.** _(Set to `yes` if this repo treats external PRs as feature requests; `/triage` reads this flag.)_
 
-When set to `yes`, PRs run through the same labels and states as issues, using the `gh pr` equivalents:
+When set to `yes`, PRs run through the same labels and states as issues:
 
-- **Read a PR**: `gh pr view <number>`, then `gh pr view <number> --comments` (off a TTY, `--comments` prints only the comments, not the body), and `gh pr diff <number>` for the diff.
-- **List external PRs for triage**: `gh api --paginate 'repos/{owner}/{repo}/pulls?state=open' --jq '.[] | select(.author_association | IN("OWNER","MEMBER","COLLABORATOR") | not) | {number, title, author: .user.login, author_association, labels: [.labels[].name]}'`.
-- **Comment / label / close**: `gh pr comment`, `gh pr edit --add-label`/`--remove-label`, `gh pr close`.
+| Operation          | MCP tool                    | method                                                        | Key params                                       |
+| ------------------ | --------------------------- | ------------------------------------------------------------- | ------------------------------------------------ |
+| List PRs           | `list_pull_requests`        | (dedicated)                                                   | `state`, `milestone`, `sort`                     |
+| Read PR            | `pull_request_read`         | `get`                                                         | `pullNumber`                                     |
+| Read PR diff       | `pull_request_read`         | `get_diff`                                                    | `pullNumber`                                     |
+| Read PR files      | `pull_request_read`         | `get_files`                                                   | `pullNumber`                                     |
+| Read PR comments   | `pull_request_read`         | `get_comments`                                                | `pullNumber`                                     |
+| Read PR reviews    | `pull_request_read`         | `get_reviews`                                                 | `pullNumber`                                     |
+| Create PR          | `create_pull_request`       | (dedicated)                                                   | `title`, `head`, `base`, `body`, `labels`        |
+| Update PR          | `update_pull_request`       | (dedicated)                                                   | `pullNumber`, `title`, `body`, `state`, `labels` |
+| Merge PR           | `merge_pull_request`        | (dedicated)                                                   | `pullNumber`, `merge_method`                     |
+| Add reviewers      | —                           | —                                                             | use `gh pr edit --add-reviewer`                  |
+| PR review (inline) | `pull_request_review_write` | `create` / `add_comment_to_pending_review` / `submit_pending` | `pullNumber`, `comments`                         |
 
-GitHub shares one number space across issues and PRs, so a bare `#42` may be either: resolve with `gh pr view 42` and fall back to `gh issue view 42`.
+GitHub shares one number space across issues and PRs, so a bare `#42` may be either: resolve with `pull_request_read get 42` and fall back to `issue_read get 42`.
 
 ## When a skill says "publish to the issue tracker"
 
-Create a GitHub issue.
+Create a GitHub issue via `issue_write({ method: "create", title, body, labels, assignees, milestone, parent })`. For sub-issues, include `parent: <parent_issue_number>`.
 
 ## When a skill says "fetch the relevant ticket"
 
-Read it as in **Read an issue** above.
+Read it as `issue_read({ method: "get", issue_number })`. The issue object includes `labels`, `assignees`, `milestone`, `state`, `comments` (count). Read the conversation with `issue_read({ method: "get_comments", issue_number })`.
 
 ## Wayfinding operations
 
 Used by `/wayfinder`. The **map** is a single issue with **child** issues as tickets.
 
-- **Map**: a single issue labelled `wayfinder:map`, holding the Notes / Decisions-so-far / Fog body. `gh issue create --label wayfinder:map`.
-- **Child ticket**: an issue linked to the map as a GitHub sub-issue (see **Make an issue a sub-issue of a parent**). Where sub-issues aren't enabled, add the child to a task list in the map body and put `Part of #<map>` at the top of the child body. Labels: `wayfinder:<type>` (`research`/`prototype`/`grilling`/`task`). Once claimed, the ticket is assigned to the driving dev.
-- **Blocking**: see **Blocking** under Conventions.
-- **Frontier query**: list the map's open children (`gh issue list --state open`, scoped to the map's sub-issues / task list), drop any with an open blocker (see **Count open blockers**, or an open issue in the `Blocked by` line) or an assignee; first in map order wins.
-- **Claim**: `gh issue edit <n> --add-assignee @me`, the session's first write.
-- **Resolve**: `gh issue comment <n> --body "<answer>"`, then `gh issue close <n>`, then append a context pointer (gist + link) to the map's Decisions-so-far.
+- **Map**: a single issue labelled `wayfinder:map`, holding the Notes / Decisions-so-far / Fog body. Create with `issue_write({ method: "create", title, body, labels: ["wayfinder:map"] })`.
+- **Child ticket**: an issue linked to the map as a GitHub **sub-issue** (native). Create with `issue_write({ method: "create", title, body, labels: ["wayfinder:task"], parent: <map_number> })`. Once claimed, the ticket is assigned to the driving dev.
+- **Blocking**: GitHub's **native issue dependencies** are separate from sub-issues. Add an edge with `issue_write({ method: "update", issue_number: <child>, blocked_by: [<blocker_numbers>] })` — _not yet in MCP; fall back to `gh issue edit --add-blocked-by` or a `Blocked by: #<n>, #<n>` line at the top of the child body_. A ticket is blocked while any listed blocker is still open, and unblocked once every blocker is closed.
+- **Frontier query**: list the map's open sub-issues with no assignee and no open blocker, in map order; the first wins. `issue_read({ method: "get_sub_issues", issue_number: <map_number> })` returns the sub-issues; filter client-side for `state: "open"`, no assignee, no open blocker.
+- **Claim**: `issue_write({ method: "update", issue_number, assignees: ["@me"] })`, the session's first write.
+- **Resolve**: `add_issue_comment({ issue_number, body: "<answer>" })`, then `issue_write({ method: "update", issue_number, state: "closed", state_reason: "completed" })`, then append a context pointer (gist + link) to the map's Decisions-so-far.
+
+## Tool discovery gotchas
+
+The following read tools do **not** have a bare `list` method. An agent pattern-matching the dominant convention ("consolidated read tool → `method: 'list'`") will hit a validation error on these.
+
+| Tool                | Has `list` method?                                                     | Use instead                              |
+| ------------------- | ---------------------------------------------------------------------- | ---------------------------------------- |
+| `issue_read`        | ✅ `get_sub_issues`, `get_parent`, `get_labels`, `get_comments`, `get` | dedicated `list_issues` tool for listing |
+| `pull_request_read` | ✅ `get`, `get_diff`, `get_files`, `get_comments`, `get_reviews`       | dedicated `list_pull_requests` tool      |
+| `get_label`         | ❌ no `list`                                                           | `gh label list` (CLI fallback)           |
+
+### Read tools that DO have a `list` (or `list_*`) method
+
+| Tool                            | methods                                  |
+| ------------------------------- | ---------------------------------------- |
+| `list_issues`                   | dedicated tool for listing issues        |
+| `list_pull_requests`            | dedicated tool for listing PRs           |
+| `list_issue_types`              | dedicated tool for listing issue types   |
+| `list_issue_fields`             | dedicated tool for listing issue fields  |
+| `list_repository_collaborators` | dedicated tool for listing collaborators |
+| `list_releases`                 | dedicated tool                           |
+| `list_tags`                     | dedicated tool                           |
+| `list_branches`                 | dedicated tool                           |
+| `list_commits`                  | dedicated tool                           |
+| `search_issues`                 | dedicated tool                           |
+| `search_pull_requests`          | dedicated tool                           |
+| `search_repositories`           | dedicated tool                           |
+| `search_code`                   | dedicated tool                           |
+| `search_commits`                | dedicated tool                           |
+| `search_users`                  | dedicated tool                           |
+
+### Label operations needed by Matt Pocock skills
+
+| Skill             | Needs `label_read`?                                              | Needs `label_write`?                   | Why                                                                   |
+| ----------------- | ---------------------------------------------------------------- | -------------------------------------- | --------------------------------------------------------------------- |
+| `/wayfinder`      | ✅ verify `wayfinder:*` labels exist before creating map/tickets | ✅ create missing `wayfinder:*` labels | Five canonical labels must exist before map creation                  |
+| `/implement`      | —                                                                | —                                      | Fetches tickets by reference; no label operations                     |
+| `/implement-spec` | —                                                                | —                                      | Consumes published tickets; closes via `update` + `add_issue_comment` |
+| `/to-spec`        | ✅ verify `ready-for-agent` exists                               | ✅ create `ready-for-agent` if missing | Applies `ready-for-agent` triage label to published spec              |
+| `/to-tickets`     | ✅ verify `ready-for-agent` exists                               | ✅ create `ready-for-agent` if missing | Applies `ready-for-agent` triage label to each published ticket       |
+
+**Note**: Since GitHub MCP has no label create/update/delete, these skills must fall back to the `gh` CLI for label management. The `get_label` tool can verify a label exists by name.

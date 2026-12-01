@@ -11,19 +11,36 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-24.04
+    # Built on the libc the container runs: the fork's LXC is Alpine, so
+    # `pnpm install` has to resolve musl variants of the optional native
+    # dependencies (@next/swc-*, @img/sharp-*, @tailwindcss/oxide, lightningcss).
+    # On an Ubuntu runner the bundle picks up glibc binaries and only works
+    # because nothing loads them. Here a glibc-only dependency fails the build
+    # instead of the install.
+    container: node:26-alpine
+    env:
+      # Inside a container job HOME is /github/home, so the store lands here.
+      # Cached below: without it every tag rebuilds downloads the whole tree.
+      npm_config_store_dir: /github/home/.pnpm-store
     steps:
+      - name: Install build prerequisites
+        run: apk add --no-cache bash git
+
       - uses: actions/checkout@v4
 
-      - uses: pnpm/action-setup@v4
+      - name: pnpm store cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v5
         with:
-          version: 12
+          path: /github/home/.pnpm-store
+          key: pnpm-store-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: |
+            pnpm-store-${{ runner.os }}-
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 26
-          cache: pnpm
+      # Node 26 no longer bundles corepack, so pnpm comes from npm.
+      - name: Install pnpm
+        run: npm install -g pnpm@12
 
-      - run: pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile --prefer-offline
 
       - run: |
           export NEXT_PUBLIC_VERSION="${{ github.ref_name }}"
@@ -35,11 +52,15 @@ jobs:
       - run: |
           cp -r public .next/standalone/
           cp -r .next/static .next/standalone/.next/
-          # checkAndCopyConfig copies a missing config file from src/skeleton and
-          # exits the process when that file is absent, so the standalone bundle
-          # needs its own copy to seed an empty config directory.
-          mkdir -p .next/standalone/src
-          cp -r src/skeleton .next/standalone/src/skeleton
+          # The bundle must not carry a native module the container cannot load.
+          # Checked on the tree that becomes the tarball, before packing.
+          for so in $(find .next/standalone -name '*.node'); do
+            if grep -aq 'libc\.so\.6' "$so"; then
+              echo "glibc-only native module in a musl build: $so" >&2
+              exit 1
+            fi
+            echo "native module (not glibc): $so"
+          done
           tar -czf homepage-linux-x64.tar.gz -C .next/standalone .
 
       - uses: softprops/action-gh-release@v2

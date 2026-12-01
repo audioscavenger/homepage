@@ -4,7 +4,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) before working on this repository, espec
 
 ## Working in this fork
 
-This checkout is `audioscavenger/homepage`, a deployment fork, not the upstream project. The upstream rules below still apply to anything intended for upstream; the fork's own tooling under `scripts/` and `wiki/` is ours.
+This checkout is `audioscavenger/homepage-reborn`, a deployment fork, not the upstream project. The upstream rules below still apply to anything intended for upstream; the fork's own tooling under `scripts/` and `wiki/` is ours.
 
 - **Push `dev` yourself.** After committing to `dev`, run `git push fork dev` without asking. The fork's `dev` is what installers and raw URLs read, so an unpushed commit looks like broken code to whoever runs it.
 - Do not push `main`. It is published at release time only, and `scripts/homepage.sh` stays off it until the installer works end to end.
@@ -64,7 +64,7 @@ When handing work back, summarize the changes, the checks you actually ran and t
 
 ### Issue tracker
 
-Issues live in GitHub Issues (audioscavenger/homepage) via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+Issues live in GitHub Issues (audioscavenger/homepage-reborn) via the `gh` CLI. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 

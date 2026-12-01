@@ -30,10 +30,18 @@ On 2026-11-30 the user rejected forking into the community-scripts layout (`ct/`
 
 `build_container` (engine `pve/backend.func`) runs `install/<name>.sh` from the SCRIPTS root. That root is derived from the calling script's path, which a `curl | bash` entry point cannot provide, so it fell back to `community-scripts/ProxmoxVE` and installed upstream Node 24 plus a source build. The fork now defines `_pve_fetch_install_script()` itself and returns an inline script: Node 26, `fetch_and_deploy_gh_release ... prebuild`, config seeded from `src/skeleton` at the release tag, `ExecStart=/usr/bin/node /opt/homepage/server.js`.
 
-The standalone bundle could not seed its own config (`checkAndCopyConfig` exits when `src/skeleton` is missing), so `build-tarball.yml` now ships `src/skeleton` inside the tarball. The installer keeps its own seeding for tags published before that change.
+The standalone bundle already carries `src/skeleton` (Next's file tracer picks it up from `config.js`), and `checkAndCopyConfig` seeds a missing config file from there. The installer copies that directory into `config/` with `cp -n` first, matching the source install's `cp src/skeleton/*`. v3.0.2 shipped a redundant `src/skeleton/skeleton/` from a build step that has since been reverted.
+
+## Alpine only, and the fork owns `update`
+
+On 2026-11-30 the user set the target at 1 CPU, 512 MiB RAM, 1 GiB disk on `alpine-3.24-default`, and rejected keeping Debian beside it. A prebuilt bundle needs no toolchain, so the Debian path (`setup_nodejs`, pnpm, a systemd unit) went away rather than gaining an Alpine branch. Node.js comes from `nodejs-current` in Alpine's community repository (26.13.1 in 3.24; `main` carries 24.22.3), and the service is an OpenRC init script.
+
+The same decision settled the update path. The engine writes `/usr/bin/update` with the community-scripts base and rewrites it on every update (`migrate_update_entrypoint`), so `update` ran upstream's Debian script. The fork now owns it end to end: `/usr/bin/update` is an **Update shim** that fetches `scripts/homepage-update.sh` from the **Release line** (`HP_REF`, default `main`), and that script is the only implementation of "deploy a bundle" - a fresh install writes the shim and runs it, so install and update cannot drift. `update_script()` rewrites the shim before using it, because the engine may have replaced it earlier in the same run.
+
+Two smaller decisions came with it. `SCRIPT_SLUG` is set to `audioscavenger-homepage`, because community-scripts' deleted/disabled/breaking-change lookups key off that slug and must not be able to block a fork that is not submitted upstream. And the release tarball is built in a `node:26-alpine` container, so the artifact carries musl native dependencies instead of glibc ones the container cannot load.
 
 ## Sources
 
 - 2026-11-29 conversation: grilling rounds Q1-Q20, spec synthesis.
-- 2026-11-30 conversation: installer failure diagnosis; engine files read from `scripts/community-scripts/`.
+- 2026-11-30 conversation: installer failure diagnosis; engine files read from `scripts/community-scripts/`; Alpine switch and update ownership (issue #16).
 - 2026-11-29 research: `update.fork`, `.github/workflows/docker-publish.yml`, `Dockerfile`, `next.config.js`, upstream release history via `gh release list`.

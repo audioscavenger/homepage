@@ -17,6 +17,19 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      - name: Syntax check installer scripts
+        run: |
+          set -euo pipefail
+          bash -n scripts/homepage.sh
+          bash -n scripts/homepage-update.sh
+          # The container-side script is a heredoc inside the installer, so a
+          # broken quote there passes `bash -n` on the file that holds it. Cut
+          # it out and check it on its own.
+          awk '/cat <<.INSTALL_SCRIPT.$/{flag=1;next} /^INSTALL_SCRIPT$/{flag=0} flag' \
+            scripts/homepage.sh > /tmp/install-script.sh
+          test -s /tmp/install-script.sh
+          bash -n /tmp/install-script.sh
+
       - name: Install python
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
