@@ -72,17 +72,12 @@ fetch_and_deploy_gh_release "homepage" "$REPO" "prebuild" "latest" "/opt/homepag
 }
 msg_ok "Installed Homepage ${TAG#v}"
 
-# The standalone bundle carries no src/skeleton, and checkAndCopyConfig exits the
-# process when it cannot copy one, so seed the config from the release tag.
+# The bundle carries src/skeleton (Next's file tracer picks it up from
+# config.js), and checkAndCopyConfig copies a missing config file from there, so
+# this is the same seed the source install does: no network, no clobber.
 msg_info "Seeding config"
 mkdir -p /opt/homepage/config
-for cfg in bookmarks.yaml docker.yaml kubernetes.yaml proxmox.yaml services.yaml settings.yaml widgets.yaml; do
-  [[ -f "/opt/homepage/config/$cfg" ]] && continue
-  curl -fsSL "https://raw.githubusercontent.com/${REPO}/${TAG}/src/skeleton/${cfg}" -o "/opt/homepage/config/$cfg" ||
-    msg_warn "Could not seed config/${cfg}"
-done
-: >/opt/homepage/config/custom.css
-: >/opt/homepage/config/custom.js
+cp -n /opt/homepage/src/skeleton/* /opt/homepage/config/ 2>/dev/null || true
 msg_ok "Seeded config"
 
 msg_info "Creating .env"

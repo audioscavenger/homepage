@@ -30,7 +30,7 @@ On 2026-11-30 the user rejected forking into the community-scripts layout (`ct/`
 
 `build_container` (engine `pve/backend.func`) runs `install/<name>.sh` from the SCRIPTS root. That root is derived from the calling script's path, which a `curl | bash` entry point cannot provide, so it fell back to `community-scripts/ProxmoxVE` and installed upstream Node 24 plus a source build. The fork now defines `_pve_fetch_install_script()` itself and returns an inline script: Node 26, `fetch_and_deploy_gh_release ... prebuild`, config seeded from `src/skeleton` at the release tag, `ExecStart=/usr/bin/node /opt/homepage/server.js`.
 
-The standalone bundle could not seed its own config (`checkAndCopyConfig` exits when `src/skeleton` is missing), so `build-tarball.yml` now ships `src/skeleton` inside the tarball. The installer keeps its own seeding for tags published before that change.
+The standalone bundle already carries `src/skeleton` (Next's file tracer picks it up from `config.js`), and `checkAndCopyConfig` seeds a missing config file from there. The installer copies that directory into `config/` with `cp -n` first, matching the source install's `cp src/skeleton/*`. v3.0.2 shipped a redundant `src/skeleton/skeleton/` from a build step that has since been reverted.
 
 ## Sources
 

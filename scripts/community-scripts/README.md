@@ -77,9 +77,9 @@ description     # closing text
    the retry path at `pve/backend.func:2235` still fetches
    `install/${var_install}.sh` directly and would fall back to upstream.
 
-6. **`src/skeleton` is not in the standalone bundle.**
+6. **`src/skeleton` is in the standalone bundle already.**
    `src/utils/config/config.js:31` copies a missing config file from
-   `<cwd>/src/skeleton` and calls `process.exit(1)` when that fails, so a bundle
-   without it cannot start on an empty `config/`. `build-tarball.yml` now copies
-   it in; the installer also seeds `config/` from the release tag, which covers
-   tags published before that change.
+   `<cwd>/src/skeleton` and calls `process.exit(1)` when that fails. Next's file
+   tracer includes that directory because the path is built with
+   `join(process.cwd(), "src", "skeleton", config)`, so a released tarball can
+   seed its own config. Verified in the v3.0.1 and v3.0.2 assets.

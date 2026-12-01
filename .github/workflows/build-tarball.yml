@@ -35,11 +35,6 @@ jobs:
       - run: |
           cp -r public .next/standalone/
           cp -r .next/static .next/standalone/.next/
-          # checkAndCopyConfig copies a missing config file from src/skeleton and
-          # exits the process when that file is absent, so the standalone bundle
-          # needs its own copy to seed an empty config directory.
-          mkdir -p .next/standalone/src
-          cp -r src/skeleton .next/standalone/src/skeleton
           tar -czf homepage-linux-x64.tar.gz -C .next/standalone .
 
       - uses: softprops/action-gh-release@v2
