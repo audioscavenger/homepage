@@ -71,6 +71,10 @@ _hp_shim_template() {
 #!/usr/bin/env bash
 # Homepage fork update shim (generated - do not edit by hand).
 # Fetches the Fork update script from the Release line and runs it.
+#
+# raw.githubusercontent caches a branch path for a few minutes and ignores query
+# strings, so a fresh commit can lag behind. Harmless for `main`; to test an
+# unreleased change deterministically, pass the commit SHA as HP_REF.
 set -uo pipefail
 repo="${HP_REPO:-__HP_REPO__}"
 ref="${HP_REF:-__HP_REF__}"
@@ -172,6 +176,10 @@ cat >/usr/bin/update <<'SHIM'
 #!/usr/bin/env bash
 # Homepage fork update shim (generated - do not edit by hand).
 # Fetches the Fork update script from the Release line and runs it.
+#
+# raw.githubusercontent caches a branch path for a few minutes and ignores query
+# strings, so a fresh commit can lag behind. Harmless for `main`; to test an
+# unreleased change deterministically, pass the commit SHA as HP_REF.
 set -uo pipefail
 repo="${HP_REPO:-__HP_REPO__}"
 ref="${HP_REF:-__HP_REF__}"
