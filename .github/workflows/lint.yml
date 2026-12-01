@@ -58,3 +58,6 @@ jobs:
 
       - name: Lint with oxlint
         run: pnpm run lint:oxlint
+
+      - name: Changelog outputs are up to date
+        run: pnpm run changelog:check
