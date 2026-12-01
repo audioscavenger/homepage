@@ -2,6 +2,14 @@
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before working on this repository, especially [Use of AI Tools](CONTRIBUTING.md#use-of-ai-tools). These rules apply to all agent-assisted work.
 
+## Working in this fork
+
+This checkout is `audioscavenger/homepage`, a deployment fork, not the upstream project. The upstream rules below still apply to anything intended for upstream; the fork's own tooling under `scripts/` and `wiki/` is ours.
+
+- **Push `dev` yourself.** After committing to `dev`, run `git push fork dev` without asking. The fork's `dev` is what installers and raw URLs read, so an unpushed commit looks like broken code to whoever runs it.
+- Do not push `main`. It is published at release time only, and `scripts/homepage.sh` stays off it until the installer works end to end.
+- `origin` is `gethomepage/homepage` (read-only for us); `fork` is ours. Never push to `origin`.
+
 ## Contribution boundaries
 
 - Do not open or submit pull requests, including "on behalf of" a human. Prepare local changes for a human to review, verify, and submit personally.
