@@ -57,9 +57,18 @@ jobs:
           restore-keys: |
             nextjs-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
 
-      # Node 26 no longer ships corepack, so pnpm comes from npm.
-      - name: Install pnpm
-        run: npm install -g pnpm@12
+      # The build runs in a container, so it has no pnpm store of its own and
+      # would re-download every dependency on every run. The store is a content
+      # cache of the downloaded packages, built inside that Alpine container, so
+      # it holds musl packages; the runner directory is only where the cache
+      # action can reach it.
+      - name: pnpm store cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v5
+        with:
+          path: ~/.pnpm-store
+          key: pnpm-store-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: |
+            pnpm-store-${{ runner.os }}-
 
       # Built on the libc the image runs. GitHub has no Alpine runner, so the
       # build runs in an Alpine container on the Ubuntu runner: a build on the
@@ -69,12 +78,14 @@ jobs:
         run: |
           docker run --rm \
             -v "$PWD:/app" -w /app \
+            -v "$HOME/.pnpm-store:/pnpm-store" \
+            -e npm_config_store_dir=/pnpm-store \
             -e NEXT_PUBLIC_BUILDTIME="${{ fromJSON(steps.meta.outputs.json).labels['org.opencontainers.image.created'] }}" \
             -e NEXT_PUBLIC_VERSION="${{ fromJSON(steps.meta.outputs.json).labels['org.opencontainers.image.version'] }}" \
             -e NEXT_PUBLIC_REVISION="${{ fromJSON(steps.meta.outputs.json).labels['org.opencontainers.image.revision'] }}" \
             -e NEXT_TELEMETRY_DISABLED=1 \
             node:26-alpine \
-            sh -c 'npm install -g pnpm@12 && pnpm install --frozen-lockfile && pnpm run build'
+            sh -c 'npm install -g pnpm@12 && pnpm install --frozen-lockfile --prefer-offline && pnpm run build'
 
       # Published from the Release line and from release tags only. A pull
       # request and a branch push build the image to prove it still builds, but
