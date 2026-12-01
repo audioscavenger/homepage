@@ -9,14 +9,8 @@
 > [gethomepage/homepage](https://github.com/gethomepage/homepage). The application is
 > upstream's; what differs is how it is installed and updated.
 >
-> - **Proxmox LXC**: one installer creates an Alpine 3.24 container (1 CPU, 256 MiB
->   RAM, 1 GiB disk) that runs the prebuilt bundle under OpenRC. It installs a
->   release artifact, never a source build:
->   `bash -c "$(curl -fsSL https://raw.githubusercontent.com/audioscavenger/homepage-reborn/main/scripts/homepage.sh)"`
-> - **Updates** come from the fork's own updater, `/usr/bin/update`, which installs
->   published releases only.
-> - **Container image**: `ghcr.io/audioscavenger/homepage-reborn`.
-> - **Documentation** is upstream's, at [gethomepage.dev](https://gethomepage.dev).
+> It runs in an **Alpine 3.24 LXC with 1 CPU, 256 MiB RAM and 1 GiB disk**: the
+> installer deploys a prebuilt release bundle, so the container needs no toolchain.
 >
 > Everything below this banner describes the application, and applies unchanged.
 
@@ -53,8 +47,13 @@ With features like quick search, bookmarks, weather support, a wide range of int
 - **Service & Web Bookmarks** - Add custom links to the homepage.
 - **Docker Integration** - Container status and stats. Automatic service discovery via labels.
 - **Service Integration** - Over 100 service integrations, including popular starr and self-hosted apps.
+- **9Router Widget** - Provider, model, combo and active-request counts from a [9Router](https://github.com/decolua/9router) instance. See the [widget docs](docs/widgets/services/9router.md).
 - **Information & Utility Widgets** - Weather, time, date, search, and more.
 - **And much more...**
+
+## Proxmox LXC Integration
+
+Homepage Reborn ships as a Proxmox LXC installer that deploys a prebuilt release bundle to an Alpine 3.24 container with 1 CPU, 256 MiB RAM and 1 GiB disk. There is no build toolchain and no package manager work on the container side; updates install a published release the same way. See [On Proxmox LXC](#on-proxmox-lxc) for the install command and how to change those defaults.
 
 ## Docker Integration
 
@@ -82,6 +81,24 @@ Please note that when using features such as widgets, Homepage can access person
 
 1. **must** sit behind a reverse proxy (and/or VPN) that enforces authentication, TLS, and strictly validates Host headers.
 2. An optional built-in OIDC login flow or simple password login is available (opt-in) offering a simple “authenticated or not” guard.
+
+## On Proxmox LXC
+
+The installer creates the container and deploys the latest release:
+
+```bash
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/audioscavenger/homepage-reborn/main/scripts/homepage.sh)"
+```
+
+That gives an Alpine 3.24 container with `var_cpu=1`, `var_ram=256` (MiB), `var_disk=1` (GiB) and `var_version=3.24`.
+
+Every default can be overridden on the command line, which is how you pin the container ID, its network and its size:
+
+```bash
+mode=mydefaults var_ctid=115 var_net="192.168.2.37/22" var_mac="50:90:00:00:02:37" var_hostname=homepage var_disk=4 var_ram=1024 var_cpu=4 bash -c "$(curl -fsSL https://raw.githubusercontent.com/audioscavenger/homepage-reborn/main/scripts/homepage.sh)"
+```
+
+Run `update` inside the container to install the next release. It keeps `config/` and `.env`, and rolls back to the previous bundle if the new one fails to start.
 
 ## With Docker
 
@@ -192,5 +209,3 @@ In addition to the docs, the [troubleshooting guide](https://gethomepage.dev/tro
 Contributions are welcome! Please see the [CONTRIBUTING.md](CONTRIBUTING.md) file for more information.
 
 Thanks to the over 200 contributors who have helped make this project what it is today!
-
-Especially huge thanks to [@shamoon](https://github.com/shamoon), who has been the backbone of this community from the very start.
