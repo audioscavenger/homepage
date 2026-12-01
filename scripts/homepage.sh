@@ -175,7 +175,8 @@ rc-update add homepage default >/dev/null 2>&1
 msg_ok "Created service"
 
 msg_info "Creating update shim"
-cat >/usr/bin/update <<'SHIM'
+write_update_shim() {
+  cat >/usr/bin/update <<'SHIM'
 #!/usr/bin/env bash
 # Homepage fork update shim (generated - do not edit by hand).
 # Fetches the Fork update script from the Release line and runs it.
@@ -196,7 +197,9 @@ script="$(curl -fsSL --connect-timeout 10 --retry 3 --retry-connrefused "$url" 2
 }
 exec bash -c "$script" homepage-update "$@"
 SHIM
-chmod +x /usr/bin/update
+  chmod +x /usr/bin/update
+}
+write_update_shim
 msg_ok "Created update shim"
 
 msg_info "Installing Homepage (prebuilt bundle)"
@@ -205,6 +208,10 @@ msg_ok "Installed Homepage"
 
 motd_ssh
 customize
+# customize() ends with the engine's write_update_entrypoint, which puts the
+# community-scripts bootstrap back over ours. Write the shim last, or the
+# container's `update` points at a script that does not exist.
+write_update_shim
 cleanup_lxc
 INSTALL_SCRIPT
 )"
