@@ -40,19 +40,16 @@ jobs:
       - run: |
           cp -r public .next/standalone/
           cp -r .next/static .next/standalone/.next/
-          tar -czf homepage-linux-x64.tar.gz -C .next/standalone .
           # The bundle must not carry a native module the container cannot load.
-          if tar -tzf homepage-linux-x64.tar.gz | grep -q '\.node$'; then
-            echo "Native modules in the bundle:" >&2
-            tar -tzf homepage-linux-x64.tar.gz | grep '\.node$' >&2
-            tar -xzf homepage-linux-x64.tar.gz -C /tmp --wildcards '*.node' 2>/dev/null || true
-            for so in $(find /tmp -name '*.node' 2>/dev/null); do
-              if strings "$so" | grep -q 'libc\.so\.6'; then
-                echo "glibc-only native module in a musl bundle: $so" >&2
-                exit 1
-              fi
-            done
-          fi
+          # Checked on the tree that becomes the tarball, before packing.
+          for so in $(find .next/standalone -name '*.node'); do
+            if grep -aq 'libc\.so\.6' "$so"; then
+              echo "glibc-only native module in a musl build: $so" >&2
+              exit 1
+            fi
+            echo "native module (not glibc): $so"
+          done
+          tar -czf homepage-linux-x64.tar.gz -C .next/standalone .
 
       - uses: softprops/action-gh-release@v2
         with:

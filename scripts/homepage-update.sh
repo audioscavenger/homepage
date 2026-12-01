@@ -206,7 +206,7 @@ if ((started == 0)); then
   mv "$OLD_DIR" "$APP_DIR"
   rc-service "$SERVICE" start >/dev/null 2>&1 || true
   cat >"$FAILURE_FILE" <<JSON
-{"tag":"v${latest}","timestamp":"$(date -Iseconds)","error":"service failed to start"}
+{"tag":"v${latest}","timestamp":"$(date -u +%Y-%m-%dT%H:%M:%S%z)","error":"service failed to start"}
 JSON
   err "Rolled back. /api/update-status reports this failure."
   exit 1
