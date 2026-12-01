@@ -40,6 +40,14 @@ The same decision settled the update path. The engine writes `/usr/bin/update` w
 
 Two smaller decisions came with it. `SCRIPT_SLUG` is set to `audioscavenger-homepage`, because community-scripts' deleted/disabled/breaking-change lookups key off that slug and must not be able to block a fork that is not submitted upstream. And the release tarball is built in a `node:26-alpine` container, so the artifact carries musl native dependencies instead of glibc ones the container cannot load.
 
+## Release process
+
+On 2026-12-01 the user defined "push and release" as one operation, a **Release sweep**: sweep every commit since the last release, merge all of `dev` to `main`, tag `vX.Y.Z`, and publish a Release whose **body is the changelog of all those changes**. The procedure lives in `AGENTS.md`.
+
+Release Drafter was removed the same day (workflow and `.github/release-drafter.yml`). It resolves versions from **merged pull requests**, and this fork never merges any - `AGENTS.md` forbids opening them - so its draft could only ever have an empty body. That is why a dangling `v3.1.1` draft sat in the releases list with nothing in it, and why v3.0.x and v3.1.0 shipped with empty bodies.
+
+The changelog is generated, not written: `scripts/release-notes.sh <tag> [from]` prints every commit since the previous tag, grouped by conventional-commit type and excluding merges and version bumps. The tag's workflow runs it into `release-notes.md` and passes that as the release body, so the body cannot drift from the commits. v3.0.0 through v3.1.0 had their bodies backfilled with the same script.
+
 ## Sources
 
 - 2026-11-29 conversation: grilling rounds Q1-Q20, spec synthesis.

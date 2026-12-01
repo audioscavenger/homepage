@@ -10,6 +10,18 @@ This checkout is `audioscavenger/homepage-reborn`, a deployment fork, not the up
 - Do not push `main`. It is published at release time only, and `scripts/homepage.sh` stays off it until the installer works end to end.
 - `origin` is `gethomepage/homepage` (read-only for us); `fork` is ours. Never push to `origin`.
 
+### Releasing is one operation
+
+"Release" here means a **Release sweep** (`GLOSSARY.md`), not `git push` and not a tag on its own. Whole procedure, every time:
+
+1. `bash scripts/release-notes.sh <tag>` prints the changelog: every commit since the previous tag, grouped by type. Read it; it is what the Release will say.
+2. Merge `dev` into `main` (`git merge --no-ff dev`).
+3. Bump `package.json` to the tag's version and commit it on `main` as just the number, e.g. `3.1.0`.
+4. `git tag vX.Y.Z`, then push `main` and the tag.
+5. The tag's workflow builds the tarball and publishes the Release with that changelog as its body. Check it published, and that the body is not empty.
+
+A Release with an empty body is a defect, not a shortcut. Nothing publishes a Release that only carries a tag.
+
 ## Contribution boundaries
 
 - Do not open or submit pull requests, including "on behalf of" a human. Prepare local changes for a human to review, verify, and submit personally.
