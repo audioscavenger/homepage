@@ -32,6 +32,7 @@ nav:
       - widgets/index.md
       - "Service Widgets":
           - widgets/services/index.md
+          - widgets/services/9router.md
           - widgets/services/adguard-home.md
           - widgets/services/apcups.md
           - widgets/services/arcane.md
