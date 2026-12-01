@@ -68,13 +68,18 @@ jobs:
           tar -czf homepage-linux-x64.tar.gz -C .next/standalone .
 
       - name: Build release notes
-        run: bash scripts/release-notes.sh "${{ github.ref_name }}" > release-notes.md
+        id: notes
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          title="$(node scripts/changelog/release-notes.mjs "$version" release-notes.md)"
+          printf 'NAME=%s\n' "$title" >> "$GITHUB_OUTPUT"
+          test -s release-notes.md || { echo "release-notes.md is empty" >&2; exit 1; }
 
       - uses: softprops/action-gh-release@v2
         with:
           files: homepage-linux-x64.tar.gz
           body_path: release-notes.md
+          name: ${{ steps.notes.outputs.NAME || github.ref_name }}
           tag_name: ${{ github.ref_name }}
-          name: ${{ github.ref_name }}
           draft: false
           prerelease: false

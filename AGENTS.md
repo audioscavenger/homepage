@@ -12,15 +12,19 @@ This checkout is `audioscavenger/homepage-reborn`, a deployment fork, not the up
 
 ### Releasing is one operation
 
-"Release" here means a **Release sweep** (`GLOSSARY.md`), not `git push` and not a tag on its own. Whole procedure, every time:
+"Release" here means a **Release sweep** (`GLOSSARY.md`), not `git push` and not a tag on its own. The changelog package drives it:
 
-1. `bash scripts/release-notes.sh <tag>` prints the changelog: every commit since the previous tag, grouped by type. Read it; it is what the Release will say.
-2. Merge `dev` into `main` (`git merge --no-ff dev`).
-3. Bump `package.json` to the tag's version and commit it on `main` as just the number, e.g. `3.1.0`.
-4. `git tag vX.Y.Z`, then push `main` and the tag.
-5. The tag's workflow builds the tarball and publishes the Release with that changelog as its body. Check it published, and that the body is not empty.
+```bash
+git checkout main && npm run release -- --version 3.1.1
+```
 
-A Release with an empty body is a defect, not a shortcut. Nothing publishes a Release that only carries a tag.
+`scripts/dev.mjs create-release` merges `dev` into `main`, drafts `changelog/unreleased.md` from the commits since the last tag, promotes it to `changelog/<version>.md`, renders `CHANGELOG.md` and `changelog/index.json`, bumps `package.json`, commits that as the bare version number, tags `vX.Y.Z`, and pushes `main` and the tag. The tag's workflow then builds the tarball and writes the Release body from `changelog/<version>.md`.
+
+Rules that come with it:
+
+- The changelog is generated, never hand-edited. `changelog/unreleased.md` is a scratch file; do not commit it with bullets.
+- A Release with an empty body is a defect. The workflow fails if the rendered body is empty.
+- `pnpm run changelog:check` must pass; CI runs it on every push.
 
 ## Contribution boundaries
 
