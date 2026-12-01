@@ -239,6 +239,26 @@ function update_script() {
 }
 
 # ------------------------------------------------------------------------------
+# header_info()
+#
+# The engine's banner is fetched per script slug and falls back to the
+# community-scripts attribution, so a fork showed someone else's name. This is
+# the fork's own, and it needs no network.
+# ------------------------------------------------------------------------------
+header_info() {
+  _cs_clear
+  cat <<'BANNER'
+_   _     ___     __  __    _____    ____        _         ____     _____
+| | | |   / _ \   |  \/  |  | ____|  |  _ \      / \       / ___|   | ____|
+| |_| |  | | | |  | |\/| |  |  _|    | |_) |    / _ \     | |  _    |  _|
+|  _  |  | |_| |  | |  | |  | |___   |  __/    / ___ \    | |_| |   | |___
+|_| |_|   \___/   |_|  |_|  |_____|  |_|      /_/   \_\    \____|   |_____|
+BANNER
+  echo "  Reborn"
+  echo
+}
+
+# ------------------------------------------------------------------------------
 # description()
 #
 # The container notes Proxmox shows for this CTID. The engine's version links to
