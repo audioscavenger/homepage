@@ -24,7 +24,16 @@ On 2026-11-29 the user decided the changelog script owns tags and version bumps;
 
 On 2026-11-29 the user decided config and `.env` are preserved on update; public assets ship in the bundle. One previous bundle kept for rollback. Failure status file written by updater; banner shown under `div#information-widgets` only when file exists; success deletes it. No new widget type.
 
+## Installer: single file, inlined container script
+
+On 2026-11-30 the user rejected forking into the community-scripts layout (`ct/` + `install/` published at a resolvable base) and rejected submitting the fork upstream. Decision: one self-contained `scripts/homepage.sh` that still uses the community-scripts engine for container creation but supplies its own container-side install.
+
+`build_container` (engine `pve/backend.func`) runs `install/<name>.sh` from the SCRIPTS root. That root is derived from the calling script's path, which a `curl | bash` entry point cannot provide, so it fell back to `community-scripts/ProxmoxVE` and installed upstream Node 24 plus a source build. The fork now defines `_pve_fetch_install_script()` itself and returns an inline script: Node 26, `fetch_and_deploy_gh_release ... prebuild`, config seeded from `src/skeleton` at the release tag, `ExecStart=/usr/bin/node /opt/homepage/server.js`.
+
+The standalone bundle could not seed its own config (`checkAndCopyConfig` exits when `src/skeleton` is missing), so `build-tarball.yml` now ships `src/skeleton` inside the tarball. The installer keeps its own seeding for tags published before that change.
+
 ## Sources
 
 - 2026-11-29 conversation: grilling rounds Q1-Q20, spec synthesis.
+- 2026-11-30 conversation: installer failure diagnosis; engine files read from `scripts/community-scripts/`.
 - 2026-11-29 research: `update.fork`, `.github/workflows/docker-publish.yml`, `Dockerfile`, `next.config.js`, upstream release history via `gh release list`.
