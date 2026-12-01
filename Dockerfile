@@ -1,7 +1,7 @@
 # =========================
 # Builder Stage
 # =========================
-FROM node:24-slim AS builder
+FROM node:26-slim AS builder
 WORKDIR /app
 
 # Setup
@@ -14,9 +14,11 @@ ARG VERSION
 ARG REVISION
 ENV CI=$CI
 
-# Install and build only outside CI
+# Install and build only outside CI. Node 26 no longer ships corepack, so pnpm
+# is installed from npm; in CI the app is already built by the workflow and this
+# block is skipped.
 RUN if [ "$CI" != "true" ]; then \
-      corepack enable && corepack prepare pnpm@latest --activate && \
+      npm install -g pnpm@12 && \
       pnpm install --frozen-lockfile --prefer-offline && \
       NEXT_TELEMETRY_DISABLED=1 \
       NEXT_PUBLIC_BUILDTIME=$BUILDTIME \
@@ -30,12 +32,12 @@ RUN if [ "$CI" != "true" ]; then \
 # =========================
 # Runtime Stage
 # =========================
-FROM node:24-alpine AS runner
+FROM node:26-alpine AS runner
 LABEL org.opencontainers.image.title="Homepage"
 LABEL org.opencontainers.image.description="A self-hosted services landing page, with docker and service integrations."
-LABEL org.opencontainers.image.url="https://github.com/gethomepage/homepage"
-LABEL org.opencontainers.image.documentation='https://github.com/gethomepage/homepage/wiki'
-LABEL org.opencontainers.image.source='https://github.com/gethomepage/homepage'
+LABEL org.opencontainers.image.url="https://github.com/audioscavenger/homepage"
+LABEL org.opencontainers.image.documentation='https://github.com/audioscavenger/homepage/wiki'
+LABEL org.opencontainers.image.source='https://github.com/audioscavenger/homepage'
 LABEL org.opencontainers.image.licenses='Apache-2.0'
 
 # Setup
