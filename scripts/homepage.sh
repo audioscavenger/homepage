@@ -244,6 +244,11 @@ variables
 color
 catch_errors
 
+# Printed so a run identifies which installer it loaded: raw.githubusercontent
+# serves a cached copy for a few minutes after a push, and a stale one looks
+# exactly like a broken override.
+msg_info "Fork installer: prebuilt bundle, Node.js 26"
+
 start
 build_container
 description
