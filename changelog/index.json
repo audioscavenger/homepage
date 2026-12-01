@@ -6,12 +6,15 @@
     "intro": null,
     "app": {
       "new": [
+        "Install the changelog package, adapted to the sweep",
+        "The Release body is the changelog, generated from commits",
         "Rename to Homepage Reborn",
         "Default to 256 MiB, measured on a real container",
         "Alpine 3.24 container, 1 CPU / 512 MiB / 1 GiB, fork-owned update"
       ],
       "improvements": [],
       "fixes": [
+        "Show the fork's own banner",
         "A fresh install has no /opt/homepage yet",
         "Portable timestamp and native check that cannot pass silently",
         "Keep the skeleton out of the workflow",
